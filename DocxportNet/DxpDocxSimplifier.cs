@@ -17,12 +17,16 @@ public sealed class DxpDocxSimplificationOptions
     /// <summary>Remove editing-session RSID metadata; preserves tracked revisions but loses comparison/merge provenance.</summary>
     public bool RemoveRsidInfo { get; set; }
 
+    /// <summary>Remove complete, unambiguous _GoBack bookmark pairs; loses the saved editing-position target.</summary>
+    public bool RemoveGoBackBookmark { get; set; }
+
     internal DxpDocxSimplificationOptions Snapshot() => new() {
         MergeEquivalentRuns = MergeEquivalentRuns,
         ConsolidateTextNodes = ConsolidateTextNodes,
         RemoveProofErrors = RemoveProofErrors,
         RemoveNoProof = RemoveNoProof,
-        RemoveRsidInfo = RemoveRsidInfo
+        RemoveRsidInfo = RemoveRsidInfo,
+        RemoveGoBackBookmark = RemoveGoBackBookmark
     };
 }
 
@@ -37,7 +41,9 @@ public sealed class DxpDocxSimplificationReport
     public int NoProofRemoved { get; internal set; }
     public int RsidAttributesRemoved { get; internal set; }
     public int RsidElementsRemoved { get; internal set; }
-    internal int Changes => RsidAttributesRemoved + RsidElementsRemoved + RunsMerged + TextNodesMerged + ProofErrorsRemoved + NoProofRemoved;
+    /// <summary>Number of removed _GoBack bookmark pairs (one start and one end).</summary>
+    public int GoBackBookmarksRemoved { get; internal set; }
+    internal int Changes => GoBackBookmarksRemoved + RsidAttributesRemoved + RsidElementsRemoved + RunsMerged + TextNodesMerged + ProofErrorsRemoved + NoProofRemoved;
 }
 
 public sealed class DxpDocxSimplificationResult
@@ -114,6 +120,7 @@ internal sealed class DxpParagraphSimplifier
             var root = part.RootElement;
             if (root == null || root.NamespaceUri != WordNamespace) continue;
             int before = Report.Changes;
+            if (_options.RemoveGoBackBookmark) RemoveGoBackBookmarks(root);
             if (_options.RemoveRsidInfo)
             {
                 RemoveRsidAttributes(root);
@@ -138,6 +145,32 @@ internal sealed class DxpParagraphSimplifier
             Report.PartsChanged++;
         }
     }
+
+    private void RemoveGoBackBookmarks(OpenXmlElement root)
+    {
+        // Match within a part, before paragraph processing: ranges can span paragraphs.
+        // Leave malformed/ambiguous ranges intact rather than deleting another bookmark's end.
+        var ranges = root.Descendants().Where(e => e is BookmarkStart or BookmarkEnd).ToArray();
+        var order = ranges.Select((element, index) => (element, index)).ToDictionary(p => p.element, p => p.index);
+        var starts = ranges.OfType<BookmarkStart>().Where(b => BookmarkId(b.Id?.Value).HasValue)
+            .GroupBy(b => BookmarkId(b.Id?.Value)!.Value).ToDictionary(g => g.Key, g => g.ToArray());
+        var ends = ranges.OfType<BookmarkEnd>().Where(b => BookmarkId(b.Id?.Value).HasValue)
+            .GroupBy(b => BookmarkId(b.Id?.Value)!.Value).ToDictionary(g => g.Key, g => g.ToArray());
+        foreach (var group in starts)
+        {
+            if (group.Value.Length != 1 || group.Value[0].Name?.Value != "_GoBack" ||
+                !ends.TryGetValue(group.Key, out var matchingEnds) || matchingEnds.Length != 1 ||
+                order[matchingEnds[0]] < order[group.Value[0]])
+                continue;
+            group.Value[0].Remove();
+            matchingEnds[0].Remove();
+            Report.GoBackBookmarksRemoved++;
+        }
+    }
+
+    // Numeric spellings such as 01 and 1 identify the same range. Unsupported IDs stay untouched.
+    private static long? BookmarkId(string? value) => long.TryParse(value, System.Globalization.NumberStyles.Integer,
+        System.Globalization.CultureInfo.InvariantCulture, out var id) && id >= 0 ? id : null;
 
     private static IEnumerable<OpenXmlPart> EnumerateParts(IEnumerable<OpenXmlPart> parts, HashSet<Uri> visited)
     {

@@ -29,7 +29,7 @@ For `noProof`, distinguish direct run properties from inherited style properties
 
 Explicit bold and inherited bold remain distinct, even if they look identical now. Do not resolve effective styles to make additional runs eligible for merging.
 
-RSID removal was deferred from the initial scope and is now available as the opt-in `RemoveRsidInfo` option; see the public API guide. Continue to defer cached page-break cleanup, smart-tag unwrapping, revision acceptance, comment removal, field flattening, bookmark removal, content-control removal, style flattening, and package minimization. Keep all existing exports unchanged unless simplification is explicitly selected. Field evaluation must remain a separate policy choice.
+RSID removal was deferred from the initial scope and is now available as the opt-in `RemoveRsidInfo` option; see the public API guide. The opt-in `RemoveGoBackBookmark` option now also removes complete, unambiguous `_GoBack` ranges while preserving ordinary bookmarks. Continue to defer cached page-break cleanup, smart-tag unwrapping, revision acceptance, comment removal, field flattening, bookmark removal, content-control removal, style flattening, and package minimization. Keep all existing exports unchanged unless simplification is explicitly selected. Field evaluation must remain a separate policy choice.
 
 ## Upstream investigation
 
