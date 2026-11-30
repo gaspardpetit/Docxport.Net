@@ -1,0 +1,46 @@
+# Paragraph-style/default colors on HTML list markers
+
+These 113 generic sources have matching accepted-view Word PDFs under
+`truth/pdf-word/regressions/list-markers/HtmlMarkerGlyphStyleColor/source/`.
+Three cases also retain rejected-view Word PDFs. The manifest records hashes,
+labels, glyph/body/decoration colors, CLI comparisons and browser components.
+
+After direct numbering-level and paragraph-mark declarations, use the nearest
+paragraph style's own run color, then that style's mark color, then ancestors,
+then document run defaults. Select declarations before resolving values: auto
+and unsupported theme values block further inheritance. Missing/wrong-type
+paragraph-style references use the explicit default paragraph style; a missing
+parent terminates that chain and falls through to document defaults. Body-run
+formatting is unchanged.
+
+95 accepted-mode cases gain marker color; 13 supported controls stay unchanged.
+Five guards preserve existing paint: three cyclic-style cases, one intermediate
+modifier, and one paragraph-style-change-history case. Their accepted output
+is not claimed to match Word. The style-history guard retains Word-correct black
+rejection; per-view paragraph-style history is a separate path. Split formatting
+history still preserves prior paint instead of applying shared style color to
+both views. Rejected mark-format history can inherit style when its previous
+color is absent, while an explicit prior black declaration remains authoritative.
+
+Ordinary sources validate against Office 2013 after compatibility processing.
+Four Word-compatible style-mark cases deliberately contain w:style/w:pPr/w:rPr,
+which Word accepts but the strict schema rejects. Tests allow only the recorded
+style-part rPr exception at that location; all other validation errors fail.
+Word's own run color wins over its style mark when both occur in correct order.
+The marker-only reader handles unknown-element mark properties without changing
+source XML or the default body-run resolver.
+
+Coverage includes three marker formats, six underline styles plus disabled,
+independent strikes, RGB/base themes/endpoints, style chains/defaults, auto,
+compatibility choices around style colors or entire run properties, direct-level/
+mark precedence, missing references, type mismatches and formatting history.
+Four HTML option combinations and source immutability are checked. Marker glyphs
+and strike strokes share color; explicit red underline remains independent.
+
+CLI checks reuse 780 earlier decoration inputs and add rich rejected-history
+comparisons. Only rich HTML marker color may change; plain HTML, Markdown and
+text remain byte-identical. Four representative rich HTML pairs are retained
+with LF hashes. Browser components use Arial 12pt on gray to show white paint;
+exact geometry and whole-page layout are outside scope. Local PDF/layout work
+is untouched. General tint/shade arithmetic and the guarded inheritance paths
+remain deferred.

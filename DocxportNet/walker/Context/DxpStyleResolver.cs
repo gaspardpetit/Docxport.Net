@@ -669,6 +669,48 @@ public sealed class DxpStyleResolver : DxpIStyleResolver
         return styleMarkCaps == true ? !inherited : inherited;
     }
 
+    internal Color? ResolveListMarkerStyleColor(string? styleId)
+    {
+        if (_numberingStyleResolver != null)
+            return _numberingStyleResolver.ResolveListMarkerStyleColor(styleId);
+        const string word = "http://schemas.openxmlformats.org/wordprocessingml/2006/main";
+        Color? Read(OpenXmlElement? properties)
+        {
+            var node = properties?.ChildElements.FirstOrDefault(child => child.LocalName == "color" && child.NamespaceUri == word);
+            if (node == null) return null;
+            if (node is Color color) return color;
+            // Word accepts style-mark properties that the strict schema exposes
+            // as unknown elements. Read attributes without rewriting that source.
+            var copy = new Color();
+            copy.SetAttributes(node.GetAttributes());
+            return copy;
+        }
+        Style? Find(string? id)
+        {
+            if (string.IsNullOrEmpty(id)) return null;
+            if (_byIdType.TryGetValue((id!, StyleValues.Paragraph), out var paragraphStyle)) return paragraphStyle;
+            return _byIdType.TryGetValue((id!, null), out var untypedStyle) ? untypedStyle : null;
+        }
+        var selected = Find(styleId) ?? _styles?.Elements<Style>().FirstOrDefault(style =>
+            (style.Type == null || style.Type.Value == StyleValues.Paragraph) && style.Default?.Value == true);
+        if (selected == null) return null;
+        var chain = new List<Style>();
+        var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        for (var style = selected; style != null; style = Find(style.BasedOn?.Val?.Value))
+        {
+            // Word repairs cyclic style inheritance differently. Retain its
+            // previous marker paint until that import behavior has its own gate.
+            if (!seen.Add(style.StyleId?.Value ?? "")) return null;
+            chain.Add(style);
+        }
+        foreach (var style in chain)
+        {
+            var mark = style.StyleParagraphProperties?.ChildElements.FirstOrDefault(child => child.LocalName == "rPr" && child.NamespaceUri == word);
+            if ((Read(style.StyleRunProperties) ?? Read(mark)) is { } color) return color;
+        }
+        return Read(_docDefaultRunProps);
+    }
+
     internal bool ResolveListMarkerStrike(ParagraphProperties? paragraph, NumberingSymbolRunProperties? level)
     {
         if (_numberingStyleResolver != null)
