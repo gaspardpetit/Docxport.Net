@@ -114,6 +114,8 @@ export interface DocxSimplificationOptions {
   removeNoProof?: boolean;
   /** Removes editing-session RSIDs; preserves tracked revisions but loses comparison/merge provenance. */
   removeRsidInfo?: boolean;
+  /** Removes complete, unambiguous _GoBack bookmark pairs; loses the saved editing-position target. */
+  removeGoBackBookmark?: boolean;
 }
 export interface DocxSimplificationReport {
   partsChanged: number;
@@ -124,6 +126,8 @@ export interface DocxSimplificationReport {
   noProofRemoved: number;
   rsidAttributesRemoved: number;
   rsidElementsRemoved: number;
+  /** Removed bookmark pairs, each containing one start and one end. */
+  goBackBookmarksRemoved: number;
 }
 export interface DocxSimplificationResult {
   documentBytes: Uint8Array;

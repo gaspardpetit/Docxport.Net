@@ -1,6 +1,6 @@
 # DOCX simplification
 
-`DxpDocxSimplifier` reduces ordinary run/text fragmentation in a cloned DOCX package. It does not evaluate fields, select revision views, rebuild stories, flatten styles, or remove document features. The input byte array or file is left unchanged.
+`DxpDocxSimplifier` reduces ordinary run/text fragmentation in a cloned DOCX package. It does not evaluate fields, select revision views, rebuild stories, flatten styles, or remove document features except explicitly selected cleanup. The input byte array or file is left unchanged.
 
 ```csharp
 var result = DxpDocxSimplifier.Simplify(docxBytes,
@@ -15,7 +15,7 @@ Console.WriteLine($"Merged {result.Report.RunsMerged} runs");
 DxpDocxSimplifier.Simplify("input.docx", "output.docx");
 ```
 
-The document-level API returns a result containing `DocumentBytes` and a report with `PartsChanged`, `ParagraphsVisited`, `RunsMerged`, `TextNodesMerged`, `ProofErrorsRemoved`, `NoProofRemoved`, `RsidAttributesRemoved`, and `RsidElementsRemoved`. Counts describe actual structural changes, not estimates of rendering equivalence. If nothing changes, the returned bytes are identical to the input (in a separate array).
+The document-level API returns a result containing `DocumentBytes` and a report with `PartsChanged`, `ParagraphsVisited`, `RunsMerged`, `TextNodesMerged`, `ProofErrorsRemoved`, `NoProofRemoved`, `RsidAttributesRemoved`, `RsidElementsRemoved`, and `GoBackBookmarksRemoved`. Counts describe actual structural changes, not estimates of rendering equivalence. If nothing changes, the returned bytes are identical to the input (in a separate array).
 
 ## Options and compatibility
 
@@ -26,10 +26,13 @@ The document-level API returns a result containing `DocumentBytes` and a report 
 | `RemoveProofErrors` / `removeProofErrors` | `false` | Remove spelling/grammar range markers in processed paragraphs |
 | `RemoveNoProof` / `removeNoProof` | `false` | Remove direct noProof in processed runs and noProof in styles; changes future proofing behavior |
 | `RemoveRsidInfo` / `removeRsidInfo` | `false` | Remove editing-session RSID metadata; loses comparison/merge provenance |
+| `RemoveGoBackBookmark` / `removeGoBackBookmark` | `false` | Remove complete, unambiguous `_GoBack` bookmark pairs; loses the saved editing-position target |
 
 Passing an options object with both consolidation options disabled performs only explicitly enabled cleanup. Future filters can be added as optional properties; existing defaults and the conservative eligibility policy should remain stable. No callbacks, walker internals, or third-party types are part of this public contract.
 
 `RemoveRsidInfo` / `removeRsidInfo` defaults to `false`. When enabled, it removes known WordprocessingML RSID attributes throughout processed Word parts (including styles, numbering and settings), and removes the settings `w:rsids` list and `w:rsid` elements, including style revision identifiers. It preserves tracked revision wrappers, IDs, authors and dates, bookmarks, style references, and unrelated attributes. This discards editing-session provenance used for comparison/merging; it does not accept or reject revisions. The report counts individual attributes and removed element subtrees separately (a settings list counts once, including its entries).
+
+`RemoveGoBackBookmark` removes only bookmark starts named exactly `_GoBack` and their matching ends. Matching is scoped to each processed Word part and supports ranges spanning paragraphs. Other bookmarks and their contents remain intact. Missing or duplicate IDs/ends, unsupported IDs, and reversed ranges are left untouched. `GoBackBookmarksRemoved` counts pairs, not individual XML elements. Cleanup runs before paragraph consolidation, so removing these range barriers can enable further run merges. This removes a navigation target, without changing text or formatting; it does not accept revisions or remove comments.
 
 ## Conservative boundaries
 
