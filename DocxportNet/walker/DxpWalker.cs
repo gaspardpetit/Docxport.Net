@@ -2660,17 +2660,14 @@ public class DxpWalker
         {
             // Look for Office 2010 Wordprocessing shape textbox: <wps:txbx>
             // SDK types live under DocumentFormat.OpenXml.Office2010.Word.DrawingShape
-            var txbx = drw
-                .Descendants<DocumentFormat.OpenXml.Office2010.Word.DrawingShape.TextBoxInfo2>() // wps:txbx
-                .FirstOrDefault();
-            if (txbx == null)
-                return;
-
-            var content = txbx.GetFirstChild<TextBoxContent>(); // w:txbxContent
-            if (content == null)
-                return;
-
-            WalkTextBoxContent(content, d, v);
+            var textBoxes = drw
+                .Descendants<DocumentFormat.OpenXml.Office2010.Word.DrawingShape.TextBoxInfo2>()
+                .ToArray();
+            var grouped = drw.Descendants().Any(element => element.LocalName == "wgp" &&
+                element.NamespaceUri == "http://schemas.microsoft.com/office/word/2010/wordprocessingGroup");
+            foreach (var txbx in grouped ? textBoxes : textBoxes.Take(1))
+                if (txbx.GetFirstChild<TextBoxContent>() is { } content)
+                    WalkTextBoxContent(content, d, v);
         }
     }
 
