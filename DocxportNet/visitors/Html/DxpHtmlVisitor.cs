@@ -1094,7 +1094,7 @@ body.dxp-root {
                 ? markerStyles.ResolveListMarkerDoubleStrike(DxpNumberingResolver.NormalizeParagraphNumberingProperties(p), markerLevel?.NumberingSymbolRunProperties)
                 : markerLevel?.NumberingSymbolRunProperties?.DoubleStrike is { } strike && IsOn(strike.Val);
             var underlineColor = _config.EmitRunColor ? MarkerUnderlineColor(markerLevel?.NumberingSymbolRunProperties?.Underline, d) : null;
-            var markerCss = TryBuildMarkerCss(marker, d, _config.EmitStyleFont, _config.EmitRunColor, p, doubleStrike, underlineColor, out var separateSingleStrike);
+            var markerCss = TryBuildMarkerCss(marker, d, _config.EmitStyleFont, _config.EmitRunColor, p, doubleStrike, underlineColor, _config.TrackedChangeMode, out var separateSingleStrike);
             var underlineWords = markerLevel?.NumberingSymbolRunProperties?.Underline?.Val?.Value == UnderlineValues.Words;
             Write(d, BuildMarkerHtml(normalizedMarker, markerCss, marker.TextSeparator, markerIsHtml, doubleStrike, separateSingleStrike, underlineWords, underlineColor));
         }
@@ -1898,7 +1898,7 @@ body.dxp-root {
         return null;
     }
 
-    private static string? TryBuildMarkerCss(DxpMarker marker, DxpIDocumentContext d, bool emitFont, bool emitColor, Paragraph paragraph, bool doubleStrike, string? underlineColor, out bool separateSingleStrike)
+    private static string? TryBuildMarkerCss(DxpMarker marker, DxpIDocumentContext d, bool emitFont, bool emitColor, Paragraph paragraph, bool doubleStrike, string? underlineColor, DxpTrackedChangeMode trackedChangeMode, out bool separateSingleStrike)
     {
         separateSingleStrike = false;
         if (marker.numId == null || marker.iLvl == null)
@@ -1925,8 +1925,28 @@ body.dxp-root {
             styles.ResolveAsciiListMarkerFontSize(DxpNumberingResolver.NormalizeParagraphNumberingProperties(paragraph), rpr, markerText) is int halfPoints)
             parts.Add("font-size:" + (halfPoints / 2.0).ToString("0.###", CultureInfo.InvariantCulture) + "pt");
 
-        if (emitColor && MarkerGlyphColor(rpr.Color, d) is { } glyphColor)
-            parts.Add("color:" + glyphColor);
+        if (emitColor)
+        {
+            // Select the declaration before resolving it: even auto or an unsupported
+            // theme at the level blocks fallback to paragraph-mark formatting.
+            var color = rpr.Color;
+            if (color == null)
+            {
+                OpenXmlElement? mark = DxpNumberingResolver.NormalizeParagraphNumberingProperties(paragraph)?.ParagraphMarkRunProperties;
+                if (mark?.GetFirstChild<ParagraphMarkRunPropertiesChange>() is { } change)
+                {
+                    if (trackedChangeMode == DxpTrackedChangeMode.RejectChanges)
+                        mark = change.GetFirstChild<PreviousParagraphMarkRunProperties>();
+                    // Split output shares marker CSS across views. Preserve its
+                    // existing history paint until per-view formatting is supported.
+                    else if (trackedChangeMode == DxpTrackedChangeMode.SplitChanges)
+                        mark = null;
+                }
+                color = mark?.GetFirstChild<Color>();
+            }
+            if (MarkerGlyphColor(color, d) is { } glyphColor)
+                parts.Add("color:" + glyphColor);
+        }
         if (rpr.Bold != null && IsOn(rpr.Bold.Val))
             parts.Add("font-weight:bold");
         if (rpr.Italic != null && IsOn(rpr.Italic.Val))
