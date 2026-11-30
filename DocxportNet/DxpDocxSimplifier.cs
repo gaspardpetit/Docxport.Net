@@ -14,11 +14,15 @@ public sealed class DxpDocxSimplificationOptions
     /// <summary>Remove direct and style-based noProof declarations; changes future proofing behavior.</summary>
     public bool RemoveNoProof { get; set; }
 
+    /// <summary>Remove editing-session RSID metadata; preserves tracked revisions but loses comparison/merge provenance.</summary>
+    public bool RemoveRsidInfo { get; set; }
+
     internal DxpDocxSimplificationOptions Snapshot() => new() {
         MergeEquivalentRuns = MergeEquivalentRuns,
         ConsolidateTextNodes = ConsolidateTextNodes,
         RemoveProofErrors = RemoveProofErrors,
-        RemoveNoProof = RemoveNoProof
+        RemoveNoProof = RemoveNoProof,
+        RemoveRsidInfo = RemoveRsidInfo
     };
 }
 
@@ -31,7 +35,9 @@ public sealed class DxpDocxSimplificationReport
     public int TextNodesMerged { get; internal set; }
     public int ProofErrorsRemoved { get; internal set; }
     public int NoProofRemoved { get; internal set; }
-    internal int Changes => RunsMerged + TextNodesMerged + ProofErrorsRemoved + NoProofRemoved;
+    public int RsidAttributesRemoved { get; internal set; }
+    public int RsidElementsRemoved { get; internal set; }
+    internal int Changes => RsidAttributesRemoved + RsidElementsRemoved + RunsMerged + TextNodesMerged + ProofErrorsRemoved + NoProofRemoved;
 }
 
 public sealed class DxpDocxSimplificationResult
@@ -101,13 +107,25 @@ internal sealed class DxpParagraphSimplifier
         var visited = new HashSet<Uri>();
         foreach (var part in EnumerateParts(document.Parts.Select(p => p.OpenXmlPart), visited))
         {
-            // Only Word story/style XML; unrelated package parts remain unopened.
+            // Only WordprocessingML XML; unrelated package parts remain unopened.
             if (part is not MainDocumentPart && part is not StylesWithEffectsPart &&
                 (!part.ContentType.Contains("wordprocessingml.") || !part.ContentType.EndsWith("+xml", StringComparison.Ordinal)))
                 continue;
             var root = part.RootElement;
             if (root == null || root.NamespaceUri != WordNamespace) continue;
             int before = Report.Changes;
+            if (_options.RemoveRsidInfo)
+            {
+                RemoveRsidAttributes(root);
+                // Remove whole settings lists first; count each removed subtree once.
+                foreach (var list in root.Descendants().Where(e => e.NamespaceUri == WordNamespace &&
+                    ((e.LocalName == "rsids" && root is Settings) || e.LocalName == "rsid")).ToArray())
+                {
+                    if (list.Ancestors().LastOrDefault() != root) continue;
+                    list.Remove();
+                    Report.RsidElementsRemoved++;
+                }
+            }
             foreach (var paragraph in root.Descendants<Paragraph>().ToArray()) ProcessParagraph(paragraph);
             if (_options.RemoveNoProof && root is Styles)
                 foreach (var noProof in root.Descendants<NoProof>().ToArray())
@@ -134,7 +152,23 @@ internal sealed class DxpParagraphSimplifier
     internal void ProcessParagraph(Paragraph paragraph)
     {
         Report.ParagraphsVisited++;
+        if (_options.RemoveRsidInfo) RemoveRsidAttributes(paragraph);
         ProcessContainer(paragraph);
+    }
+
+    private static readonly HashSet<string> RsidAttributeNames = new(StringComparer.Ordinal) {
+        "rsid", "rsidDel", "rsidP", "rsidR", "rsidRDefault", "rsidRPr", "rsidSect", "rsidTr"
+    };
+
+    private void RemoveRsidAttributes(OpenXmlElement root)
+    {
+        foreach (var element in new[] { root }.Concat(root.Descendants()))
+            foreach (var attribute in element.GetAttributes().Where(a =>
+                a.NamespaceUri == WordNamespace && RsidAttributeNames.Contains(a.LocalName)).ToArray())
+            {
+                element.RemoveAttribute(attribute.LocalName, attribute.NamespaceUri);
+                Report.RsidAttributesRemoved++;
+            }
     }
 
     private void ProcessContainer(OpenXmlCompositeElement container)

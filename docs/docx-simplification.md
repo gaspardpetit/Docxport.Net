@@ -15,7 +15,7 @@ Console.WriteLine($"Merged {result.Report.RunsMerged} runs");
 DxpDocxSimplifier.Simplify("input.docx", "output.docx");
 ```
 
-The document-level API returns a result containing `DocumentBytes` and a report with `PartsChanged`, `ParagraphsVisited`, `RunsMerged`, `TextNodesMerged`, `ProofErrorsRemoved`, and `NoProofRemoved`. Counts describe actual structural changes, not estimates of rendering equivalence. If nothing changes, the returned bytes are identical to the input (in a separate array).
+The document-level API returns a result containing `DocumentBytes` and a report with `PartsChanged`, `ParagraphsVisited`, `RunsMerged`, `TextNodesMerged`, `ProofErrorsRemoved`, `NoProofRemoved`, `RsidAttributesRemoved`, and `RsidElementsRemoved`. Counts describe actual structural changes, not estimates of rendering equivalence. If nothing changes, the returned bytes are identical to the input (in a separate array).
 
 ## Options and compatibility
 
@@ -25,12 +25,15 @@ The document-level API returns a result containing `DocumentBytes` and a report 
 | `ConsolidateTextNodes` / `consolidateTextNodes` | `true` | Join adjacent ordinary text nodes only when whitespace behavior is unambiguous |
 | `RemoveProofErrors` / `removeProofErrors` | `false` | Remove spelling/grammar range markers in processed paragraphs |
 | `RemoveNoProof` / `removeNoProof` | `false` | Remove direct noProof in processed runs and noProof in styles; changes future proofing behavior |
+| `RemoveRsidInfo` / `removeRsidInfo` | `false` | Remove editing-session RSID metadata; loses comparison/merge provenance |
 
 Passing an options object with both consolidation options disabled performs only explicitly enabled cleanup. Future filters can be added as optional properties; existing defaults and the conservative eligibility policy should remain stable. No callbacks, walker internals, or third-party types are part of this public contract.
 
+`RemoveRsidInfo` / `removeRsidInfo` defaults to `false`. When enabled, it removes known WordprocessingML RSID attributes throughout processed Word parts (including styles, numbering and settings), and removes the settings `w:rsids` list and `w:rsid` elements, including style revision identifiers. It preserves tracked revision wrappers, IDs, authors and dates, bookmarks, style references, and unrelated attributes. This discards editing-session provenance used for comparison/merging; it does not accept or reject revisions. The report counts individual attributes and removed element subtrees separately (a settings list counts once, including its entries).
+
 ## Conservative boundaries
 
-The first version merges only nonempty ordinary text runs without run attributes. Different style references or explicit run properties stay distinct, even when inherited formatting makes them look alike. Attributes such as RSIDs are preserved and prevent run merging; RSID stripping is not part of this API.
+The first version merges only nonempty ordinary text runs without run attributes. Different style references or explicit run properties stay distinct, even when inherited formatting makes them look alike. By default, attributes such as RSIDs are preserved and prevent run merging; enable `RemoveRsidInfo` to remove known Word RSIDs before merging. Other attributes remain merge barriers.
 
 The supported property set is deliberately narrow: fonts and style references, bold/italic, case, strike/underline, color/highlight, font size, language, visibility, and proofing flags. Runs with shading, spacing, kerning, scaling, positioning, fit-text, RTL/complex-script directives, revision properties, nested property elements, or extensions stay untouched. This can leave documents partly or entirely fragmented.
 

@@ -108,6 +108,8 @@ export interface DocxSimplificationOptions {
   removeProofErrors?: boolean;
   /** Removes direct and style-based noProof declarations; changes future proofing. */
   removeNoProof?: boolean;
+  /** Removes editing-session RSIDs; preserves tracked revisions but loses comparison/merge provenance. */
+  removeRsidInfo?: boolean;
 }
 export interface DocxSimplificationReport {
   partsChanged: number;
@@ -116,6 +118,8 @@ export interface DocxSimplificationReport {
   textNodesMerged: number;
   proofErrorsRemoved: number;
   noProofRemoved: number;
+  rsidAttributesRemoved: number;
+  rsidElementsRemoved: number;
 }
 export interface DocxSimplificationResult {
   documentBytes: Uint8Array;
