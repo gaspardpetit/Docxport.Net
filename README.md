@@ -415,6 +415,10 @@ if (converter != null)
 - Wingdings 2 left point: `DxpFontSymbols.Substitute("Wingdings 2", (char)0x42)` → `👈`
 - Wingdings 3 arrows: `DxpFontSymbols.Substitute("Wingdings 3", "\u0030\u0031")` → `⭽⭤`
 
+## Cached pagination cues
+
+HTML and Markdown can opt into visible markers for saved DOCX page-boundary hints using `EmitCachedPageBreakAnnotations`. These cues may be stale; they do not split pages or infer page numbers. See [usage and scope](docs/cached-pagination-cues.md).
+
 ## Conservative DOCX simplification
 
 Use `DxpDocxSimplifier.Simplify(docxBytes, options)` to consolidate eligible text runs in a cloned DOCX package, with optional proofing/RSID metadata cleanup and a change report. C# and browser JavaScript APIs are available; field-resolving DOCX export can opt into the same paragraph engine. Existing exports keep their defaults. See [usage, options, and preservation limits](docs/docx-simplification.md).

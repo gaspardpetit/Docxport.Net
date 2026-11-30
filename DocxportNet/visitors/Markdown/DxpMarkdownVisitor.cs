@@ -30,6 +30,7 @@ internal sealed class DxpMarkdownVisitorState
     }
 
     public bool InHeading { get; set; }
+    public bool InCodeParagraph { get; set; }
     public bool FontSpanOpen { get; set; }
     public bool AllCaps { get; set; }
     public bool IsFirstSection { get; set; } = true;
@@ -92,6 +93,8 @@ public sealed record DxpMarkdownVisitorConfig
     public bool EmitSectionHeadersFooters = true;
     public bool EmitUnreferencedBookmarks = true;
     public bool EmitPageNumbers = false;
+    /// <summary>Show source lastRenderedPageBreak markers as cached, possibly stale page cues; does not paginate or infer page numbers.</summary>
+    public bool EmitCachedPageBreakAnnotations = false;
     public bool EmitFieldInstructions = true;
     public bool UsePlainComments = false;
     public bool EmitCustomProperties = true;
@@ -848,6 +851,8 @@ public partial class DxpMarkdownVisitor : DxpVisitor, DxpITextVisitor, IDisposab
             Write(d, normalizedMarker + marker.TextSeparator);
         }
 
+        bool previousCode = _state.InCodeParagraph;
+        _state.InCodeParagraph = isCode;
         bool previousHeading = _state.InHeading;
         if (isHeading)
             _state.InHeading = true;
@@ -888,6 +893,7 @@ public partial class DxpMarkdownVisitor : DxpVisitor, DxpITextVisitor, IDisposab
                 Write(d, "</figcaption>");
             }
             _state.InHeading = previousHeading;
+            _state.InCodeParagraph = previousCode;
             if (isCode)
             {
                 if (_config.UsePlainCodeBlocks)
@@ -1194,6 +1200,14 @@ public partial class DxpMarkdownVisitor : DxpVisitor, DxpITextVisitor, IDisposab
             return string.Empty;
 
         return $"<span style=\"font-size:small\">{HtmlAttr(who)} | {HtmlAttr(when)}</span>";
+    }
+
+    public override void VisitLastRenderedPageBreak(LastRenderedPageBreak pb, DxpIDocumentContext d)
+    {
+        if (!_config.EmitCachedPageBreakAnnotations || _state.InCodeParagraph) return;
+        // Route like surrounding content (including tracked changes and pending aligned tabs).
+        // Keep the source cue inline; do not split table rows or insert block rules.
+        Write(d, "<!-- page break -->");
     }
 
     public override void VisitBreak(Break br, DxpIDocumentContext d)

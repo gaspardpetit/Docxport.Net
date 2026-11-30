@@ -72,6 +72,8 @@ public sealed record DxpHtmlVisitorConfig
     public bool EmitSectionHeadersFooters = true;
     public bool EmitUnreferencedBookmarks = true;
     public bool EmitPageNumbers = false;
+    /// <summary>Show source lastRenderedPageBreak markers as cached, possibly stale page cues; does not paginate or infer page numbers.</summary>
+    public bool EmitCachedPageBreakAnnotations = false;
     public bool EmitFieldInstructions = true;
     public bool UsePlainComments = false;
     public bool EmitCustomProperties = true;
@@ -1657,6 +1659,14 @@ body.dxp-root {
             return string.Empty;
 
         return $"<span style=\"font-size:small\">{HtmlAttr(who)} | {HtmlAttr(when)}</span>";
+    }
+
+    public override void VisitLastRenderedPageBreak(LastRenderedPageBreak pb, DxpIDocumentContext d)
+    {
+        if (!_config.EmitCachedPageBreakAnnotations) return;
+        // Route like surrounding content (including tracked changes and pending aligned tabs).
+        // A phrasing element keeps markers valid inside runs, hyperlinks and table cells.
+        Write(d, "<span class=\"dxp-cached-page-break\" data-pagination-source=\"last-rendered\" role=\"separator\" aria-label=\"Cached page break\" title=\"Cached page break (last saved layout; may be stale)\" style=\"display:inline-block;width:3em;border-top:1px dashed currentColor;vertical-align:middle\"></span>");
     }
 
     public override void VisitBreak(Break br, DxpIDocumentContext d)

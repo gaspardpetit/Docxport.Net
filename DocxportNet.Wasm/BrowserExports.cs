@@ -326,6 +326,7 @@ public static partial class BrowserExports
         if (o.EmitSectionHeadersFooters.HasValue) config.EmitSectionHeadersFooters = o.EmitSectionHeadersFooters.Value;
         if (o.EmitUnreferencedBookmarks.HasValue) config.EmitUnreferencedBookmarks = o.EmitUnreferencedBookmarks.Value;
         if (o.EmitPageNumbers.HasValue) config.EmitPageNumbers = o.EmitPageNumbers.Value;
+        if (o.EmitCachedPageBreakAnnotations.HasValue) config.EmitCachedPageBreakAnnotations = o.EmitCachedPageBreakAnnotations.Value;
         if (o.EmitFieldInstructions.HasValue) config.EmitFieldInstructions = o.EmitFieldInstructions.Value;
         if (o.UsePlainComments.HasValue) config.UsePlainComments = o.UsePlainComments.Value;
         if (o.EmitCustomProperties.HasValue) config.EmitCustomProperties = o.EmitCustomProperties.Value;
@@ -365,6 +366,7 @@ public static partial class BrowserExports
         if (o.EmitSectionHeadersFooters.HasValue) config.EmitSectionHeadersFooters = o.EmitSectionHeadersFooters.Value;
         if (o.EmitUnreferencedBookmarks.HasValue) config.EmitUnreferencedBookmarks = o.EmitUnreferencedBookmarks.Value;
         if (o.EmitPageNumbers.HasValue) config.EmitPageNumbers = o.EmitPageNumbers.Value;
+        if (o.EmitCachedPageBreakAnnotations.HasValue) config.EmitCachedPageBreakAnnotations = o.EmitCachedPageBreakAnnotations.Value;
         if (o.EmitFieldInstructions.HasValue) config.EmitFieldInstructions = o.EmitFieldInstructions.Value;
         if (o.UsePlainComments.HasValue) config.UsePlainComments = o.UsePlainComments.Value;
         if (o.EmitCustomProperties.HasValue) config.EmitCustomProperties = o.EmitCustomProperties.Value;

@@ -44,6 +44,8 @@ export interface HtmlOptions {
   emitSectionHeadersFooters?: boolean;
   emitUnreferencedBookmarks?: boolean;
   emitPageNumbers?: boolean;
+  /** Annotates cached source page boundaries; does not paginate or infer page numbers. */
+  emitCachedPageBreakAnnotations?: boolean;
   emitFieldInstructions?: boolean;
   usePlainComments?: boolean;
   emitCustomProperties?: boolean;
@@ -75,6 +77,8 @@ export interface MarkdownOptions {
   emitSectionHeadersFooters?: boolean;
   emitUnreferencedBookmarks?: boolean;
   emitPageNumbers?: boolean;
+  /** Annotates cached source page boundaries; does not paginate or infer page numbers. */
+  emitCachedPageBreakAnnotations?: boolean;
   emitFieldInstructions?: boolean;
   usePlainComments?: boolean;
   emitCustomProperties?: boolean;
