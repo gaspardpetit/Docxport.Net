@@ -123,4 +123,4 @@ npm pack
 
 The first `docxport` version must be published manually from the validated tarball with npm 2FA and `npm publish <tarball> --access public`. Then configure the package's npm trusted publisher for `gaspardpetit/Docxport.Net`, workflow `publish-npm.yml`, and the `npm publish` action. Published GitHub Releases subsequently publish through OIDC without an npm token.
 
-HTML and Markdown options also accept `emitCachedPageBreakAnnotations: true` (default false). HTML shows a short dashed inline separator and Markdown shows an inline cached-page-break label, without splitting tables or pages. These represent possibly stale `w:lastRenderedPageBreak` source cues, not computed page numbers. See `docs/cached-pagination-cues.md` for scope and examples.
+HTML and Markdown options also accept `emitCachedPageBreakAnnotations: true` (default false). HTML shows a short dashed inline separator and Markdown emits an inline `<!-- page break -->` comment, without splitting tables or pages. These represent possibly stale `w:lastRenderedPageBreak` source cues, not computed page numbers. See `docs/cached-pagination-cues.md` for scope and examples.

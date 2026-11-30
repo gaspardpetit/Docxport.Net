@@ -11,7 +11,7 @@ namespace DocxportNet.Tests;
 public sealed class CachedPageBreakAnnotationTests
 {
     private const string HtmlMarker = "dxp-cached-page-break";
-    private const string MarkdownMarker = " ⟦cached page break⟧ ";
+    private const string MarkdownMarker = "<!-- page break -->";
 
     [Theory]
     [InlineData(false, false)]
@@ -29,7 +29,7 @@ public sealed class CachedPageBreakAnnotationTests
                 new TableCell(new Paragraph(new Run(new Text("Other cell")))))));
         var baseline = Export(input, markdown, rich, false);
         var annotated = Export(input, markdown, rich, true);
-        Assert.DoesNotContain(markdown ? "cached page break" : HtmlMarker, baseline);
+        Assert.DoesNotContain(markdown ? MarkdownMarker : HtmlMarker, baseline);
         Assert.Equal(5, Count(annotated, markdown ? MarkdownMarker : HtmlMarker));
         // No added newlines, table splitting, formatting changes or whitespace outside the cue.
         Assert.Equal(baseline, StripMarkers(annotated, markdown));

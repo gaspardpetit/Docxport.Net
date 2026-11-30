@@ -1206,8 +1206,8 @@ public partial class DxpMarkdownVisitor : DxpVisitor, DxpITextVisitor, IDisposab
     {
         if (!_config.EmitCachedPageBreakAnnotations || _state.InCodeParagraph) return;
         // Route like surrounding content (including tracked changes and pending aligned tabs).
-        // An inline label avoids breaking Markdown table rows, lists or headings.
-        Write(d, " ⟦cached page break⟧ ");
+        // Keep the source cue inline; do not split table rows or insert block rules.
+        Write(d, "<!-- page break -->");
     }
 
     public override void VisitBreak(Break br, DxpIDocumentContext d)
