@@ -414,3 +414,7 @@ if (converter != null)
 - Wingdings peace/ok: `DxpFontSymbols.Substitute("Wingdings", "\u0041\u0042")` → `✌👌`
 - Wingdings 2 left point: `DxpFontSymbols.Substitute("Wingdings 2", (char)0x42)` → `👈`
 - Wingdings 3 arrows: `DxpFontSymbols.Substitute("Wingdings 3", "\u0030\u0031")` → `⭽⭤`
+
+## DOCX simplification research
+
+The planned DOCX simplification work is inspired by [Clippit](https://github.com/sergey-tihon/Clippit) and [Anthropic's run-merging script](https://github.com/anthropics/skills/blob/main/skills/docx/scripts/merge_runs.py). See the [design and behavioral investigation](docs/design/docx-simplification.md) for the proposed preservation rules, buffering approach, and code-reuse assessment. This is experimental planning; the new simplifier is not yet part of the export API.
