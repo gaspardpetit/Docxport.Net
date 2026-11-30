@@ -81,6 +81,7 @@ public sealed class BrowserHtmlOptions
     public bool? EmitSectionHeadersFooters { get; set; }
     public bool? EmitUnreferencedBookmarks { get; set; }
     public bool? EmitPageNumbers { get; set; }
+    public bool? EmitCachedPageBreakAnnotations { get; set; }
     public bool? EmitFieldInstructions { get; set; }
     public bool? UsePlainComments { get; set; }
     public bool? EmitCustomProperties { get; set; }
@@ -113,6 +114,7 @@ public sealed class BrowserMarkdownOptions
     public bool? EmitSectionHeadersFooters { get; set; }
     public bool? EmitUnreferencedBookmarks { get; set; }
     public bool? EmitPageNumbers { get; set; }
+    public bool? EmitCachedPageBreakAnnotations { get; set; }
     public bool? EmitFieldInstructions { get; set; }
     public bool? UsePlainComments { get; set; }
     public bool? EmitCustomProperties { get; set; }
