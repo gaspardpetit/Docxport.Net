@@ -39,6 +39,7 @@ public sealed class BrowserExportRequest
 public sealed class BrowserResolveRequest
 {
     public BrowserFieldOptions? Fields { get; set; }
+    public DxpDocxSimplificationOptions? Simplification { get; set; }
 }
 
 public sealed class BrowserDocumentInfo
@@ -176,6 +177,8 @@ public sealed class BrowserDocEmailEnvelope
     UseStringEnumConverter = true)]
 [JsonSerializable(typeof(BrowserExportRequest))]
 [JsonSerializable(typeof(BrowserResolveRequest))]
+[JsonSerializable(typeof(DxpDocxSimplificationOptions))]
+[JsonSerializable(typeof(DxpDocxSimplificationResult))]
 [JsonSerializable(typeof(BrowserDocumentInfo))]
 [JsonSerializable(typeof(BrowserExportProgress))]
 [JsonSerializable(typeof(BrowserDocEnvelopeEdit[]))]

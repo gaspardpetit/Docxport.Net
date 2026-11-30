@@ -1,6 +1,6 @@
 # Conservative DOCX simplification
 
-Status: design and behavioral investigation; no production simplifier is implemented yet.
+Status: initial implementation is available. See [public API and current preservation limits](../docx-simplification.md). The investigation below records the rationale; its implementation sequence describes the original plan.
 
 Worktree: `D:/git/Docxport.Net-simplifier`, branch `feat/docx-simplification`, based on `main` at `cdc5bb0a` (includes grouped-textbox traversal, PR #324). Keep this work independent of the PDF/Pdfxport integration branch.
 
@@ -14,7 +14,7 @@ Separate the local simplifier's contract from the existing exporter's contract: 
 
 ## First scope
 
-The feature itself is opt-in. The following option names are provisional, not existing API.
+The feature itself is opt-in. The public options are documented in the usage guide; the following table describes the intended operations.
 
 | Operation | Default inside an enabled simplifier | Boundary |
 |---|---|---|

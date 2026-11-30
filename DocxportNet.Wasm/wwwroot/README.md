@@ -72,6 +72,8 @@ const markdown = await docxport.export(docxBytes, {
 const resolvedBytes = await docxport.resolveDocx(docxBytes, {
   fields: { mode: "evaluate", variables: { Customer: "Ada" } }
 });
+const simplified = await docxport.simplifyDocx(docxBytes, { removeProofErrors: true });
+// simplified.documentBytes: Uint8Array; simplified.report: structural change counts.
 const projectedBytes = await docxport.projectDocx(docBytes);
 const plainDocBytes = await docxport.exportDoc(docxBytes);
 // Supply OpenType bytes because the browser does not expose installed font files.
@@ -91,6 +93,7 @@ const latex = await docxport.convertOmml(ommlXml, "latex");
 ```
 
 Standalone OMML conversion also supports `html`, `unicodemath`, and `text`.
+`simplifyDocx` accepts DOCX only and preserves the input package while consolidating eligible ordinary runs/text. It does not evaluate fields. Run/text consolidation defaults on; `removeProofErrors` and `removeNoProof` default off. Unsupported attributes/properties and ambiguous whitespace remain untouched. It is not a universal pixel-identical rendering guarantee. `resolveDocx` additionally accepts a `simplification` options object, separately from its `fields` policy. See the repository's `docs/docx-simplification.md` for full scope and limits.
 DOCX export accepts `mathOutputFormat` (`mathml`, `latex`, `unicodemath`,
 `text`, or `none`) in the HTML, Markdown, and text option groups. Defaults are
 MathML for HTML, LaTeX for Markdown, and readable text for text export.

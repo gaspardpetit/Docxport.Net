@@ -64,6 +64,8 @@ public sealed class DxpExportOptions
     /// DOCX rebuilding preserves reference and cached layout-sensitive fields.
     /// </summary>
     public DxpDocxFieldPolicy? DocxFieldPolicy { get; set; }
+    /// <summary>Optional cleanup of rebuilt DOCX paragraphs. Does not select field evaluation.</summary>
+    public DxpDocxSimplificationOptions? DocxSimplification { get; set; }
     public Func<string?, bool>? FieldEvaluationFilter { get; set; }
     /// <summary>Refresh DATE and TIME fields while preserving all other cached field results.</summary>
     public bool EvaluateDateTimeFieldsInCacheMode { get; set; }
