@@ -1,0 +1,56 @@
+{
+  "purpose": "Behavioral probes only; no Word rendering or production simplifier implementation. Inputs are original minimal fixtures written for this investigation.",
+  "clippit": {
+    "package": "3.10.5",
+    "assembly": "Clippit, Version=3.10.5.0, Culture=neutral, PublicKeyToken=null",
+    "sourceCommitInspected": "6722b6a54ad7a26f9130017c6a93572eea10dc00",
+    "method": "Clippit.Word.MarkupSimplifier.MergeAdjacentSuperfluousRuns(XElement)",
+    "frameworksInPackage": [
+      "net10.0",
+      "net11.0"
+    ]
+  },
+  "anthropic": {
+    "sourceCommit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+    "method": "AST-loaded local helper functions from merge_runs.py plus XML_SPACE/rendered_text from office/helpers/__init__.py",
+    "limitations": "CLI, ZIP handling and automatic removal of proofErr/RSID metadata were not executed."
+  },
+  "cases": [
+    {
+      "name": "equal_properties",
+      "input": "<w:p xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:r><w:rPr><w:b /></w:rPr><w:t>A</w:t></w:r><w:r><w:rPr><w:b /></w:rPr><w:t>B</w:t></w:r></w:p>",
+      "clippitOutput": "<w:p xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:r><w:rPr><w:b /></w:rPr><w:t>AB</w:t></w:r></w:p>",
+      "anthropicHelperOutput": "<w:p xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:r><w:rPr><w:b/></w:rPr><w:t>AB</w:t></w:r></w:p>"
+    },
+    {
+      "name": "inherited_vs_explicit",
+      "input": "<w:p xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:r><w:t>A</w:t></w:r><w:r><w:rPr><w:b /></w:rPr><w:t>B</w:t></w:r></w:p>",
+      "clippitOutput": "<w:p xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:r><w:t>A</w:t></w:r><w:r><w:rPr><w:b /></w:rPr><w:t>B</w:t></w:r></w:p>",
+      "anthropicHelperOutput": "<w:p xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:r><w:t>A</w:t></w:r><w:r><w:rPr><w:b/></w:rPr><w:t>B</w:t></w:r></w:p>"
+    },
+    {
+      "name": "run_attributes",
+      "input": "<w:p xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:r w:rsidR=\"00000001\"><w:t>A</w:t></w:r><w:r w:rsidR=\"00000002\"><w:t>B</w:t></w:r></w:p>",
+      "clippitOutput": "<w:p xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:r><w:t>AB</w:t></w:r></w:p>",
+      "anthropicHelperOutput": "<w:p xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:r w:rsidR=\"00000001\"><w:t>AB</w:t></w:r></w:p>"
+    },
+    {
+      "name": "whitespace_policy",
+      "input": "<w:p xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:r><w:t>A </w:t></w:r><w:r><w:t> B</w:t></w:r></w:p>",
+      "clippitOutput": "<w:p xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:r><w:t>A  B</w:t></w:r></w:p>",
+      "anthropicHelperOutput": "<w:p xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:r><w:t>AB</w:t></w:r></w:p>"
+    },
+    {
+      "name": "multiple_text_nodes",
+      "input": "<w:p xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:r><w:t>A</w:t><w:t>B</w:t></w:r><w:r><w:t>C</w:t></w:r></w:p>",
+      "clippitOutput": "<w:p xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:r><w:t>A</w:t><w:t>B</w:t></w:r><w:r><w:t>C</w:t></w:r></w:p>",
+      "anthropicHelperOutput": "<w:p xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:r><w:t>ABC</w:t></w:r></w:p>"
+    },
+    {
+      "name": "separate_deletions",
+      "input": "<w:p xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:del w:id=\"1\" w:author=\"Editor\" w:date=\"2026-11-30T00:00:00Z\"><w:r><w:delText>A</w:delText></w:r></w:del><w:del w:id=\"2\" w:author=\"Editor\" w:date=\"2026-11-30T00:00:00Z\"><w:r><w:delText>B</w:delText></w:r></w:del></w:p>",
+      "clippitOutput": "<w:p xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:del w:id=\"1\" w:author=\"Editor\" w:date=\"2026-11-30T00:00:00Z\"><w:r><w:delText>AB</w:delText></w:r></w:del></w:p>",
+      "anthropicHelperOutput": "<w:p xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:del w:id=\"1\" w:author=\"Editor\" w:date=\"2026-11-30T00:00:00Z\"><w:r><w:delText>A</w:delText></w:r></w:del><w:del w:id=\"2\" w:author=\"Editor\" w:date=\"2026-11-30T00:00:00Z\"><w:r><w:delText>B</w:delText></w:r></w:del></w:p>"
+    }
+  ]
+}

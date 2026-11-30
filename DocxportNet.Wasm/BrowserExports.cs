@@ -201,6 +201,23 @@ public static partial class BrowserExports
 
     [JSExport]
     [SupportedOSPlatform("browser")]
+    public static string SimplifyDocx(byte[] docxBytes, string optionsJson)
+        => SimplifyDocxCore(docxBytes, optionsJson);
+
+    public static string SimplifyDocxForTests(byte[] docxBytes, string optionsJson)
+        => SimplifyDocxCore(docxBytes, optionsJson);
+
+    private static string SimplifyDocxCore(byte[] docxBytes, string optionsJson)
+    {
+        ValidateBytes(docxBytes);
+        var options = JsonSerializer.Deserialize(optionsJson, BrowserJsonContext.Default.DxpDocxSimplificationOptions)
+            ?? throw new ArgumentException("Simplification options must be a JSON object.", nameof(optionsJson));
+        return JsonSerializer.Serialize(DxpDocxSimplifier.Simplify(docxBytes, options),
+            BrowserJsonContext.Default.DxpDocxSimplificationResult);
+    }
+
+    [JSExport]
+    [SupportedOSPlatform("browser")]
     public static string Inspect(byte[] docxBytes)
         => JsonSerializer.Serialize(InspectCore(docxBytes), BrowserJsonContext.Default.BrowserDocumentInfo);
 
@@ -224,8 +241,9 @@ public static partial class BrowserExports
     {
         ValidateBytes(docxBytes);
         var fields = request.Fields ?? new BrowserFieldOptions();
-        return DxpDocxExport.Export(docxBytes,
-            CreateExportOptions(fields, BrowserFieldMode.Evaluate),
+        var options = CreateExportOptions(fields, BrowserFieldMode.Evaluate);
+        options.DocxSimplification = request.Simplification;
+        return DxpDocxExport.Export(docxBytes, options,
             fieldEval: CreateFieldEval(fields));
     }
 

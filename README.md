@@ -414,3 +414,9 @@ if (converter != null)
 - Wingdings peace/ok: `DxpFontSymbols.Substitute("Wingdings", "\u0041\u0042")` → `✌👌`
 - Wingdings 2 left point: `DxpFontSymbols.Substitute("Wingdings 2", (char)0x42)` → `👈`
 - Wingdings 3 arrows: `DxpFontSymbols.Substitute("Wingdings 3", "\u0030\u0031")` → `⭽⭤`
+
+## Conservative DOCX simplification
+
+Use `DxpDocxSimplifier.Simplify(docxBytes, options)` to consolidate eligible text runs in a cloned DOCX package, with optional proofing cleanup and a change report. C# and browser JavaScript APIs are available; field-resolving DOCX export can opt into the same paragraph engine. Existing exports keep their defaults. See [usage, options, and preservation limits](docs/docx-simplification.md).
+
+This work is inspired by [Clippit](https://github.com/sergey-tihon/Clippit) and [Anthropic's run-merging script](https://github.com/anthropics/skills/blob/main/skills/docx/scripts/merge_runs.py). The [design and behavioral investigation](docs/design/docx-simplification.md) records why the conservative engine is implemented independently.

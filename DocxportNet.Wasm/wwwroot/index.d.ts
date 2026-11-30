@@ -102,7 +102,29 @@ export interface PdfExportRequest extends ExportProgressOptions {
   pdfFontFamily?: string;
 }
 
-export interface ResolveRequest { fields?: FieldOptions; }
+export interface DocxSimplificationOptions {
+  mergeEquivalentRuns?: boolean;
+  consolidateTextNodes?: boolean;
+  removeProofErrors?: boolean;
+  /** Removes direct and style-based noProof declarations; changes future proofing. */
+  removeNoProof?: boolean;
+}
+export interface DocxSimplificationReport {
+  partsChanged: number;
+  paragraphsVisited: number;
+  runsMerged: number;
+  textNodesMerged: number;
+  proofErrorsRemoved: number;
+  noProofRemoved: number;
+}
+export interface DocxSimplificationResult {
+  documentBytes: Uint8Array;
+  report: DocxSimplificationReport;
+}
+export interface ResolveRequest {
+  fields?: FieldOptions;
+  simplification?: DocxSimplificationOptions;
+}
 export interface CoreProperties {
   title: string | null;
   subject: string | null;
@@ -160,6 +182,8 @@ export type DocEnvelopeEdit =
   | { operation: "remove" };
 
 export interface Docxport {
+  /** Simplify a DOCX package without field evaluation or story reconstruction. */
+  simplifyDocx(input: Uint8Array | ArrayBuffer, options?: DocxSimplificationOptions): Promise<DocxSimplificationResult>;
   convertOmml(omml: string, format?: "mathml" | "html" | "latex" | "unicodemath" | "text"): Promise<string>;
   /** Inspect metadata, revisions, and comments in DOCX or binary DOC bytes. */
   inspect(input: Uint8Array | ArrayBuffer): Promise<DocumentInfo>;

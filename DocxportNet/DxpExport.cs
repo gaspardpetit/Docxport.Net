@@ -507,6 +507,8 @@ public static class DxpExport
 
     private static DxpIVisitor WrapWithFieldEvalMiddleware(DxpIVisitor visitor, DxpExportOptions? options, ILogger? logger)
     {
+        if (visitor is DocxportNet.Visitors.Docx.DxpDocxVisitor rebuildingVisitor)
+            rebuildingVisitor.ConfigureSimplification(options?.DocxSimplification);
         var mode = options?.FieldEvalMode ?? DxpFieldEvalExportMode.Evaluate;
         var preserveDocxFields = visitor is DocxportNet.Visitors.Docx.DxpDocxVisitor docxVisitor &&
             (options?.DocxFieldPolicy == DxpDocxFieldPolicy.Preserve ||

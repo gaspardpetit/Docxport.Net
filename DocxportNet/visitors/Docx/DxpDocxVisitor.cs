@@ -32,6 +32,10 @@ public sealed class DxpDocxVisitor : DxpVisitor, IDisposable, IDxpAllHeaderFoote
     private readonly HashSet<string> _rebuiltCommentIds = new(StringComparer.Ordinal);
     public DxpFieldEval FieldEval { get; }
     internal bool HasCallerSuppliedFieldEval { get; }
+    private DxpParagraphSimplifier? _simplifier;
+
+    internal void ConfigureSimplification(DxpDocxSimplificationOptions? options)
+        => _simplifier = options == null ? null : new DxpParagraphSimplifier(options.Snapshot());
 
     public DxpDocxVisitor(ILogger? logger = null, DxpFieldEval? fieldEval = null) : base(logger)
     {
@@ -167,7 +171,13 @@ public sealed class DxpDocxVisitor : DxpVisitor, IDisposable, IDxpAllHeaderFoote
                          .ToArray())
                 reference.Remove();
         }
-        return AppendContainer(shell);
+        var scope = AppendContainer(shell);
+        if (_simplifier == null) return scope;
+        var simplifier = _simplifier;
+        return DxpDisposable.Create(() => {
+            scope.Dispose();
+            simplifier.ProcessParagraph(shell);
+        });
     }
 
     void IDxpDeferredStructuredResultTarget.PrepareForStructuredFieldResult()
@@ -640,6 +650,9 @@ public sealed class DxpDocxVisitor : DxpVisitor, IDisposable, IDxpAllHeaderFoote
             return;
 
         NormalizeInvalidBlockMarkup(_outputDocument);
+        // Normalization can create/split paragraphs; cover those and cloned comments/styles too.
+        // The local pass is idempotent and does not rebuild unrelated subtrees.
+        _simplifier?.ProcessDocument(_outputDocument);
         _outputDocument.MainDocumentPart?.Document?.Save();
         foreach (var part in _outputDocument.MainDocumentPart?.HeaderParts ?? Enumerable.Empty<HeaderPart>())
             part.Header?.Save();

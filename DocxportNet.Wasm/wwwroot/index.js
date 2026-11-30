@@ -83,6 +83,14 @@ export async function createDocxport(options = {}) {
       const result = api.ProjectDocx(requireBytes(input));
       return result instanceof Uint8Array ? result : new Uint8Array(result);
     },
+    async simplifyDocx(input, options = {}) {
+      const result = JSON.parse(api.SimplifyDocx(requireBytes(input), JSON.stringify(options)));
+      const binary = atob(result.documentBytes);
+      return {
+        documentBytes: Uint8Array.from(binary, character => character.charCodeAt(0)),
+        report: result.report
+      };
+    },
     async exportDoc(input, request = {}) {
       const result = api.ExportDoc(requireBytes(input), JSON.stringify(request));
       return result instanceof Uint8Array ? result : new Uint8Array(result);
