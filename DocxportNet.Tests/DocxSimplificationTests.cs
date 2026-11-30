@@ -328,6 +328,73 @@ public sealed class DocxSimplificationTests
         Assert.Throws<ArgumentException>(() => DxpDocxSimplifier.Simplify(Array.Empty<byte>()));
     }
 
+    [Fact]
+    public void RsidCleanupIsOptInEnablesMergingAndPreservesRevisionMetadata()
+    {
+        var p = new Paragraph($"<w:p xmlns:w='{W}' w:rsidP='00000001'><w:r w:rsidR='00000002'><w:t>A</w:t></w:r><w:r w:rsidR='00000003'><w:t>B</w:t></w:r><w:ins w:id='7' w:author='Author' w:date='2026-01-01T00:00:00Z'><w:r w:rsidR='00000004'><w:t>C</w:t></w:r></w:ins></w:p>");
+        var input = Create(p);
+        Assert.Equal(input, DxpDocxSimplifier.Simplify(input).DocumentBytes);
+        var result = DxpDocxSimplifier.Simplify(input, new() { RemoveRsidInfo = true });
+        using var json = JsonDocument.Parse(BrowserExports.SimplifyDocxForTests(input, "{\"removeRsidInfo\":true}"));
+        Assert.Equal(4, json.RootElement.GetProperty("report").GetProperty("rsidAttributesRemoved").GetInt32());
+        Assert.Equal(0, json.RootElement.GetProperty("report").GetProperty("rsidElementsRemoved").GetInt32());
+        using var browserDoc = Open(Convert.FromBase64String(json.RootElement.GetProperty("documentBytes").GetString()!));
+        Assert.Equal("ABC", browserDoc.MainDocumentPart!.Document.InnerText);
+        Assert.Equal(4, result.Report.RsidAttributesRemoved);
+        Assert.Equal(0, result.Report.RsidElementsRemoved);
+        Assert.Equal(1, result.Report.RunsMerged);
+        using var doc = Open(result.DocumentBytes);
+        var output = doc.MainDocumentPart!.Document.Descendants<Paragraph>().Single();
+        Assert.Equal("ABC", output.InnerText);
+        var revision = Assert.Single(output.Elements<InsertedRun>());
+        Assert.Equal("7", revision.Id!.Value);
+        Assert.Equal("Author", revision.Author!.Value);
+        Assert.Equal(new DateTime(2026, 1, 1, 0, 0, 0, DateTimeKind.Utc), revision.Date!.Value);
+        Assert.Empty(new OpenXmlValidator().Validate(doc));
+        var twice = DxpDocxSimplifier.Simplify(result.DocumentBytes, new() { RemoveRsidInfo = true });
+        Assert.Equal(result.DocumentBytes, twice.DocumentBytes);
+        Assert.Equal(0, twice.Report.RsidAttributesRemoved);
+        Assert.Equal(0, twice.Report.PartsChanged);
+        var exported = DxpDocxExport.Export(input, new() {
+            FieldEvalMode = DxpFieldEvalExportMode.None, DocxSimplification = new() { RemoveRsidInfo = true }
+        });
+        Assert.Equal(0, DxpDocxSimplifier.Simplify(exported, new() { RemoveRsidInfo = true }).Report.RsidAttributesRemoved);
+    }
+
+    [Fact]
+    public void RsidCleanupCoversPartsAndPreservesOtherNamespacesAndAttributes()
+    {
+        var attributes = string.Join(" ", new[] { "rsid", "rsidDel", "rsidP", "rsidR", "rsidRDefault", "rsidRPr", "rsidSect", "rsidTr" }
+            .Select(n => $"w:{n}='00000001'"));
+        var input = Create(new Paragraph($"<w:p xmlns:w='{W}' xmlns:ext='urn:keep' {attributes} ext:rsidR='keep' w:future='keep'><w:r><w:t>A</w:t></w:r></w:p>"));
+        using var stream = new MemoryStream();
+        stream.Write(input, 0, input.Length);
+        stream.Position = 0;
+        using (var doc = WordprocessingDocument.Open(stream, true))
+        {
+            var main = doc.MainDocumentPart!;
+            main.AddNewPart<DocumentSettingsPart>().Settings = new Settings($"<w:settings xmlns:w='{W}'><w:rsids><w:rsidRoot w:val='00000001'/><w:rsid w:val='00000001'/></w:rsids></w:settings>");
+            main.AddNewPart<HeaderPart>().Header = new Header($"<w:hdr xmlns:w='{W}'><w:p w:rsidR='00000001'><w:r><w:t>Header</w:t></w:r></w:p></w:hdr>");
+            main.StyleDefinitionsPart!.Styles!.Append(new Style($"<w:style xmlns:w='{W}' w:type='character' w:styleId='Extra'><w:rsid w:val='00000001'/></w:style>"));
+        }
+        input = stream.ToArray();
+        Assert.Equal(input, DxpDocxSimplifier.Simplify(input).DocumentBytes);
+        var result = DxpDocxSimplifier.Simplify(input, new() { RemoveRsidInfo = true, MergeEquivalentRuns = false, ConsolidateTextNodes = false });
+        Assert.Equal(9, result.Report.RsidAttributesRemoved);
+        Assert.Equal(2, result.Report.RsidElementsRemoved);
+        Assert.Equal(4, result.Report.PartsChanged);
+        using var output = Open(result.DocumentBytes);
+        Assert.Empty(output.MainDocumentPart!.DocumentSettingsPart!.Settings!.ChildElements);
+        var paragraph = output.MainDocumentPart.Document.Descendants<Paragraph>().Single();
+        Assert.Equal("keep", paragraph.GetAttribute("rsidR", "urn:keep").Value);
+        Assert.Equal("keep", paragraph.GetAttribute("future", W).Value);
+        Assert.DoesNotContain("rsid", output.MainDocumentPart.StyleDefinitionsPart!.Styles!.OuterXml);
+        var before = Parts(input);
+        var after = Parts(result.DocumentBytes);
+        foreach (var name in before.Keys.Where(n => n != "word/document.xml" && n != "word/settings.xml" && n != "word/styles.xml" && !n.StartsWith("word/header")))
+            Assert.Equal(before[name], after[name]);
+    }
+
     private static Run Bold(string value, bool preserve = false) => new(new RunProperties(new Bold()),
         new Text(value) { Space = preserve ? SpaceProcessingModeValues.Preserve : null });
 
