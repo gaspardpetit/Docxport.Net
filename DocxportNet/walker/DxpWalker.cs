@@ -2660,17 +2660,46 @@ public class DxpWalker
         {
             // Look for Office 2010 Wordprocessing shape textbox: <wps:txbx>
             // SDK types live under DocumentFormat.OpenXml.Office2010.Word.DrawingShape
-            var txbx = drw
-                .Descendants<DocumentFormat.OpenXml.Office2010.Word.DrawingShape.TextBoxInfo2>() // wps:txbx
-                .FirstOrDefault();
-            if (txbx == null)
-                return;
+            var grouped = drw.Descendants().Any(element => element.LocalName == "wgp" &&
+                element.NamespaceUri == "http://schemas.microsoft.com/office/word/2010/wordprocessingGroup");
+            var textBoxes = grouped
+                ? EnumerateSelectedDrawingTextBoxes(drw, d, v)
+                : drw.Descendants<DocumentFormat.OpenXml.Office2010.Word.DrawingShape.TextBoxInfo2>().Take(1);
+            foreach (var txbx in textBoxes)
+                if (txbx.GetFirstChild<TextBoxContent>() is { } content)
+                    WalkTextBoxContent(content, d, v);
+        }
+    }
 
-            var content = txbx.GetFirstChild<TextBoxContent>(); // w:txbxContent
-            if (content == null)
-                return;
+    private static IEnumerable<DocumentFormat.OpenXml.Office2010.Word.DrawingShape.TextBoxInfo2>
+        EnumerateSelectedDrawingTextBoxes(OpenXmlElement container, DxpDocumentContext d, DxpIVisitor v)
+    {
+        foreach (var child in container.ChildElements)
+        {
+            if (child is DocumentFormat.OpenXml.Office2010.Word.DrawingShape.TextBoxInfo2 textbox)
+            {
+                // Its content is walked normally, including any nested drawings.
+                yield return textbox;
+                continue;
+            }
 
-            WalkTextBoxContent(content, d, v);
+            if (child is AlternateContent alternate)
+            {
+                using (v.VisitAlternateContentBegin(alternate, d))
+                {
+                    OpenXmlElement? selected = alternate.Elements<AlternateContentChoice>()
+                        .FirstOrDefault(choice => v.AcceptAlternateContentChoice(choice,
+                            DxpAlternateContents.GetRequiredPrefixes(choice), d));
+                    selected ??= alternate.Elements<AlternateContentFallback>().FirstOrDefault();
+                    if (selected != null)
+                        foreach (var nested in EnumerateSelectedDrawingTextBoxes(selected, d, v))
+                            yield return nested;
+                }
+                continue;
+            }
+
+            foreach (var nested in EnumerateSelectedDrawingTextBoxes(child, d, v))
+                yield return nested;
         }
     }
 
