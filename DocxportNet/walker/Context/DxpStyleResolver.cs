@@ -418,28 +418,24 @@ public sealed class DxpStyleResolver : DxpIStyleResolver
         return colors;
     }
 
-    internal string? ResolveBaseMarkerGlyphColor(Color? color)
-    {
-        if (color?.ThemeColor == null || color.ThemeTint != null || color.ThemeShade != null)
-            return null;
-        // Word ignores even near-matching glyph caches and maps marker colors once.
-        // Keep the default body-run cache and mapping policy intact.
-        return ResolveThemeRunColor(new Color { ThemeColor = color.ThemeColor.Value }, mapOnce: true);
-    }
+    internal string? ResolveMarkerGlyphThemeColor(Color? color) =>
+        ResolveMarkerThemeColor(color?.ThemeColor?.Value, color?.ThemeTint?.Value, color?.ThemeShade?.Value);
 
-    internal string? ResolveMarkerUnderlineThemeColor(Underline? underline)
+    internal string? ResolveMarkerUnderlineThemeColor(Underline? underline) =>
+        ResolveMarkerThemeColor(underline?.ThemeColor?.Value, underline?.ThemeTint?.Value, underline?.ThemeShade?.Value);
+
+    private string? ResolveMarkerThemeColor(ThemeColorValues? theme, string? tint, string? shade)
     {
-        if (underline?.ThemeColor == null) return null;
+        if (!theme.HasValue) return null;
         // Word treats FF tint as inactive, allowing a shade to take effect.
-        var tint = underline.ThemeTint?.Value;
         var useTint = tint != null && !string.Equals(tint, "FF", StringComparison.OrdinalIgnoreCase);
-        var modifier = useTint ? tint : underline.ThemeShade?.Value;
+        var modifier = useTint ? tint : shade;
         // Intermediate modifier calculations remain on their existing path.
         if (modifier != null && modifier != "00" &&
             !string.Equals(modifier, "FF", StringComparison.OrdinalIgnoreCase)) return null;
-        // Word ignores the underline's RGB cache, including near matches.
+        // Word ignores even near-matching marker RGB caches and maps colors once.
         // A presentation-only view leaves the source and body-run policy intact.
-        var color = ResolveThemeRunColor(new Color { ThemeColor = underline.ThemeColor.Value }, mapOnce: true);
+        var color = ResolveThemeRunColor(new Color { ThemeColor = theme.Value }, mapOnce: true);
         if (color == null || modifier != "00") return color;
         return useTint ? "#FFFFFF" : "#000000";
     }

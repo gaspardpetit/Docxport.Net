@@ -1840,7 +1840,7 @@ body.dxp-root {
     private static string? MarkerGlyphColor(Color? color, DxpIDocumentContext context)
     {
         if (color?.ThemeColor == null) return ExplicitRgbColor(color?.Val?.Value);
-        return context.Styles is DxpStyleResolver styles ? styles.ResolveBaseMarkerGlyphColor(color) : null;
+        return context.Styles is DxpStyleResolver styles ? styles.ResolveMarkerGlyphThemeColor(color) : null;
     }
 
     private static string? MarkerUnderlineColor(Underline? underline, DxpIDocumentContext context)
