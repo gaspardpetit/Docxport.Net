@@ -1933,8 +1933,17 @@ body.dxp-root {
             if (color == null)
             {
                 var properties = DxpNumberingResolver.NormalizeParagraphNumberingProperties(paragraph);
-                // Paragraph-style change history needs a separate per-view import.
-                var inheritStyleColor = properties?.GetFirstChild<ParagraphPropertiesChange>() == null;
+                var styleId = properties?.ParagraphStyleId?.Val?.Value;
+                var inheritStyleColor = true;
+                if (properties?.GetFirstChild<ParagraphPropertiesChange>() is { } paragraphChange)
+                {
+                    if (trackedChangeMode == DxpTrackedChangeMode.RejectChanges)
+                        // A missing previous style means the default style, not
+                        // the currently selected style whose change is rejected.
+                        styleId = paragraphChange.ParagraphPropertiesExtended?.ParagraphStyleId?.Val?.Value;
+                    else if (trackedChangeMode is DxpTrackedChangeMode.SplitChanges or DxpTrackedChangeMode.InlineChanges)
+                        inheritStyleColor = false;
+                }
                 OpenXmlElement? mark = properties?.ParagraphMarkRunProperties;
                 if (mark?.GetFirstChild<ParagraphMarkRunPropertiesChange>() is { } change)
                 {
@@ -1950,7 +1959,7 @@ body.dxp-root {
                 }
                 color = mark?.GetFirstChild<Color>();
                 if (color == null && inheritStyleColor && d.Styles is DxpStyleResolver colorStyles)
-                    color = colorStyles.ResolveListMarkerStyleColor(properties?.ParagraphStyleId?.Val?.Value);
+                    color = colorStyles.ResolveListMarkerStyleColor(styleId);
             }
             if (MarkerGlyphColor(color, d) is { } glyphColor)
                 parts.Add("color:" + glyphColor);

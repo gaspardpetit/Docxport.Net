@@ -61,3 +61,9 @@ document run defaults. Cycle detection uses ordinal case-sensitive IDs to match
 style lookup; genuine-cycle guards remain in the original matrix. The six
 review sources now have 36 CLI pairs: six rich HTML marker-color-only changes
 and 30 byte-identical other outputs, separately recorded in review evidence.
+
+The `style-history-deferred` accepted-view guard is superseded by the
+HtmlMarkerStyleColorHistory follow-up. Its original captured manifest and
+default inline test retain their historical paint. Explicit accepted-mode
+coverage now expects blue; rejected and split output remain unchanged. The
+new group contains fresh accepted/rejected Word and CLI/browser comparisons.

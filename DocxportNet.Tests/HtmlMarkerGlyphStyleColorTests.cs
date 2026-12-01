@@ -138,7 +138,7 @@ public sealed class HtmlMarkerGlyphStyleColorTests
     }
 
     [Fact]
-    public void ParagraphStyleHistoryPreservesExistingPaint()
+    public void ParagraphStyleHistorySelectsRequestedView()
     {
         foreach (var mode in new[] { DxpTrackedChangeMode.AcceptChanges, DxpTrackedChangeMode.RejectChanges, DxpTrackedChangeMode.SplitChanges })
         {
@@ -147,7 +147,10 @@ public sealed class HtmlMarkerGlyphStyleColorTests
             config.TrackedChangeMode = mode;
             var markers = new HtmlParser().ParseDocument(DxpExport.ExportToString(document, new DxpHtmlVisitor(config))).QuerySelectorAll(".dxp-marker");
             Assert.NotEmpty(markers);
-            Assert.All(markers, marker => Assert.DoesNotContain((marker.GetAttribute("style") ?? "").Split(';'), part => part.StartsWith("color:", StringComparison.Ordinal)));
+            Assert.All(markers, marker => {
+                var color = (marker.GetAttribute("style") ?? "").Split(';').FirstOrDefault(part => part.StartsWith("color:", StringComparison.Ordinal));
+                Assert.Equal(mode == DxpTrackedChangeMode.AcceptChanges ? "color:#0000FF" : null, color);
+            });
         }
     }
 }
