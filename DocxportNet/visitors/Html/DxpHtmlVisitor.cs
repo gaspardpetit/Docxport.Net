@@ -1932,7 +1932,10 @@ body.dxp-root {
             var color = rpr.Color;
             if (color == null)
             {
-                OpenXmlElement? mark = DxpNumberingResolver.NormalizeParagraphNumberingProperties(paragraph)?.ParagraphMarkRunProperties;
+                var properties = DxpNumberingResolver.NormalizeParagraphNumberingProperties(paragraph);
+                // Paragraph-style change history needs a separate per-view import.
+                var inheritStyleColor = properties?.GetFirstChild<ParagraphPropertiesChange>() == null;
+                OpenXmlElement? mark = properties?.ParagraphMarkRunProperties;
                 if (mark?.GetFirstChild<ParagraphMarkRunPropertiesChange>() is { } change)
                 {
                     if (trackedChangeMode == DxpTrackedChangeMode.RejectChanges)
@@ -1940,9 +1943,14 @@ body.dxp-root {
                     // Split output shares marker CSS across views. Preserve its
                     // existing history paint until per-view formatting is supported.
                     else if (trackedChangeMode == DxpTrackedChangeMode.SplitChanges)
+                    {
                         mark = null;
+                        inheritStyleColor = false;
+                    }
                 }
                 color = mark?.GetFirstChild<Color>();
+                if (color == null && inheritStyleColor && d.Styles is DxpStyleResolver colorStyles)
+                    color = colorStyles.ResolveListMarkerStyleColor(properties?.ParagraphStyleId?.Val?.Value);
             }
             if (MarkerGlyphColor(color, d) is { } glyphColor)
                 parts.Add("color:" + glyphColor);

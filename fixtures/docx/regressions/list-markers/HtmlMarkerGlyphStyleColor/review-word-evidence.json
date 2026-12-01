@@ -1,0 +1,425 @@
+{
+  "cases": [
+    {
+      "case": "defaults-wrong-type",
+      "wordVersion": "16.0",
+      "wordListStrings": [
+        "a1b",
+        "a2b",
+        "a3b"
+      ],
+      "sourceSha256": "257638963338fdac9331ac19b6cc962971a8a792dd237303b451a57de7a360a6",
+      "wordPdfSha256": "bec53347e0edf79feeeaa715ab56a0f749652cac5b7d73085e56de00308423c4",
+      "expectedGlyphColor": "0000FF",
+      "wordSpans": [
+        {
+          "text": "a1b ",
+          "rgb": "0000FF"
+        },
+        {
+          "text": "Item0 ",
+          "rgb": "0000FF"
+        },
+        {
+          "text": "a2b ",
+          "rgb": "0000FF"
+        },
+        {
+          "text": "Item1 ",
+          "rgb": "0000FF"
+        },
+        {
+          "text": "a3b ",
+          "rgb": "0000FF"
+        },
+        {
+          "text": "Item2 ",
+          "rgb": "0000FF"
+        }
+      ],
+      "cliOutputs": {
+        "rich-html": {
+          "baselineSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "afterSha256Lf": "0741de786bf3074068d08ab2c5824270332e2be9f7bc872da1f3e28c98c861d4",
+          "changed": true
+        },
+        "plain-html": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "rich-markdown": {
+          "baselineSha256Lf": "78f176fff6702d4b09cb52d4b06b6f1775102158e7a6053f067de4383616aed3",
+          "afterSha256Lf": "78f176fff6702d4b09cb52d4b06b6f1775102158e7a6053f067de4383616aed3",
+          "changed": false
+        },
+        "plain-markdown": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        },
+        "accept-text": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        },
+        "reject-text": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        }
+      }
+    },
+    {
+      "case": "defaults-no-styles",
+      "wordVersion": "16.0",
+      "wordListStrings": [
+        "a1b",
+        "a2b",
+        "a3b"
+      ],
+      "sourceSha256": "fa9e81fa5b2c964a33ececf8ca56319bbad1bb83f23678a085ff9519f6a101ce",
+      "wordPdfSha256": "40e61c73b121aef8f2810d7e6eadf72c547e0765f59edd0b06e9254e44d115c1",
+      "expectedGlyphColor": "0000FF",
+      "wordSpans": [
+        {
+          "text": "a1b ",
+          "rgb": "0000FF"
+        },
+        {
+          "text": "Item0 ",
+          "rgb": "0000FF"
+        },
+        {
+          "text": "a2b ",
+          "rgb": "0000FF"
+        },
+        {
+          "text": "Item1 ",
+          "rgb": "0000FF"
+        },
+        {
+          "text": "a3b ",
+          "rgb": "0000FF"
+        },
+        {
+          "text": "Item2 ",
+          "rgb": "0000FF"
+        }
+      ],
+      "cliOutputs": {
+        "rich-html": {
+          "baselineSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "afterSha256Lf": "0741de786bf3074068d08ab2c5824270332e2be9f7bc872da1f3e28c98c861d4",
+          "changed": true
+        },
+        "plain-html": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "rich-markdown": {
+          "baselineSha256Lf": "78f176fff6702d4b09cb52d4b06b6f1775102158e7a6053f067de4383616aed3",
+          "afterSha256Lf": "78f176fff6702d4b09cb52d4b06b6f1775102158e7a6053f067de4383616aed3",
+          "changed": false
+        },
+        "plain-markdown": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        },
+        "accept-text": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        },
+        "reject-text": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        }
+      }
+    },
+    {
+      "case": "defaults-no-default-style",
+      "wordVersion": "16.0",
+      "wordListStrings": [
+        "a1b",
+        "a2b",
+        "a3b"
+      ],
+      "sourceSha256": "320e79495bd2db1ba46d2ce6d1f5910796cb651cb65533fd581ae643272b754a",
+      "wordPdfSha256": "b34e0922d618ccaf91e827130e51ef75382b1125a3068bd79e251e458aaceb01",
+      "expectedGlyphColor": "0000FF",
+      "wordSpans": [
+        {
+          "text": "a1b ",
+          "rgb": "0000FF"
+        },
+        {
+          "text": "Item0 ",
+          "rgb": "0000FF"
+        },
+        {
+          "text": "a2b ",
+          "rgb": "0000FF"
+        },
+        {
+          "text": "Item1 ",
+          "rgb": "0000FF"
+        },
+        {
+          "text": "a3b ",
+          "rgb": "0000FF"
+        },
+        {
+          "text": "Item2 ",
+          "rgb": "0000FF"
+        }
+      ],
+      "cliOutputs": {
+        "rich-html": {
+          "baselineSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "afterSha256Lf": "0741de786bf3074068d08ab2c5824270332e2be9f7bc872da1f3e28c98c861d4",
+          "changed": true
+        },
+        "plain-html": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "rich-markdown": {
+          "baselineSha256Lf": "78f176fff6702d4b09cb52d4b06b6f1775102158e7a6053f067de4383616aed3",
+          "afterSha256Lf": "78f176fff6702d4b09cb52d4b06b6f1775102158e7a6053f067de4383616aed3",
+          "changed": false
+        },
+        "plain-markdown": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        },
+        "accept-text": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        },
+        "reject-text": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        }
+      }
+    },
+    {
+      "case": "defaults-unknown-style",
+      "wordVersion": "16.0",
+      "wordListStrings": [
+        "a1b",
+        "a2b",
+        "a3b"
+      ],
+      "sourceSha256": "23a7cd435c224cedce2db3f7c1cec24457ac20bfcbb7b6f59f80c436917c3bf2",
+      "wordPdfSha256": "5ce48e5986b2ba1e2b260bc54bc3eb04e96443ac1d082d69e0bcb13d6651ce44",
+      "expectedGlyphColor": "0000FF",
+      "wordSpans": [
+        {
+          "text": "a1b ",
+          "rgb": "0000FF"
+        },
+        {
+          "text": "Item0 ",
+          "rgb": "0000FF"
+        },
+        {
+          "text": "a2b ",
+          "rgb": "0000FF"
+        },
+        {
+          "text": "Item1 ",
+          "rgb": "0000FF"
+        },
+        {
+          "text": "a3b ",
+          "rgb": "0000FF"
+        },
+        {
+          "text": "Item2 ",
+          "rgb": "0000FF"
+        }
+      ],
+      "cliOutputs": {
+        "rich-html": {
+          "baselineSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "afterSha256Lf": "0741de786bf3074068d08ab2c5824270332e2be9f7bc872da1f3e28c98c861d4",
+          "changed": true
+        },
+        "plain-html": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "rich-markdown": {
+          "baselineSha256Lf": "78f176fff6702d4b09cb52d4b06b6f1775102158e7a6053f067de4383616aed3",
+          "afterSha256Lf": "78f176fff6702d4b09cb52d4b06b6f1775102158e7a6053f067de4383616aed3",
+          "changed": false
+        },
+        "plain-markdown": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        },
+        "accept-text": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        },
+        "reject-text": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        }
+      }
+    },
+    {
+      "case": "style-case-distinct-own",
+      "wordVersion": "16.0",
+      "wordListStrings": [
+        "a1b",
+        "a2b",
+        "a3b"
+      ],
+      "sourceSha256": "a4901b324749e6eb7ecd72539f4bebeb79c3df3fa8756de339a5099ec3c1b5de",
+      "wordPdfSha256": "f2c237021c1e1278fe6b0e365a25dcadab3fdb607e357e4b031eea27198e9f47",
+      "expectedGlyphColor": "0000FF",
+      "wordSpans": [
+        {
+          "text": "a1b ",
+          "rgb": "0000FF"
+        },
+        {
+          "text": "Item0 ",
+          "rgb": "0000FF"
+        },
+        {
+          "text": "a2b ",
+          "rgb": "0000FF"
+        },
+        {
+          "text": "Item1 ",
+          "rgb": "0000FF"
+        },
+        {
+          "text": "a3b ",
+          "rgb": "0000FF"
+        },
+        {
+          "text": "Item2 ",
+          "rgb": "0000FF"
+        }
+      ],
+      "cliOutputs": {
+        "rich-html": {
+          "baselineSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "afterSha256Lf": "0741de786bf3074068d08ab2c5824270332e2be9f7bc872da1f3e28c98c861d4",
+          "changed": true
+        },
+        "plain-html": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "rich-markdown": {
+          "baselineSha256Lf": "78f176fff6702d4b09cb52d4b06b6f1775102158e7a6053f067de4383616aed3",
+          "afterSha256Lf": "78f176fff6702d4b09cb52d4b06b6f1775102158e7a6053f067de4383616aed3",
+          "changed": false
+        },
+        "plain-markdown": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        },
+        "accept-text": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        },
+        "reject-text": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        }
+      }
+    },
+    {
+      "case": "style-case-distinct-parent",
+      "wordVersion": "16.0",
+      "wordListStrings": [
+        "a1b",
+        "a2b",
+        "a3b"
+      ],
+      "sourceSha256": "dae09bb9ccf2050c576c51addb4fc023324b68c2c8c1efcc730d157090288f52",
+      "wordPdfSha256": "7d25fb212b0e84ef8289b5b853c3f477d57d04b069d6bd1ed37eb3d22ec5ce9d",
+      "expectedGlyphColor": "0000FF",
+      "wordSpans": [
+        {
+          "text": "a1b ",
+          "rgb": "0000FF"
+        },
+        {
+          "text": "Item0 ",
+          "rgb": "0000FF"
+        },
+        {
+          "text": "a2b ",
+          "rgb": "0000FF"
+        },
+        {
+          "text": "Item1 ",
+          "rgb": "0000FF"
+        },
+        {
+          "text": "a3b ",
+          "rgb": "0000FF"
+        },
+        {
+          "text": "Item2 ",
+          "rgb": "0000FF"
+        }
+      ],
+      "cliOutputs": {
+        "rich-html": {
+          "baselineSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "afterSha256Lf": "0741de786bf3074068d08ab2c5824270332e2be9f7bc872da1f3e28c98c861d4",
+          "changed": true
+        },
+        "plain-html": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "rich-markdown": {
+          "baselineSha256Lf": "78f176fff6702d4b09cb52d4b06b6f1775102158e7a6053f067de4383616aed3",
+          "afterSha256Lf": "78f176fff6702d4b09cb52d4b06b6f1775102158e7a6053f067de4383616aed3",
+          "changed": false
+        },
+        "plain-markdown": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        },
+        "accept-text": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        },
+        "reject-text": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        }
+      }
+    }
+  ],
+  "note": "Four regression cases added for review: no selected paragraph style must still inherit document run-default color. Sources derive from style-defaults with style definitions/references removed or made wrong-type. Word opened read-only, exported in-memory without saving source. Two further cases use distinct style IDs Main/main, with inherited or own color. Red document defaults distinguish successful style resolution."
+}
