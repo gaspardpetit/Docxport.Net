@@ -106,6 +106,12 @@ public sealed class HtmlMarkerGlyphStyleColorTests
         => InheritsStyleColourAfterDirectDeclarations(name, "single", "#0000FF", 1, ["a1b", "a2b", "a3b"], false);
 
     [Theory]
+    [InlineData("style-case-distinct-parent")]
+    [InlineData("style-case-distinct-own")]
+    public void CaseDistinctStyleIdsDoNotFormACycle(string name)
+        => InheritsStyleColourAfterDirectDeclarations(name, "single", "#0000FF", 1, ["a1b", "a2b", "a3b"], false);
+
+    [Theory]
     [InlineData("precedence-history-absent", "#0000FF")]
     [InlineData("precedence-history-black", "#000000")]
     public void RejectHistoryUsesPreviousDeclarationBeforeStyle(string name, string expectedColor)

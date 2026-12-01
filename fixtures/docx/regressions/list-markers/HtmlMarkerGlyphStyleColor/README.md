@@ -53,3 +53,11 @@ in all four. These tests reuse the four HTML option/schema/immutability checks;
 they failed before removing the early return for an absent selected style.
 The original 113-case CLI/browser comparison counts above exclude these four
 additional review cases.
+
+Two more review sources, `style-case-distinct-parent` and
+`style-case-distinct-own`, use separate paragraph style IDs `Main` and `main`.
+Word shows blue markers with inherited and own color respectively, against red
+document run defaults. Cycle detection uses ordinal case-sensitive IDs to match
+style lookup; genuine-cycle guards remain in the original matrix. The six
+review sources now have 36 CLI pairs: six rich HTML marker-color-only changes
+and 30 byte-identical other outputs, separately recorded in review evidence.

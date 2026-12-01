@@ -694,7 +694,7 @@ public sealed class DxpStyleResolver : DxpIStyleResolver
         var selected = Find(styleId) ?? _styles?.Elements<Style>().FirstOrDefault(style =>
             (style.Type == null || style.Type.Value == StyleValues.Paragraph) && style.Default?.Value == true);
         var chain = new List<Style>();
-        var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        var seen = new HashSet<string>(StringComparer.Ordinal);
         for (var style = selected; style != null; style = Find(style.BasedOn?.Val?.Value))
         {
             // Word repairs cyclic style inheritance differently. Retain its
