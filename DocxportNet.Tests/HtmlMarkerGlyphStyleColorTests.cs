@@ -98,6 +98,14 @@ public sealed class HtmlMarkerGlyphStyleColorTests
     }
 
     [Theory]
+    [InlineData("defaults-no-styles")]
+    [InlineData("defaults-unknown-style")]
+    [InlineData("defaults-wrong-type")]
+    [InlineData("defaults-no-default-style")]
+    public void DocumentDefaultsApplyWithoutASelectedParagraphStyle(string name)
+        => InheritsStyleColourAfterDirectDeclarations(name, "single", "#0000FF", 1, ["a1b", "a2b", "a3b"], false);
+
+    [Theory]
     [InlineData("precedence-history-absent", "#0000FF")]
     [InlineData("precedence-history-black", "#000000")]
     public void RejectHistoryUsesPreviousDeclarationBeforeStyle(string name, string expectedColor)

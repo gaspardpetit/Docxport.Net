@@ -44,3 +44,12 @@ with LF hashes. Browser components use Arial 12pt on gray to show white paint;
 exact geometry and whole-page layout are outside scope. Local PDF/layout work
 is untouched. General tint/shade arithmetic and the guarded inheritance paths
 remain deferred.
+
+Review regression coverage adds four further sources and Word PDFs, recorded in
+`review-word-evidence.json`: document run defaults with no style definitions,
+an unknown style reference, a wrong-type character reference, or only a
+non-default paragraph style and no selected style. Word displays blue markers
+in all four. These tests reuse the four HTML option/schema/immutability checks;
+they failed before removing the early return for an absent selected style.
+The original 113-case CLI/browser comparison counts above exclude these four
+additional review cases.

@@ -693,7 +693,6 @@ public sealed class DxpStyleResolver : DxpIStyleResolver
         }
         var selected = Find(styleId) ?? _styles?.Elements<Style>().FirstOrDefault(style =>
             (style.Type == null || style.Type.Value == StyleValues.Paragraph) && style.Default?.Value == true);
-        if (selected == null) return null;
         var chain = new List<Style>();
         var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         for (var style = selected; style != null; style = Find(style.BasedOn?.Val?.Value))
