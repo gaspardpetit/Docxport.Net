@@ -38,3 +38,12 @@ and 117 unchanged LF-normalized outputs. The 22 inline/plain-inline pairs are
 also byte-identical. Reused controls add 899 accepted HTML pairs: one existing
 accepted-style-history guard is corrected, and 898 normalized outputs match.
 The separate local-only sequence regression remains unchanged.
+
+## Inline follow-up
+
+The earlier inline guard and comparison counts above describe the original
+accepted/rejected-history PR. The subsequent inline fix uses current style
+color in InlineChanges; split output remains guarded. See
+[inline evidence](inline-evidence.md) and `inline-word-evidence.json` for fresh
+Word markup PDFs and the current expectations, without replacing historical
+captures.

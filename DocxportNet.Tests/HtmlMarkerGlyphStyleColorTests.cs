@@ -23,7 +23,7 @@ public sealed class HtmlMarkerGlyphStyleColorTests
         using var json = JsonDocument.Parse(File.ReadAllText(Path.Combine(FixtureRoot(), "word-evidence.json")));
         foreach (var row in json.RootElement.GetProperty("cases").EnumerateArray())
             yield return [row.GetProperty("case").GetString()!, row.GetProperty("underlineStyle").GetString()!,
-                row.GetProperty("expectedCssColor").GetString(), row.GetProperty("expectedStrikeLines").GetInt32(),
+                (row.TryGetProperty("currentExpectedCssColor", out var currentColor) ? currentColor : row.GetProperty("expectedCssColor")).GetString(), row.GetProperty("expectedStrikeLines").GetInt32(),
                 row.GetProperty("expectedVisibleLabels").EnumerateArray().Select(v => v.GetString()!).ToArray(), row.GetProperty("wordCompatibleStyleMark").GetBoolean()];
     }
 
@@ -140,7 +140,7 @@ public sealed class HtmlMarkerGlyphStyleColorTests
     [Fact]
     public void ParagraphStyleHistorySelectsRequestedView()
     {
-        foreach (var mode in new[] { DxpTrackedChangeMode.AcceptChanges, DxpTrackedChangeMode.RejectChanges, DxpTrackedChangeMode.SplitChanges })
+        foreach (var mode in new[] { DxpTrackedChangeMode.AcceptChanges, DxpTrackedChangeMode.RejectChanges, DxpTrackedChangeMode.SplitChanges, DxpTrackedChangeMode.InlineChanges })
         {
             using var document = WordprocessingDocument.Open(Path.Combine(FixtureRoot(), "source/style-history-deferred.docx"), false);
             var config = DxpHtmlVisitorConfig.CreateRichConfig();
@@ -149,7 +149,7 @@ public sealed class HtmlMarkerGlyphStyleColorTests
             Assert.NotEmpty(markers);
             Assert.All(markers, marker => {
                 var color = (marker.GetAttribute("style") ?? "").Split(';').FirstOrDefault(part => part.StartsWith("color:", StringComparison.Ordinal));
-                Assert.Equal(mode == DxpTrackedChangeMode.AcceptChanges ? "color:#0000FF" : null, color);
+                Assert.Equal(mode is DxpTrackedChangeMode.AcceptChanges or DxpTrackedChangeMode.InlineChanges ? "color:#0000FF" : null, color);
             });
         }
     }

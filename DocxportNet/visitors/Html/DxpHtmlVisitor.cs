@@ -1941,7 +1941,7 @@ body.dxp-root {
                         // A missing previous style means the default style, not
                         // the currently selected style whose change is rejected.
                         styleId = paragraphChange.ParagraphPropertiesExtended?.ParagraphStyleId?.Val?.Value;
-                    else if (trackedChangeMode is DxpTrackedChangeMode.SplitChanges or DxpTrackedChangeMode.InlineChanges)
+                    else if (trackedChangeMode == DxpTrackedChangeMode.SplitChanges)
                         inheritStyleColor = false;
                 }
                 OpenXmlElement? mark = properties?.ParagraphMarkRunProperties;
