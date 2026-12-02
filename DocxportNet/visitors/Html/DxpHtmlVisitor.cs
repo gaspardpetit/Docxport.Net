@@ -1094,9 +1094,37 @@ body.dxp-root {
                 ? markerStyles.ResolveListMarkerDoubleStrike(DxpNumberingResolver.NormalizeParagraphNumberingProperties(p), markerLevel?.NumberingSymbolRunProperties)
                 : markerLevel?.NumberingSymbolRunProperties?.DoubleStrike is { } strike && IsOn(strike.Val);
             var underlineColor = _config.EmitRunColor ? MarkerUnderlineColor(markerLevel?.NumberingSymbolRunProperties?.Underline, d) : null;
-            var markerCss = TryBuildMarkerCss(marker, d, _config.EmitStyleFont, _config.EmitRunColor, p, doubleStrike, underlineColor, _config.TrackedChangeMode, out var separateSingleStrike);
             var underlineWords = markerLevel?.NumberingSymbolRunProperties?.Underline?.Val?.Value == UnderlineValues.Words;
-            Write(d, BuildMarkerHtml(normalizedMarker, markerCss, marker.TextSeparator, markerIsHtml, doubleStrike, separateSingleStrike, underlineWords, underlineColor));
+            string RenderMarker(DxpTrackedChangeMode view)
+            {
+                var markerCss = TryBuildMarkerCss(marker, d, _config.EmitStyleFont, _config.EmitRunColor, p, doubleStrike, underlineColor, view, out var separateSingleStrike);
+                return BuildMarkerHtml(normalizedMarker, markerCss, marker.TextSeparator, markerIsHtml, doubleStrike, separateSingleStrike, underlineWords, underlineColor);
+            }
+            var separateColorViews = false;
+            if (_config.TrackedChangeMode == DxpTrackedChangeMode.SplitChanges && _config.EmitRunColor &&
+                d.KeepAccept && d.KeepReject && paragraph.MarkerAccept == paragraph.MarkerReject &&
+                _state.SuppressFieldDepth == 0 && _state.SuppressParagraphDepth == 0)
+            {
+                // Only paint varies here. Different numbering/marker identities
+                // and paragraphs belonging to one revision view retain their path.
+                var properties = DxpNumberingResolver.NormalizeParagraphNumberingProperties(p);
+                var paragraphChange = properties?.GetFirstChild<ParagraphPropertiesChange>();
+                // The existing marker context can still share an identity when
+                // previous direct numbering differs. Defer that import as well.
+                var sameNumbering = paragraphChange == null || string.Equals(
+                    properties?.NumberingProperties?.OuterXml,
+                    paragraphChange.ParagraphPropertiesExtended?.NumberingProperties?.OuterXml,
+                    StringComparison.Ordinal);
+                separateColorViews = sameNumbering && (paragraphChange != null ||
+                    properties?.ParagraphMarkRunProperties?.GetFirstChild<ParagraphMarkRunPropertiesChange>() != null);
+            }
+            if (separateColorViews)
+            {
+                WriteRouted(DxpHtmlVisitorState.InlineChangeMode.Deleted, RenderMarker(DxpTrackedChangeMode.RejectChanges));
+                WriteRouted(DxpHtmlVisitorState.InlineChangeMode.Inserted, RenderMarker(DxpTrackedChangeMode.AcceptChanges));
+            }
+            else
+                Write(d, RenderMarker(_config.TrackedChangeMode));
         }
 
         if (isCode)

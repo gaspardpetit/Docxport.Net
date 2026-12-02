@@ -47,3 +47,8 @@ color in InlineChanges; split output remains guarded. See
 [inline evidence](inline-evidence.md) and `inline-word-evidence.json` for fresh
 Word markup PDFs and the current expectations, without replacing historical
 captures.
+
+The later HtmlMarkerSplitColor group supersedes shared-paint history guards
+for shared paragraphs whose marker identities and direct numbering snapshots
+match. Its supplemental manifest reuses the original Word PDFs by hash and
+records new per-view split comparisons. Historical captures above are retained.

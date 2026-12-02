@@ -114,14 +114,10 @@ public sealed class HtmlMarkerGlyphParagraphColorTests
     [Theory]
     [InlineData("mark-history-black")]
     [InlineData("mark-history-absent")]
-    public void PreservesSplitHistoryPaint(string name)
+    public void UsesSeparateSplitHistoryPaint(string name)
     {
         using var document = WordprocessingDocument.Open(Path.Combine(FixtureRoot(), "source", name + ".docx"), false);
-        var config = DxpHtmlVisitorConfig.CreateRichConfig();
-        config.TrackedChangeMode = DxpTrackedChangeMode.SplitChanges;
-        var markers = new HtmlParser().ParseDocument(DxpExport.ExportToString(document, new DxpHtmlVisitor(config))).QuerySelectorAll(".dxp-marker");
-        Assert.NotEmpty(markers);
-        Assert.All(markers, marker => Assert.DoesNotContain((marker.GetAttribute("style") ?? "").Split(';'), value => value.StartsWith("color:", StringComparison.Ordinal)));
+        HtmlMarkerSplitColorTests.AssertColors(document, name == "mark-history-black" ? "#000000" : null, "#0000FF");
     }
 
 }

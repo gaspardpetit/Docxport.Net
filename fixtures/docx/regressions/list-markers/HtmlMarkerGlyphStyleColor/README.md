@@ -72,3 +72,8 @@ The inline follow-up also supersedes the default-inline paint for the
 style-history-deferred case. Its currentExpectedCssColor is blue, confirmed
 by the new markup Word capture in HtmlMarkerStyleColorHistory. The original
 manifest CLI/browser captures remain historical; rejection/split are unchanged.
+
+The later HtmlMarkerSplitColor group supersedes shared-paint history guards
+for shared paragraphs whose marker identities and direct numbering snapshots
+match. Its supplemental manifest reuses the original Word PDFs by hash and
+records new per-view split comparisons. Historical captures above are retained.
