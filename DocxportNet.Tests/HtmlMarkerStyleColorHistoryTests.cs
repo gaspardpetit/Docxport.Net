@@ -21,9 +21,12 @@ public sealed class HtmlMarkerStyleColorHistoryTests
     public static IEnumerable<object?[]> Cases()
     {
         using var json = JsonDocument.Parse(File.ReadAllText(Path.Combine(Root(), "word-evidence.json")));
+        using var inlineJson = JsonDocument.Parse(File.ReadAllText(Path.Combine(Root(), "inline-word-evidence.json")));
+        var inlineColors = inlineJson.RootElement.GetProperty("cases").EnumerateArray()
+            .ToDictionary(row => row.GetProperty("case").GetString()!, row => row.GetProperty("expectedCssColor").GetString());
         foreach (var row in json.RootElement.GetProperty("cases").EnumerateArray())
             foreach (var mode in new[] { DxpTrackedChangeMode.AcceptChanges, DxpTrackedChangeMode.RejectChanges, DxpTrackedChangeMode.SplitChanges, DxpTrackedChangeMode.InlineChanges })
-                yield return [row.GetProperty("case").GetString()!, mode, row.GetProperty(mode == DxpTrackedChangeMode.AcceptChanges ? "acceptedCssColor" : mode == DxpTrackedChangeMode.RejectChanges ? "rejectedCssColor" : mode == DxpTrackedChangeMode.InlineChanges ? "inlineCssColor" : "splitCssColor").GetString()];
+                yield return [row.GetProperty("case").GetString()!, mode, mode == DxpTrackedChangeMode.InlineChanges ? inlineColors[row.GetProperty("case").GetString()!] : row.GetProperty(mode == DxpTrackedChangeMode.AcceptChanges ? "acceptedCssColor" : mode == DxpTrackedChangeMode.RejectChanges ? "rejectedCssColor" : "splitCssColor").GetString()];
     }
 
     [Theory]

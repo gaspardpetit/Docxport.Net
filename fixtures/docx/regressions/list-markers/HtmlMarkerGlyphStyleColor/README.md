@@ -67,3 +67,8 @@ HtmlMarkerStyleColorHistory follow-up. Its original captured manifest and
 default inline test retain their historical paint. Explicit accepted-mode
 coverage now expects blue; rejected and split output remain unchanged. The
 new group contains fresh accepted/rejected Word and CLI/browser comparisons.
+
+The inline follow-up also supersedes the default-inline paint for the
+style-history-deferred case. Its currentExpectedCssColor is blue, confirmed
+by the new markup Word capture in HtmlMarkerStyleColorHistory. The original
+manifest CLI/browser captures remain historical; rejection/split are unchanged.

@@ -35953,7 +35953,9 @@
           "matchesWordGlyphColor": false,
           "matchesWordUnderlineHue": true
         }
-      }
+      },
+      "currentExpectedCssColor": "#0000FF",
+      "followUpNote": "Inline mode now uses current style; fresh markup PDF in HtmlMarkerStyleColorHistory/inline-word-evidence.json. Original CLI/browser records describe historical guarded paint."
     }
   ],
   "reusedHtmlControls": [
