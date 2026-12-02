@@ -127,20 +127,16 @@ public sealed class HtmlMarkerGlyphStyleColorTests
     [Theory]
     [InlineData("precedence-history-absent")]
     [InlineData("precedence-history-black")]
-    public void SplitHistoryDoesNotFallThroughToStyle(string name)
+    public void SplitHistoryUsesEachViewsStyleColor(string name)
     {
         using var document = WordprocessingDocument.Open(Path.Combine(FixtureRoot(), "source", name + ".docx"), false);
-        var config = DxpHtmlVisitorConfig.CreateRichConfig();
-        config.TrackedChangeMode = DxpTrackedChangeMode.SplitChanges;
-        var markers = new HtmlParser().ParseDocument(DxpExport.ExportToString(document, new DxpHtmlVisitor(config))).QuerySelectorAll(".dxp-marker");
-        Assert.NotEmpty(markers);
-        Assert.All(markers, marker => Assert.DoesNotContain((marker.GetAttribute("style") ?? "").Split(';'), part => part.StartsWith("color:", StringComparison.Ordinal)));
+        HtmlMarkerSplitColorTests.AssertColors(document, name == "precedence-history-absent" ? "#0000FF" : "#000000", "#FF0000");
     }
 
     [Fact]
     public void ParagraphStyleHistorySelectsRequestedView()
     {
-        foreach (var mode in new[] { DxpTrackedChangeMode.AcceptChanges, DxpTrackedChangeMode.RejectChanges, DxpTrackedChangeMode.SplitChanges, DxpTrackedChangeMode.InlineChanges })
+        foreach (var mode in new[] { DxpTrackedChangeMode.AcceptChanges, DxpTrackedChangeMode.RejectChanges, DxpTrackedChangeMode.InlineChanges })
         {
             using var document = WordprocessingDocument.Open(Path.Combine(FixtureRoot(), "source/style-history-deferred.docx"), false);
             var config = DxpHtmlVisitorConfig.CreateRichConfig();

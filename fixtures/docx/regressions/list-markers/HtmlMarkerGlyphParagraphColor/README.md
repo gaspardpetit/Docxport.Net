@@ -40,3 +40,8 @@ whole-page layout are outside scope. Four existing file-sample_1MB goldens add o
 six explicit black marker colors each, preserving EOF. Fresh Word and the existing
 committed Word PDF both confirm all six bullets black; sampleBlackMarkerControl
 records that evidence. The separate local PDF/layout checkout is untouched.
+
+The later HtmlMarkerSplitColor group supersedes shared-paint history guards
+for shared paragraphs whose marker identities and direct numbering snapshots
+match. Its supplemental manifest reuses the original Word PDFs by hash and
+records new per-view split comparisons. Historical captures above are retained.
