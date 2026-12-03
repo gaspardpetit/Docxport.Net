@@ -77,3 +77,8 @@ The later HtmlMarkerSplitColor group supersedes shared-paint history guards
 for shared paragraphs whose marker identities and direct numbering snapshots
 match. Its supplemental manifest reuses the original Word PDFs by hash and
 records new per-view split comparisons. Historical captures above are retained.
+
+The selected-style cycle follow-up supersedes the style-cycle-own guard:
+currentExpectedCssColor is green, confirmed by the reused Word PDF and fresh
+HtmlMarkerSelectedStyleCycleColor controls. The other cyclic inheritance guards
+remain unchanged. Earlier CLI/browser records stay historical.

@@ -693,6 +693,9 @@ public sealed class DxpStyleResolver : DxpIStyleResolver
         }
         var selected = Find(styleId) ?? _styles?.Elements<Style>().FirstOrDefault(style =>
             (style.Type == null || style.Type.Value == StyleValues.Paragraph) && style.Default?.Value == true);
+        // The selected style's own run declaration needs no basedOn traversal.
+        // Word retains it even when the imported inheritance chain is cyclic.
+        if (Read(selected?.StyleRunProperties) is { } ownColor) return ownColor;
         var chain = new List<Style>();
         var seen = new HashSet<string>(StringComparer.Ordinal);
         for (var style = selected; style != null; style = Find(style.BasedOn?.Val?.Value))

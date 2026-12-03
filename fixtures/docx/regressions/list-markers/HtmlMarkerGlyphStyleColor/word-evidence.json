@@ -31910,7 +31910,9 @@
           "matchesWordGlyphColor": false,
           "matchesWordUnderlineHue": true
         }
-      }
+      },
+      "currentExpectedCssColor": "#00FF00",
+      "followUpNote": "Selected style own run-color is now honored before cyclic basedOn traversal; fresh generic controls and reused Word evidence in HtmlMarkerSelectedStyleCycleColor. Original CLI/browser records retain historical guarded paint."
     },
     {
       "case": "style-cycle-base",
