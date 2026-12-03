@@ -685,6 +685,12 @@ public sealed class DxpStyleResolver : DxpIStyleResolver
             copy.SetAttributes(node.GetAttributes());
             return copy;
         }
+        Color? ReadStyleColor(Style? candidate)
+        {
+            if (Read(candidate?.StyleRunProperties) is { } runColor) return runColor;
+            var mark = candidate?.StyleParagraphProperties?.ChildElements.FirstOrDefault(child => child.LocalName == "rPr" && child.NamespaceUri == word);
+            return Read(mark);
+        }
         Style? Find(string? id)
         {
             if (string.IsNullOrEmpty(id)) return null;
@@ -693,9 +699,9 @@ public sealed class DxpStyleResolver : DxpIStyleResolver
         }
         var selected = Find(styleId) ?? _styles?.Elements<Style>().FirstOrDefault(style =>
             (style.Type == null || style.Type.Value == StyleValues.Paragraph) && style.Default?.Value == true);
-        // The selected style's own run declaration needs no basedOn traversal.
+        // The selected style's own declarations need no basedOn traversal.
         // Word retains it even when the imported inheritance chain is cyclic.
-        if (Read(selected?.StyleRunProperties) is { } ownColor) return ownColor;
+        if (ReadStyleColor(selected) is { } ownColor) return ownColor;
         var chain = new List<Style>();
         var seen = new HashSet<string>(StringComparer.Ordinal);
         for (var style = selected; style != null; style = Find(style.BasedOn?.Val?.Value))
@@ -706,10 +712,7 @@ public sealed class DxpStyleResolver : DxpIStyleResolver
             chain.Add(style);
         }
         foreach (var style in chain)
-        {
-            var mark = style.StyleParagraphProperties?.ChildElements.FirstOrDefault(child => child.LocalName == "rPr" && child.NamespaceUri == word);
-            if ((Read(style.StyleRunProperties) ?? Read(mark)) is { } color) return color;
-        }
+            if (ReadStyleColor(style) is { } color) return color;
         return Read(_docDefaultRunProps);
     }
 

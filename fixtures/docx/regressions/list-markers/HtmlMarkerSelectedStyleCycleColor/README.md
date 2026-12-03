@@ -43,3 +43,8 @@ and272 normalized outputs unchanged.907 earlier rich HTML controls and the
 local-only sequence/hash remain unchanged.27 supported browser cases match
 Word, correcting18 visible mismatches;3 unsupported guards remain unchanged.
 Rich marker HTML is identical across all four revision modes for each source.
+
+The later HtmlMarkerSelectedMarkCycleColor follow-up also handles the selected
+style's own mark declaration before a cyclic chain, after its own run color.
+The original captures and counts above remain historical; inherited cycle
+colors and intermediate modifiers are still guarded.
