@@ -703,17 +703,33 @@ public sealed class DxpStyleResolver : DxpIStyleResolver
         // Word retains it even when the imported inheritance chain is cyclic.
         if (ReadStyleColor(selected) is { } ownColor) return ownColor;
         var chain = new List<Style>();
-        var seen = new HashSet<string>(StringComparer.Ordinal);
+        var seen = new Dictionary<string, int>(StringComparer.Ordinal);
+        int? cycleStart = null;
         for (var style = selected; style != null; style = Find(style.BasedOn?.Val?.Value))
         {
-            // Word repairs cyclic style inheritance differently. Retain its
-            // previous marker paint until that import behavior has its own gate.
-            if (!seen.Add(style.StyleId?.Value ?? "")) return null;
+            var id = style.StyleId?.Value ?? "";
+            if (seen.TryGetValue(id, out var firstIndex))
+            {
+                cycleStart = firstIndex;
+                break;
+            }
+            seen.Add(id, chain.Count);
             chain.Add(style);
         }
-        foreach (var style in chain)
+        // Declarations before the cyclic segment do not depend on its repair.
+        // Cycle members remain guarded (selected own declarations were read above).
+        var readableCount = cycleStart ?? chain.Count;
+        for (var i = 0; i < readableCount; i++)
+        {
+            var style = chain[i];
             if (ReadStyleColor(style) is { } color) return color;
-        return Read(_docDefaultRunProps);
+            // Word treats default/Normal ancestry specially when a cycle follows.
+            // Preserve that import path until its own repair rules are supported.
+            if (cycleStart.HasValue && (style.Default?.Value == true ||
+                string.Equals(style.StyleId?.Value, DxpWordBuiltInStyleId.wdStyleNormal, StringComparison.Ordinal)))
+                return null;
+        }
+        return cycleStart.HasValue ? null : Read(_docDefaultRunProps);
     }
 
     internal bool ResolveListMarkerStrike(ParagraphProperties? paragraph, NumberingSymbolRunProperties? level)
