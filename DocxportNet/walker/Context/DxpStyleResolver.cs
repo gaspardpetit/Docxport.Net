@@ -726,11 +726,10 @@ public sealed class DxpStyleResolver : DxpIStyleResolver
             if (cycleStart.HasValue)
             {
                 // Word drops Normal's cyclic ancestry and uses document defaults.
-                // Reserved Normal names on custom default IDs still need import repair.
-                if (string.Equals(style.StyleId?.Value, DxpWordBuiltInStyleId.wdStyleNormal, StringComparison.Ordinal))
+                // Reserved names on custom IDs follow this rule even without a default flag.
+                if (string.Equals(style.StyleId?.Value, DxpWordBuiltInStyleId.wdStyleNormal, StringComparison.Ordinal) ||
+                    string.Equals(style.StyleName?.Val?.Value, DxpWordBuiltInStyleId.wdStyleNormal, StringComparison.OrdinalIgnoreCase))
                     return Read(_docDefaultRunProps);
-                if (style.Default?.Value == true && string.Equals(style.StyleName?.Val?.Value,
-                    DxpWordBuiltInStyleId.wdStyleNormal, StringComparison.OrdinalIgnoreCase)) return null;
             }
         }
         // Word retains the entry style's own color when an ordinary style

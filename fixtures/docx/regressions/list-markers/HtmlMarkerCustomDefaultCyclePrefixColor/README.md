@@ -49,3 +49,9 @@ cases, fixing 23 visible mismatches; six guards preserve earlier paint.
 
 All 1,086 prior rich HTML controls remain unchanged, as does the local-only
 plain Markdown sequence/hash. No private input or content is submitted.
+
+Follow-up: HtmlMarkerReservedNormalPrefixColor promotes reserved-name,
+reserved-name-lower, reserved-name-upper and reserved-name-flag-off using
+retained Word evidence. Current comparisons are in that new group; counts and
+export/browser records above remain historical. General fallback and deeper
+cycle repair stay outside that follow-up.
