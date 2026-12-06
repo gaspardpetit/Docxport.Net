@@ -43,3 +43,10 @@ normalized outputs unchanged.993 prior rich HTML controls remain identical.
 28 supported browser cases match Word, correcting17 visible mismatches;8 guards
 preserve prior paint. The local-only plain Markdown sequence/hash is checked
 separately; no private inputs or content are submitted.
+
+Follow-up: HtmlMarkerDefaultCycleEntryColor promotes default-entry-guard and
+default-later-guard to supported explicit blue entry declarations using the
+retained Word captures. Counts and CLI/browser records above describe the
+original submission; current comparisons for these cases are in the new group.
+General default fallback, prefix boundaries and deeper cycle members remain
+guarded.
