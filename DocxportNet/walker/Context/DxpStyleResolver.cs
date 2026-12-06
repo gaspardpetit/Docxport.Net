@@ -734,9 +734,24 @@ public sealed class DxpStyleResolver : DxpIStyleResolver
         }
         // Word retains the entry style's own color when an ordinary style
         // inherits it from outside the cycle, including cycles containing a
-        // default/Normal style. Deeper members and default fallback stay guarded.
+        // default/Normal style. Deeper members still require import repair.
         if (cycleStart is > 0)
-            return ReadStyleColor(chain[cycleStart.Value]);
+        {
+            var entry = chain[cycleStart.Value];
+            if (ReadStyleColor(entry) is { } entryColor) return entryColor;
+            // Only the captured entry-first repair uses this Normal fallback.
+            // Other definition orders can retain colors from deeper cycle members.
+            var firstCycleStyle = _styles?.Elements<Style>().FirstOrDefault(candidate =>
+                chain.Skip(cycleStart.Value).Any(member => ReferenceEquals(member, candidate)));
+            if (!ReferenceEquals(firstCycleStyle, entry)) return null;
+            var fallback = _styles?.Elements<Style>().FirstOrDefault(style =>
+                (style.Type == null || style.Type.Value == StyleValues.Paragraph) && style.Default?.Value == true);
+            if (fallback == null || fallback.BasedOn != null ||
+                !(string.Equals(fallback.StyleId?.Value, DxpWordBuiltInStyleId.wdStyleNormal, StringComparison.Ordinal) ||
+                  string.Equals(fallback.StyleName?.Val?.Value, DxpWordBuiltInStyleId.wdStyleNormal, StringComparison.OrdinalIgnoreCase)))
+                return null;
+            return ReadStyleColor(fallback);
+        }
         return cycleStart.HasValue ? null : Read(_docDefaultRunProps);
     }
 

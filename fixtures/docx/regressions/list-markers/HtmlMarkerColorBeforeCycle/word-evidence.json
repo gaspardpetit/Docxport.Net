@@ -1,5 +1,5 @@
 {
-  "scope": "Original prefix-color submission; cycle-entry-guard is promoted by HtmlMarkerCycleEntryColor. Historical CLI/browser records are retained; deeper cycle members/default fallback remain guarded. Cyclic Normal prefix guards promoted by HtmlMarkerCyclicDefaultPrefixColor; earlier export evidence remains historical.",
+  "scope": "Original prefix-color submission; cycle-entry-guard is promoted by HtmlMarkerCycleEntryColor. Historical CLI/browser records are retained; deeper cycle members/default fallback remain guarded. Cyclic Normal prefix guards promoted by HtmlMarkerCyclicDefaultPrefixColor; earlier export evidence remains historical. Unbased Normal-own fallback guard promoted by HtmlMarkerCycleDefaultOwnColor; earlier export evidence remains historical.",
   "cases": [
     {
       "case": "depth1-cycle1",
@@ -3809,8 +3809,8 @@
       "case": "cycle-interior-guard",
       "source": "fixtures/docx/regressions/list-markers/HtmlMarkerColorBeforeCycle/source/cycle-interior-guard.docx",
       "sourceSha256": "e1335c509bee083a75c71794e3dc151e16a313d34315aa4d7cffd6ccdd398830",
-      "expectedCssColor": null,
-      "wordGuard": true,
+      "expectedCssColor": "#FF0000",
+      "wordGuard": false,
       "wordCompatibleStyleMark": false,
       "expectedVisibleLabels": [
         "a1b",
@@ -3934,7 +3934,8 @@
             ]
           }
         }
-      }
+      },
+      "promotionNote": "Outside-cycle entry-first fallback now uses unbased Normal own red; prior export/browser records remain historical. Current comparisons in HtmlMarkerCycleDefaultOwnColor."
     },
     {
       "case": "retained-cycle2-green",
