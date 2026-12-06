@@ -50,3 +50,8 @@ retained Word captures. Counts and CLI/browser records above describe the
 original submission; current comparisons for these cases are in the new group.
 General default fallback, prefix boundaries and deeper cycle members remain
 guarded.
+
+Follow-up: HtmlMarkerCyclicDefaultPrefixColor promotes the cyclic Normal-prefix
+guards using their retained Word evidence. Current comparisons are in that new
+group; counts and export/browser records above remain historical. Custom default
+prefixes, general fallback and deeper cycle repair remain guarded.

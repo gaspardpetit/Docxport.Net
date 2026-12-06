@@ -1,5 +1,5 @@
 {
-  "scope": "Original cycle-entry submission; default-entry-guard/default-later-guard promoted by HtmlMarkerDefaultCycleEntryColor. Historical export/browser evidence is retained; general default repair and deeper cycle inheritance remain guarded.",
+  "scope": "Original cycle-entry submission; default-entry-guard/default-later-guard promoted by HtmlMarkerDefaultCycleEntryColor. Historical export/browser evidence is retained; general default repair and deeper cycle inheritance remain guarded. Cyclic Normal prefix guards promoted by HtmlMarkerCyclicDefaultPrefixColor; earlier export evidence remains historical.",
   "cases": [
     {
       "case": "depth1-cycle1",
@@ -2756,8 +2756,8 @@
       "case": "default-prefix-guard",
       "source": "fixtures/docx/regressions/list-markers/HtmlMarkerCycleEntryColor/source/default-prefix-guard.docx",
       "sourceSha256": "fbf907687bfa57de7411d7085b9610c5977a55b851c3a4bfc05348df24fb2db3",
-      "expectedCssColor": null,
-      "wordGuard": true,
+      "expectedCssColor": "#C08040",
+      "wordGuard": false,
       "wordCompatibleStyleMark": false,
       "expectedVisibleLabels": [
         "a1b",
@@ -2881,14 +2881,15 @@
             ]
           }
         }
-      }
+      },
+      "promotionNote": "Cyclic Normal prefix now uses document-default color; prior CLI/browser records remain historical. Current comparisons in HtmlMarkerCyclicDefaultPrefixColor."
     },
     {
       "case": "unknown-default-guard",
       "source": "fixtures/docx/regressions/list-markers/HtmlMarkerCycleEntryColor/source/unknown-default-guard.docx",
       "sourceSha256": "7b0aaf4025c14083388d68f9d848366248c47411175c7de5648ab0744d22b70a",
-      "expectedCssColor": null,
-      "wordGuard": true,
+      "expectedCssColor": "#C08040",
+      "wordGuard": false,
       "wordCompatibleStyleMark": false,
       "expectedVisibleLabels": [
         "a1b",
@@ -3012,14 +3013,15 @@
             ]
           }
         }
-      }
+      },
+      "promotionNote": "Cyclic Normal prefix now uses document-default color; prior CLI/browser records remain historical. Current comparisons in HtmlMarkerCyclicDefaultPrefixColor."
     },
     {
       "case": "default-ancestor-guard",
       "source": "fixtures/docx/regressions/list-markers/HtmlMarkerCycleEntryColor/source/default-ancestor-guard.docx",
       "sourceSha256": "920732800f6d84ee9a23bdb791ba5c446c1b7d0fcb180b8dfb4cf8f5a967e383",
-      "expectedCssColor": null,
-      "wordGuard": true,
+      "expectedCssColor": "#C08040",
+      "wordGuard": false,
       "wordCompatibleStyleMark": false,
       "expectedVisibleLabels": [
         "a1b",
@@ -3143,14 +3145,15 @@
             ]
           }
         }
-      }
+      },
+      "promotionNote": "Cyclic Normal prefix now uses document-default color; prior CLI/browser records remain historical. Current comparisons in HtmlMarkerCyclicDefaultPrefixColor."
     },
     {
       "case": "default-id-guard",
       "source": "fixtures/docx/regressions/list-markers/HtmlMarkerCycleEntryColor/source/default-id-guard.docx",
       "sourceSha256": "b808eba0971478d3143af21d6e5d67ec91d69fcbe1a9f0d3b74d65d0ecba68ca",
-      "expectedCssColor": null,
-      "wordGuard": true,
+      "expectedCssColor": "#C08040",
+      "wordGuard": false,
       "wordCompatibleStyleMark": false,
       "expectedVisibleLabels": [
         "a1b",
@@ -3274,7 +3277,8 @@
             ]
           }
         }
-      }
+      },
+      "promotionNote": "Cyclic Normal prefix now uses document-default color; prior CLI/browser records remain historical. Current comparisons in HtmlMarkerCyclicDefaultPrefixColor."
     },
     {
       "case": "default-entry-guard",
