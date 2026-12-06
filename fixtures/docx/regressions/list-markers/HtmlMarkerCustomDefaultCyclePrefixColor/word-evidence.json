@@ -1,5 +1,5 @@
 {
-  "scope": "Custom default prefix colors before/at the cycle entry; Normal document-default handling preserved, deeper repair and intermediate modifiers guarded.",
+  "scope": "Custom default prefix colors before/at the cycle entry; Normal document-default handling preserved, deeper repair and intermediate modifiers guarded. Reserved-name guards promoted by HtmlMarkerReservedNormalPrefixColor; earlier export evidence remains historical.",
   "cases": [
     {
       "case": "depth1-cycle1",
@@ -3673,8 +3673,8 @@
       "case": "reserved-name",
       "source": "fixtures/docx/regressions/list-markers/HtmlMarkerCustomDefaultCyclePrefixColor/source/reserved-name.docx",
       "sourceSha256": "3bb8af1deb6124ac129b5a80ea204b1853ea0861d83389d29156123663eef008",
-      "expectedCssColor": null,
-      "wordGuard": true,
+      "expectedCssColor": "#C08040",
+      "wordGuard": false,
       "wordCompatibleStyleMark": false,
       "expectedVisibleLabels": [
         "a1b",
@@ -3798,7 +3798,8 @@
             ]
           }
         }
-      }
+      },
+      "promotionNote": "Reserved Normal names now use document-default color before a cycle, regardless of default flag; prior export/browser records remain historical. Current comparisons in HtmlMarkerReservedNormalPrefixColor."
     },
     {
       "case": "lowercase-id",
@@ -3935,8 +3936,8 @@
       "case": "reserved-name-lower",
       "source": "fixtures/docx/regressions/list-markers/HtmlMarkerCustomDefaultCyclePrefixColor/source/reserved-name-lower.docx",
       "sourceSha256": "b65c81b88d8f29b7529139f8667730cfdb92b570d70672950c1c5d86586a24a7",
-      "expectedCssColor": null,
-      "wordGuard": true,
+      "expectedCssColor": "#C08040",
+      "wordGuard": false,
       "wordCompatibleStyleMark": false,
       "expectedVisibleLabels": [
         "a1b",
@@ -4060,14 +4061,15 @@
             ]
           }
         }
-      }
+      },
+      "promotionNote": "Reserved Normal names now use document-default color before a cycle, regardless of default flag; prior export/browser records remain historical. Current comparisons in HtmlMarkerReservedNormalPrefixColor."
     },
     {
       "case": "reserved-name-upper",
       "source": "fixtures/docx/regressions/list-markers/HtmlMarkerCustomDefaultCyclePrefixColor/source/reserved-name-upper.docx",
       "sourceSha256": "562c866bea00aa5fcf414fbdf7a389110b8a7cee473b037d0b1ef633e1d44557",
-      "expectedCssColor": null,
-      "wordGuard": true,
+      "expectedCssColor": "#C08040",
+      "wordGuard": false,
       "wordCompatibleStyleMark": false,
       "expectedVisibleLabels": [
         "a1b",
@@ -4191,14 +4193,15 @@
             ]
           }
         }
-      }
+      },
+      "promotionNote": "Reserved Normal names now use document-default color before a cycle, regardless of default flag; prior export/browser records remain historical. Current comparisons in HtmlMarkerReservedNormalPrefixColor."
     },
     {
       "case": "reserved-name-flag-off",
       "source": "fixtures/docx/regressions/list-markers/HtmlMarkerCustomDefaultCyclePrefixColor/source/reserved-name-flag-off.docx",
       "sourceSha256": "dae117eeaec9fdbef6a92aa0167d894f782d8a288179dd31cce9492b0d117c48",
-      "expectedCssColor": "#0000FF",
-      "wordGuard": true,
+      "expectedCssColor": "#C08040",
+      "wordGuard": false,
       "wordCompatibleStyleMark": false,
       "expectedVisibleLabels": [
         "a1b",
@@ -4322,7 +4325,8 @@
             ]
           }
         }
-      }
+      },
+      "promotionNote": "Reserved Normal names now use document-default color before a cycle, regardless of default flag; prior export/browser records remain historical. Current comparisons in HtmlMarkerReservedNormalPrefixColor."
     },
     {
       "case": "retained-custom-default",
