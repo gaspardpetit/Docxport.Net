@@ -48,3 +48,9 @@ cases, fixing 23 visible mismatches; four guards preserve earlier paint.
 
 All 1,051 prior rich HTML controls remain unchanged, as does the local-only
 plain Markdown sequence/hash. No private input or content is submitted.
+
+Follow-up: HtmlMarkerCustomDefaultCyclePrefixColor promotes custom-default,
+custom-unknown and custom-ancestor using retained Word evidence. Current
+comparisons are in that new group; counts and export/browser records above
+remain historical. Reserved-name/default repair and deeper cycle paths stay
+guarded.

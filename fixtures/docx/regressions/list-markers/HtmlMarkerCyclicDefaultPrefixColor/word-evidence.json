@@ -1,5 +1,5 @@
 {
-  "scope": "Document-default color at a cyclic default/Normal prefix boundary only; general cycle/default fallback and deeper inheritance remain guarded.",
+  "scope": "Document-default color at a cyclic default/Normal prefix boundary only; general cycle/default fallback and deeper inheritance remain guarded. Custom default guards promoted by HtmlMarkerCustomDefaultCyclePrefixColor; older export evidence remains historical.",
   "cases": [
     {
       "case": "default-green",
@@ -1184,8 +1184,8 @@
       "case": "custom-default",
       "source": "fixtures/docx/regressions/list-markers/HtmlMarkerCyclicDefaultPrefixColor/source/custom-default.docx",
       "sourceSha256": "1994bcc572cc4387170235e536bc018c6d93c181bcc3436e0412de8c539fcde6",
-      "expectedCssColor": null,
-      "wordGuard": true,
+      "expectedCssColor": "#0000FF",
+      "wordGuard": false,
       "wordCompatibleStyleMark": false,
       "expectedVisibleLabels": [
         "a1b",
@@ -1309,14 +1309,15 @@
             ]
           }
         }
-      }
+      },
+      "promotionNote": "Custom default prefix ancestry now supported; earlier export/browser records remain historical. Current comparisons in HtmlMarkerCustomDefaultCyclePrefixColor."
     },
     {
       "case": "custom-unknown",
       "source": "fixtures/docx/regressions/list-markers/HtmlMarkerCyclicDefaultPrefixColor/source/custom-unknown.docx",
       "sourceSha256": "cf0f8be6a811ec920e9033cf7cf3acfde8c8888005264b331499b980027efa01",
-      "expectedCssColor": null,
-      "wordGuard": true,
+      "expectedCssColor": "#0000FF",
+      "wordGuard": false,
       "wordCompatibleStyleMark": false,
       "expectedVisibleLabels": [
         "a1b",
@@ -1440,14 +1441,15 @@
             ]
           }
         }
-      }
+      },
+      "promotionNote": "Custom default prefix ancestry now supported; earlier export/browser records remain historical. Current comparisons in HtmlMarkerCustomDefaultCyclePrefixColor."
     },
     {
       "case": "custom-ancestor",
       "source": "fixtures/docx/regressions/list-markers/HtmlMarkerCyclicDefaultPrefixColor/source/custom-ancestor.docx",
       "sourceSha256": "70898e9b64b47a3c435eb83c39c687e5f6fd01ee3e0c5745711cade2c4324adb",
-      "expectedCssColor": null,
-      "wordGuard": true,
+      "expectedCssColor": "#0000FF",
+      "wordGuard": false,
       "wordCompatibleStyleMark": false,
       "expectedVisibleLabels": [
         "a1b",
@@ -1571,7 +1573,8 @@
             ]
           }
         }
-      }
+      },
+      "promotionNote": "Custom default prefix ancestry now supported; earlier export/browser records remain historical. Current comparisons in HtmlMarkerCustomDefaultCyclePrefixColor."
     },
     {
       "case": "self-cycle",
