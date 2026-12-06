@@ -1,5 +1,5 @@
 {
-  "scope": "Declarations before the first cyclic segment only; selected own colours and ordinary acyclic ancestry preserved. Cycle members/default fallback remain guarded.",
+  "scope": "Original prefix-color submission; cycle-entry-guard is promoted by HtmlMarkerCycleEntryColor. Historical CLI/browser records are retained; deeper cycle members/default fallback remain guarded.",
   "cases": [
     {
       "case": "depth1-cycle1",
@@ -3673,8 +3673,8 @@
       "case": "cycle-entry-guard",
       "source": "fixtures/docx/regressions/list-markers/HtmlMarkerColorBeforeCycle/source/cycle-entry-guard.docx",
       "sourceSha256": "b65dd9ea9967c04066cb9301785cc7924e0651f5d3f71964245c101a910c1241",
-      "expectedCssColor": null,
-      "wordGuard": true,
+      "expectedCssColor": "#0000FF",
+      "wordGuard": false,
       "wordCompatibleStyleMark": false,
       "expectedVisibleLabels": [
         "a1b",
@@ -3798,7 +3798,8 @@
             ]
           }
         }
-      }
+      },
+      "promotionNote": "Cycle-entry color now supported; CLI/browser records below are historical evidence from the prefix-color submission."
     },
     {
       "case": "cycle-interior-guard",

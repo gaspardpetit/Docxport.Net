@@ -44,3 +44,9 @@ Final comparisons:396 target CLI pairs,76 rich marker-color-only changes and
 local-only sequence/hash remain unchanged.26 supported browser cases match
 Word, correcting17 visible mismatches;7 unsupported guards preserve prior paint.
 Rich marker HTML is identical across all four revision modes for each source.
+
+Follow-up: `HtmlMarkerCycleEntryColor` promotes `cycle-entry-guard` to a supported
+blue declaration on the cycle entry. Its expectation now matches the retained
+Word capture. The CLI/browser records and counts above describe the original
+prefix-only submission; current comparisons for this case are in the new group.
+Deeper cycle members and default/Normal repair remain guarded.
