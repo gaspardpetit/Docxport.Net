@@ -52,3 +52,9 @@ cases, fixing 23 visible mismatches; ten guards preserve earlier paint.
 
 All 1,148 prior rich HTML controls remain unchanged, as does the local-only
 plain Markdown sequence/hash. No private input or content is submitted.
+
+Follow-up: HtmlMarkerBasedNormalOwnColor promotes default-basedon-guard and
+default-cycle-guard using retained Word evidence: Normal's own color survives
+its base chain. Current comparisons are in the new group; counts and export/
+browser records above remain historical. Inherited colors without a local
+declaration and other cycle repair remain outside that follow-up.

@@ -1,5 +1,5 @@
 {
-  "scope": "Outside-cycle fallback to an unbased default paragraph style own color; selected-in-cycle,default ancestry,deeper repair and intermediate modifiers guarded.",
+  "scope": "Outside-cycle fallback to an unbased default paragraph style own color; selected-in-cycle,default ancestry,deeper repair and intermediate modifiers guarded. Based/cyclic Normal-own guards promoted by HtmlMarkerBasedNormalOwnColor; earlier export evidence remains historical.",
   "cases": [
     {
       "case": "depth1-cycle1",
@@ -3411,8 +3411,8 @@
       "case": "default-basedon-guard",
       "source": "fixtures/docx/regressions/list-markers/HtmlMarkerCycleDefaultOwnColor/source/default-basedon-guard.docx",
       "sourceSha256": "6eb4922d277beb5a4f7219271fc036d8eaf49c59616a96f5e4a1fb4115a1aa9f",
-      "expectedCssColor": null,
-      "wordGuard": true,
+      "expectedCssColor": "#FF0000",
+      "wordGuard": false,
       "wordCompatibleStyleMark": false,
       "expectedVisibleLabels": [
         "a1b",
@@ -3536,14 +3536,15 @@
             ]
           }
         }
-      }
+      },
+      "promotionNote": "Normal own color now retained independently of its basedOn chain; prior export/browser records remain historical. Current comparisons in HtmlMarkerBasedNormalOwnColor."
     },
     {
       "case": "default-cycle-guard",
       "source": "fixtures/docx/regressions/list-markers/HtmlMarkerCycleDefaultOwnColor/source/default-cycle-guard.docx",
       "sourceSha256": "f59ad1879925b20e86acd5fd56b3fbf9df76669c0136bee1a68dd50edb3739f4",
-      "expectedCssColor": null,
-      "wordGuard": true,
+      "expectedCssColor": "#FF0000",
+      "wordGuard": false,
       "wordCompatibleStyleMark": false,
       "expectedVisibleLabels": [
         "a1b",
@@ -3667,7 +3668,8 @@
             ]
           }
         }
-      }
+      },
+      "promotionNote": "Normal own color now retained independently of its basedOn chain; prior export/browser records remain historical. Current comparisons in HtmlMarkerBasedNormalOwnColor."
     },
     {
       "case": "no-default-color-guard",
