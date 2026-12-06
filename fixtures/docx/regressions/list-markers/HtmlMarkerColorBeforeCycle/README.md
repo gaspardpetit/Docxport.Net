@@ -55,3 +55,9 @@ Follow-up: HtmlMarkerCyclicDefaultPrefixColor promotes the cyclic Normal-prefix
 guards using their retained Word evidence. Current comparisons are in that new
 group; counts and export/browser records above remain historical. Custom default
 prefixes, general fallback and deeper cycle repair remain guarded.
+
+Follow-up: HtmlMarkerCycleDefaultOwnColor promotes the entry-first deeper-cycle
+guard using retained Word evidence: the marker uses unbased Normal's own red,
+not the deeper purple. Current comparisons are in the new group; counts and
+export/browser records above remain historical. Alternate cycle orders and
+general default/cycle repair remain outside that follow-up.
