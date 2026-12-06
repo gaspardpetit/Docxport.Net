@@ -50,3 +50,8 @@ blue declaration on the cycle entry. Its expectation now matches the retained
 Word capture. The CLI/browser records and counts above describe the original
 prefix-only submission; current comparisons for this case are in the new group.
 Deeper cycle members and default/Normal repair remain guarded.
+
+Follow-up: HtmlMarkerCyclicDefaultPrefixColor promotes the cyclic Normal-prefix
+guards using their retained Word evidence. Current comparisons are in that new
+group; counts and export/browser records above remain historical. Custom default
+prefixes, general fallback and deeper cycle repair remain guarded.

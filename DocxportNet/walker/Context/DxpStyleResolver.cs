@@ -723,11 +723,14 @@ public sealed class DxpStyleResolver : DxpIStyleResolver
         {
             var style = chain[i];
             if (ReadStyleColor(style) is { } color) return color;
-            // Word treats default/Normal ancestry specially when a cycle follows.
-            // Preserve that import path until its own repair rules are supported.
-            if (cycleStart.HasValue && (style.Default?.Value == true ||
-                string.Equals(style.StyleId?.Value, DxpWordBuiltInStyleId.wdStyleNormal, StringComparison.Ordinal)))
-                return null;
+            if (cycleStart.HasValue)
+            {
+                // Word drops Normal's cyclic ancestry and uses document defaults.
+                // Custom default styles follow different import rules; keep guarded.
+                if (string.Equals(style.StyleId?.Value, DxpWordBuiltInStyleId.wdStyleNormal, StringComparison.Ordinal))
+                    return Read(_docDefaultRunProps);
+                if (style.Default?.Value == true) return null;
+            }
         }
         // Word retains the entry style's own color when an ordinary style
         // inherits it from outside the cycle, including cycles containing a

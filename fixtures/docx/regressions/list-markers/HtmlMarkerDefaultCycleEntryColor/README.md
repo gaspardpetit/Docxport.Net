@@ -48,3 +48,8 @@ cases, fixing 24 visible mismatches; six guards preserve earlier paint.
 All 1,023 prior rich HTML controls remain unchanged. The local-only plain
 Markdown sequence/hash is also unchanged; no private input or content is
 submitted.
+
+Follow-up: HtmlMarkerCyclicDefaultPrefixColor promotes the cyclic Normal-prefix
+guards using their retained Word evidence. Current comparisons are in that new
+group; counts and export/browser records above remain historical. Custom default
+prefixes, general fallback and deeper cycle repair remain guarded.
