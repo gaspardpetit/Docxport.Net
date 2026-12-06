@@ -1,5 +1,5 @@
 {
-  "scope": "Color on the first cyclic style inherited through a non-default prefix; deeper cycle members and default repair remain guarded.",
+  "scope": "Original cycle-entry submission; default-entry-guard/default-later-guard promoted by HtmlMarkerDefaultCycleEntryColor. Historical export/browser evidence is retained; general default repair and deeper cycle inheritance remain guarded.",
   "cases": [
     {
       "case": "depth1-cycle1",
@@ -3280,8 +3280,8 @@
       "case": "default-entry-guard",
       "source": "fixtures/docx/regressions/list-markers/HtmlMarkerCycleEntryColor/source/default-entry-guard.docx",
       "sourceSha256": "a1664bb530a30331b18477d83783bbdbd6ef749971a7ef79aeb9417dc0257809",
-      "expectedCssColor": null,
-      "wordGuard": true,
+      "expectedCssColor": "#0000FF",
+      "wordGuard": false,
       "wordCompatibleStyleMark": false,
       "expectedVisibleLabels": [
         "a1b",
@@ -3405,7 +3405,8 @@
             ]
           }
         }
-      }
+      },
+      "promotionNote": "Explicit entry color now supported for cycles containing Normal; CLI/browser records below are historical evidence from the original cycle-entry submission."
     },
     {
       "case": "level-precedence",
@@ -4066,8 +4067,8 @@
       "case": "default-later-guard",
       "source": "fixtures/docx/regressions/list-markers/HtmlMarkerCycleEntryColor/source/default-later-guard.docx",
       "sourceSha256": "7cfeec53ded2092fed10a6d820379ba1ca3922241a687df2ca43f7792b2d79bb",
-      "expectedCssColor": null,
-      "wordGuard": true,
+      "expectedCssColor": "#0000FF",
+      "wordGuard": false,
       "wordCompatibleStyleMark": false,
       "expectedVisibleLabels": [
         "a1b",
@@ -4191,7 +4192,8 @@
             ]
           }
         }
-      }
+      },
+      "promotionNote": "Explicit entry color now supported for cycles containing Normal; CLI/browser records below are historical evidence from the original cycle-entry submission."
     },
     {
       "case": "retained-cycle2-green",

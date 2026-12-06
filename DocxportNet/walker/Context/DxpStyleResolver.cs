@@ -730,11 +730,9 @@ public sealed class DxpStyleResolver : DxpIStyleResolver
                 return null;
         }
         // Word retains the entry style's own color when an ordinary style
-        // inherits it from outside the cycle. Deeper cycle members and cycles
-        // containing default/Normal styles still require separate import rules.
-        if (cycleStart is > 0 && !chain.Skip(cycleStart.Value).Any(style =>
-            style.Default?.Value == true || string.Equals(style.StyleId?.Value,
-                DxpWordBuiltInStyleId.wdStyleNormal, StringComparison.Ordinal)))
+        // inherits it from outside the cycle, including cycles containing a
+        // default/Normal style. Deeper members and default fallback stay guarded.
+        if (cycleStart is > 0)
             return ReadStyleColor(chain[cycleStart.Value]);
         return cycleStart.HasValue ? null : Read(_docDefaultRunProps);
     }
