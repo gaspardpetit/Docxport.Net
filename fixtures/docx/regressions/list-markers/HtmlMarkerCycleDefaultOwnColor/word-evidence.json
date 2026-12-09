@@ -1,5 +1,5 @@
 {
-  "scope": "Outside-cycle fallback to an unbased default paragraph style own color; selected-in-cycle,default ancestry,deeper repair and intermediate modifiers guarded. Based/cyclic Normal-own guards promoted by HtmlMarkerBasedNormalOwnColor; earlier export evidence remains historical.",
+  "scope": "Outside-cycle fallback to an unbased default paragraph style own color; selected-in-cycle,default ancestry,deeper repair and intermediate modifiers guarded. Based/cyclic Normal-own guards promoted by HtmlMarkerBasedNormalOwnColor; earlier export evidence remains historical. No-default-flag Normal guard promoted by HtmlMarkerNormalWithoutDefaultFlagColor; earlier export evidence remains historical.",
   "cases": [
     {
       "case": "depth1-cycle1",
@@ -4199,8 +4199,8 @@
       "case": "default-flag-off-guard",
       "source": "fixtures/docx/regressions/list-markers/HtmlMarkerCycleDefaultOwnColor/source/default-flag-off-guard.docx",
       "sourceSha256": "d060aad3d55a5373450de1455df12faee5d8cb78ee1a199e2ff94ab1ced67160",
-      "expectedCssColor": null,
-      "wordGuard": true,
+      "expectedCssColor": "#FF0000",
+      "wordGuard": false,
       "wordCompatibleStyleMark": false,
       "expectedVisibleLabels": [
         "a1b",
@@ -4324,7 +4324,8 @@
             ]
           }
         }
-      }
+      },
+      "promotionNote": "Named Normal now supplies its own fallback color when no paragraph default is flagged; prior export/browser records remain historical. Current comparisons in HtmlMarkerNormalWithoutDefaultFlagColor."
     },
     {
       "case": "default-last",

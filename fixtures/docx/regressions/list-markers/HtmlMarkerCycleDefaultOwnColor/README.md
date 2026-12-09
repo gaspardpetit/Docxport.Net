@@ -58,3 +58,9 @@ default-cycle-guard using retained Word evidence: Normal's own color survives
 its base chain. Current comparisons are in the new group; counts and export/
 browser records above remain historical. Inherited colors without a local
 declaration and other cycle repair remain outside that follow-up.
+
+Follow-up: HtmlMarkerNormalWithoutDefaultFlagColor promotes the retained
+flag-off Normal source using its Word evidence, when no paragraph default
+is flagged. Current comparisons are in the new group; counts and export/
+browser records above remain historical. Explicit default selection and
+other repair boundaries remain unchanged.

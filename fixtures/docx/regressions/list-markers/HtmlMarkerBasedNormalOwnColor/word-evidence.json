@@ -1,5 +1,5 @@
 {
-  "scope": "Entry-first outside-cycle fallback to Normal own color regardless of its basedOn ancestry; inherited colors and alternate repair paths guarded.",
+  "scope": "Entry-first outside-cycle fallback to Normal own color regardless of its basedOn ancestry; inherited colors and alternate repair paths guarded. No-default-flag Normal guard promoted by HtmlMarkerNormalWithoutDefaultFlagColor; earlier export evidence remains historical.",
   "cases": [
     {
       "case": "depth1-cycle1-based",
@@ -4992,8 +4992,8 @@
       "wordPdfSha256": "9b3a725c98ea5950590fb3cc53262f55cc2dda8c85be1d8bd2b8d2acfc8eb5f9",
       "wordVersion": "16.0",
       "case": "retained-HtmlMarkerCycleDefaultOwnColor-default-flag-off-guard",
-      "expectedCssColor": null,
-      "wordGuard": true,
+      "expectedCssColor": "#FF0000",
+      "wordGuard": false,
       "wordGlyphRgb": "FF0000",
       "wordStrikeRgb": [
         "FF0000",
@@ -5108,7 +5108,8 @@
             ]
           }
         }
-      }
+      },
+      "promotionNote": "Named Normal now supplies its own fallback color when no paragraph default is flagged; prior export/browser records remain historical. Current comparisons in HtmlMarkerNormalWithoutDefaultFlagColor."
     },
     {
       "source": "fixtures/docx/regressions/list-markers/HtmlMarkerGlyphStyleColor/source/style-cycle.docx",
