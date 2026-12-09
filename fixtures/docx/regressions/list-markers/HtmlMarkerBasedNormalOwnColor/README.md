@@ -48,3 +48,9 @@ cases, fixing 26 visible mismatches; six guards preserve earlier paint.
 
 All 1,184 prior rich HTML controls remain unchanged, as does the local-only
 plain Markdown sequence/hash. No private input or content is submitted.
+
+Follow-up: HtmlMarkerNormalWithoutDefaultFlagColor promotes the retained
+flag-off Normal source using its Word evidence, when no paragraph default
+is flagged. Current comparisons are in the new group; counts and export/
+browser records above remain historical. Explicit default selection and
+other repair boundaries remain unchanged.
