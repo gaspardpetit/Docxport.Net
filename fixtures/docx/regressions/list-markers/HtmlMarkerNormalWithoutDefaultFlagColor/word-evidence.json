@@ -1,5 +1,5 @@
 {
-  "scope": "Entry-first Normal-own fallback when no paragraph default is flagged; select reserved Normal name, preserve explicit defaults and other repair guards.",
+  "scope": "Entry-first Normal-own fallback when no paragraph default is flagged; select reserved Normal name, preserve explicit defaults and other repair guards. Ordinary flagged-default guard promoted by HtmlMarkerNormalOverCustomDefaultColor; earlier export evidence remains historical.",
   "cases": [
     {
       "case": "depth1-cycle1-off",
@@ -4459,8 +4459,8 @@
       "case": "explicit-other-default-guard",
       "source": "fixtures/docx/regressions/list-markers/HtmlMarkerNormalWithoutDefaultFlagColor/source/explicit-other-default-guard.docx",
       "sourceSha256": "c0bd997602f603affaa520500d63eaace9ed49ffa8f9dd8b5d5075f4a46b7b36",
-      "expectedCssColor": null,
-      "wordGuard": true,
+      "expectedCssColor": "#FF0000",
+      "wordGuard": false,
       "wordCompatibleStyleMark": false,
       "expectedVisibleLabels": [
         "a1b",
@@ -4584,7 +4584,8 @@
             ]
           }
         }
-      }
+      },
+      "promotionNote": "Named Normal now supplies its own color over an ordinary flagged custom default; prior export/browser records remain historical. Current comparisons in HtmlMarkerNormalOverCustomDefaultColor."
     },
     {
       "source": "fixtures/docx/regressions/list-markers/HtmlMarkerCycleDefaultOwnColor/source/default-flag-off-guard.docx",

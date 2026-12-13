@@ -746,14 +746,15 @@ public sealed class DxpStyleResolver : DxpIStyleResolver
             if (!ReferenceEquals(firstCycleStyle, entry)) return null;
             var fallback = _styles?.Elements<Style>().FirstOrDefault(style =>
                 (style.Type == null || style.Type.Value == StyleValues.Paragraph) && style.Default?.Value == true);
-            // Word can retain Normal as the implicit paragraph default without the flag.
-            fallback ??= _styles?.Elements<Style>().FirstOrDefault(style =>
-                (style.Type == null || style.Type.Value == StyleValues.Paragraph) &&
-                string.Equals(style.StyleName?.Val?.Value, DxpWordBuiltInStyleId.wdStyleNormal, StringComparison.OrdinalIgnoreCase));
             if (fallback == null ||
                 !(string.Equals(fallback.StyleId?.Value, DxpWordBuiltInStyleId.wdStyleNormal, StringComparison.Ordinal) ||
                   string.Equals(fallback.StyleName?.Val?.Value, DxpWordBuiltInStyleId.wdStyleNormal, StringComparison.OrdinalIgnoreCase)))
-                return null;
+            {
+                // Word prefers named Normal to an ordinary flagged paragraph default.
+                fallback = _styles?.Elements<Style>().FirstOrDefault(style =>
+                    (style.Type == null || style.Type.Value == StyleValues.Paragraph) &&
+                    string.Equals(style.StyleName?.Val?.Value, DxpWordBuiltInStyleId.wdStyleNormal, StringComparison.OrdinalIgnoreCase));
+            }
             return ReadStyleColor(fallback);
         }
         return cycleStart.HasValue ? null : Read(_docDefaultRunProps);

@@ -49,3 +49,9 @@ cases, fixing 23 visible mismatches; seven guards preserve earlier paint.
 
 All 1,221 prior rich HTML controls remain unchanged, as does the local-only
 plain Markdown sequence/hash. No private input or content is submitted.
+
+Follow-up: HtmlMarkerNormalOverCustomDefaultColor promotes explicit-other-default-guard
+using retained Word evidence. Named Normal's own red wins over the ordinary
+flagged custom default. Current comparisons are in the new group; counts and
+export/browser records above remain historical. Existing Normal-ID priority
+and other repair boundaries remain unchanged.
