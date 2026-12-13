@@ -52,3 +52,9 @@ All 1,256 prior rich HTML controls remain unchanged, as does the local-only
 plain Markdown sequence/hash. A strict cached comparison of all 516 target
 pairs removes only the exact outer marker color declaration and preserves
 every other marker declaration. No private input or content is submitted.
+
+Follow-up: HtmlMarkerNamedNormalIdConflictColor promotes id-priority-guard
+using retained Word evidence. Named Normal's concrete own color wins over
+the flagged Normal ID with another explicit name. Current comparisons are
+in the new group; counts and export/browser records above remain historical.
+Inherited, auto and unsupported theme conflicts retain their prior paint.

@@ -746,6 +746,21 @@ public sealed class DxpStyleResolver : DxpIStyleResolver
             if (!ReferenceEquals(firstCycleStyle, entry)) return null;
             var fallback = _styles?.Elements<Style>().FirstOrDefault(style =>
                 (style.Type == null || style.Type.Value == StyleValues.Paragraph) && style.Default?.Value == true);
+            if (fallback != null &&
+                string.Equals(fallback.StyleId?.Value, DxpWordBuiltInStyleId.wdStyleNormal, StringComparison.Ordinal) &&
+                !string.IsNullOrWhiteSpace(fallback.StyleName?.Val?.Value) &&
+                !string.Equals(fallback.StyleName?.Val?.Value, DxpWordBuiltInStyleId.wdStyleNormal, StringComparison.OrdinalIgnoreCase))
+            {
+                var namedNormal = _styles?.Elements<Style>().FirstOrDefault(style =>
+                    (style.Type == null || style.Type.Value == StyleValues.Paragraph) &&
+                    string.Equals(style.StyleName?.Val?.Value, DxpWordBuiltInStyleId.wdStyleNormal, StringComparison.OrdinalIgnoreCase));
+                // Do not erase usable ID fallback paint for inherited, auto or unsupported colors.
+                if (ReadStyleColor(namedNormal) is { } namedColor &&
+                    (namedColor.ThemeColor != null ? ResolveMarkerGlyphThemeColor(namedColor) != null :
+                     namedColor.Val?.Value is { Length: 6 } rgb &&
+                     uint.TryParse(rgb, NumberStyles.AllowHexSpecifier, CultureInfo.InvariantCulture, out _)))
+                    return namedColor;
+            }
             if (fallback == null ||
                 !(string.Equals(fallback.StyleId?.Value, DxpWordBuiltInStyleId.wdStyleNormal, StringComparison.Ordinal) ||
                   string.Equals(fallback.StyleName?.Val?.Value, DxpWordBuiltInStyleId.wdStyleNormal, StringComparison.OrdinalIgnoreCase)))

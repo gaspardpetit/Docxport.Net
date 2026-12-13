@@ -1,5 +1,5 @@
 {
-  "scope": "Entry-first fallback prefers named Normal over an ordinary flagged custom paragraph default; preserve a selected Normal-role default and other repair guards.",
+  "scope": "Entry-first fallback prefers named Normal over an ordinary flagged custom paragraph default; preserve a selected Normal-role default and other repair guards. Usable own-color ID/name conflict guard promoted by HtmlMarkerNamedNormalIdConflictColor; earlier export evidence remains historical.",
   "cases": [
     {
       "case": "depth1-cycle1-off",
@@ -4852,8 +4852,8 @@
       "case": "id-priority-guard",
       "source": "fixtures/docx/regressions/list-markers/HtmlMarkerNormalOverCustomDefaultColor/source/id-priority-guard.docx",
       "sourceSha256": "1317dc43d38ffe66a618b13e35faff09ce48021bbb74ff372497b91802ff93da",
-      "expectedCssColor": "#0000FF",
-      "wordGuard": true,
+      "expectedCssColor": "#FF0000",
+      "wordGuard": false,
       "wordCompatibleStyleMark": false,
       "expectedVisibleLabels": [
         "a1b",
@@ -4977,7 +4977,8 @@
             ]
           }
         }
-      }
+      },
+      "promotionNote": "Usable named Normal own color now wins over flagged Normal ID with another explicit name; prior export/browser records remain historical. Current comparisons in HtmlMarkerNamedNormalIdConflictColor."
     },
     {
       "case": "already-flagged-normal",
