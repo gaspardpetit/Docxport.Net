@@ -179,6 +179,35 @@ public sealed class SemanticFieldResultTests : TestBase<SemanticFieldResultTests
         Assert.Contains("Suite 200", markdown, StringComparison.Ordinal);
     }
 
+    [Theory]
+    [InlineData("CA", "an Office Action")]
+    [InlineData("CAm", "a provisional refusal")]
+    public void AdjacentQuotedIfBranchesAreSeparateInDocxExport(string countryId, string expected)
+    {
+        static Run[] CountryIf(string separator) =>
+        [
+            Begin(), Code(" IF "),
+            Begin(), Code(" DOCVARIABLE COUNTRYID \\* UPPER "), End(),
+            Code(" = \"CA\" \"an Office Action\"" + separator + "\"a provisional refusal\" "),
+            End()
+        ];
+
+        byte[] source = CreateDocument(body => body.Append(
+            new Paragraph(CountryIf(" ")),
+            new Paragraph(CountryIf("")),
+            new Paragraph(new OpenXmlElement[] { Begin(), Code(" IF \"N\" = \"N\" \"We have been informed that ") }
+                .Concat(CountryIf(""))
+                .Concat(new OpenXmlElement[] { Code(" has been issued.\" \"Other sentence.\" "), End() }))));
+        var eval = new DxpFieldEval(logger: Logger);
+        eval.Context.SetDocVariable("COUNTRYID", countryId);
+
+        using var output = Open(DxpDocxExport.Export(source, SemanticOptions(), Logger, eval));
+        Assert.Equal(
+            new[] { expected, expected, $"We have been informed that {expected} has been issued." },
+            output.MainDocumentPart!.Document.Body!.Elements<Paragraph>()
+                .Select(paragraph => string.Concat(paragraph.Descendants<Text>().Select(text => text.Text))));
+    }
+
     [Fact]
     public void NestedIfComposesWithAdjacentLiteralInSourceOrder()
     {
