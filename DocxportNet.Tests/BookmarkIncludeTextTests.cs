@@ -12,6 +12,30 @@ namespace DocxportNet.Tests;
 public sealed class BookmarkIncludeTextTests
 {
     [Fact]
+    public void IncludePathWithEmptyComplexField_ResolvesFragment()
+    {
+        byte[] master = CreateDocx(new Paragraph(
+            new Run(new FieldChar { FieldCharType = FieldCharValues.Begin }),
+            new Run(new FieldCode(" INCLUDETEXT \"") { Space = SpaceProcessingModeValues.Preserve }),
+            new Run(new FieldChar { FieldCharType = FieldCharValues.Begin }),
+            new Run(new FieldCode(" ") { Space = SpaceProcessingModeValues.Preserve }),
+            new Run(new FieldChar { FieldCharType = FieldCharValues.Separate }),
+            new Run(new FieldChar { FieldCharType = FieldCharValues.End }),
+            new Run(new FieldCode("Bodies/fragment.docx\" ")),
+            new Run(new FieldChar { FieldCharType = FieldCharValues.Separate }),
+            new Run(new FieldChar { FieldCharType = FieldCharValues.End })));
+        using var parent = WordprocessingDocument.Open(new MemoryStream(master), false);
+        var resolver = new StaticResolver(CreateDocx(new Paragraph(new Run(new Text("FRAGMENT")))));
+        var visitor = new DxpPlainTextVisitor(DxpPlainTextVisitorConfig.CreateAcceptConfig());
+        visitor.FieldEval.Context.IncludeTextResolver = resolver;
+
+        string output = Export(parent, visitor);
+
+        Assert.Equal("Bodies/fragment.docx", resolver.LastPath);
+        Assert.Contains("FRAGMENT", output, StringComparison.Ordinal);
+    }
+
+    [Fact]
     public void BookmarkWithinParagraph_SelectsOnlyRangeAndPreservesFormatting()
     {
         byte[] child = CreateDocx(new Paragraph(
@@ -256,9 +280,14 @@ public sealed class BookmarkIncludeTextTests
 
     private sealed class StaticResolver(byte[] content) : IDxpIncludeTextResolver
     {
+        public string? LastPath { get; private set; }
+
         public Task<DxpIncludeTextSource?> ResolveAsync(DxpIncludeTextRequest request,
             DxpFieldEvalContext context, CancellationToken cancellationToken = default)
-            => Task.FromResult<DxpIncludeTextSource?>(new DxpIncludeTextSource("child", content));
+        {
+            LastPath = request.Path;
+            return Task.FromResult<DxpIncludeTextSource?>(new DxpIncludeTextSource("child", content));
+        }
     }
 
     private sealed class SourceResolver(DxpIncludeTextSource source) : IDxpIncludeTextResolver

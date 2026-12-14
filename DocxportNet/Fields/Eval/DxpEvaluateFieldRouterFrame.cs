@@ -314,9 +314,12 @@ internal sealed class DxpEvaluateFieldRouterFrame : DxpMiddleware, DxpIFieldEval
 
     private void ReplayEvents(DxpIDocumentContext d)
     {
+        // Keep a blank child in the parent's expression so its field markers
+        // cannot be replayed as the parent's own instruction boundary.
         if (_allowDeferredCapture &&
             Next is IDxpDeferredFieldSink deferredSink &&
-            !string.IsNullOrWhiteSpace(InstructionText) &&
+            (!string.IsNullOrWhiteSpace(InstructionText) ||
+             Next is DxpEvaluateFieldRouterFrame { _inResult: false }) &&
             deferredSink.TryRecordDeferredField(CreateDeferredField(), d))
         {
             _events.Clear();
