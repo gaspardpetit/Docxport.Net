@@ -64,9 +64,14 @@ internal static class DxpFieldExpressionTokenizer
                         literal.Append('"');
                         continue;
                     }
+                    // Keep adjacent IF arguments separate, even across instruction runs.
+                    if (justClosedQuote && tokens.Count > 0 &&
+                        string.Equals(tokens[0].LiteralText, "IF", StringComparison.OrdinalIgnoreCase))
+                    {
+                        FlushToken(allowEmpty: true);
+                    }
                     inQuote = !inQuote;
-                    if (!inQuote)
-                        justClosedQuote = true;
+                    justClosedQuote = !inQuote;
                     continue;
                 }
 

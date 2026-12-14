@@ -996,7 +996,7 @@ public sealed class DxpFieldEval
     {
         left = op = right = trueText = string.Empty;
         falseText = null;
-        var tokens = TokenizeArgs(argsText);
+        var tokens = TokenizeArgs(argsText, splitAdjacentQuotes: true);
         NormalizeCompactComparison(tokens);
         if (tokens.Count < 4)
             return false;
@@ -1043,7 +1043,7 @@ public sealed class DxpFieldEval
         tokens.Insert(2, compact.Substring(op.Length));
     }
 
-    private List<string> TokenizeArgs(string text)
+    private List<string> TokenizeArgs(string text, bool splitAdjacentQuotes = false)
     {
         var tokens = new List<string>();
         bool inQuote = false;
@@ -1061,9 +1061,14 @@ public sealed class DxpFieldEval
                     current.Append('"');
                     continue;
                 }
+                // An opening quote immediately after a closing quote starts a new IF argument.
+                if (splitAdjacentQuotes && justClosedQuote)
+                {
+                    tokens.Add(current.ToString());
+                    current.Clear();
+                }
                 inQuote = !inQuote;
-                if (!inQuote)
-                    justClosedQuote = true;
+                justClosedQuote = !inQuote;
                 continue;
             }
 

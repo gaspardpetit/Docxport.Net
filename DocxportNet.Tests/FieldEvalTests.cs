@@ -369,6 +369,21 @@ public class FieldEvalTests : TestBase<FieldEvalTests>
         Assert.Equal("Thanks", result.Text);
     }
 
+    [Theory]
+    [InlineData("CA", "an Office Action")]
+    [InlineData("CAm", "a provisional refusal")]
+    public async Task EvalAsync_IfAcceptsAdjacentQuotedBranches(string countryId, string expected)
+    {
+        var eval = new DxpFieldEval(logger: Logger);
+        eval.Context.SetDocVariable("COUNTRYID", countryId);
+
+        var result = await eval.EvalAsync(new DxpFieldInstruction(
+            "IF { DOCVARIABLE COUNTRYID \\* UPPER } = \"CA\" \"an Office Action\"\"a provisional refusal\""));
+
+        Assert.Equal(DxpFieldEvalStatus.Resolved, result.Status);
+        Assert.Equal(expected, result.Text);
+    }
+
     [Fact]
     public async Task EvalAsync_IfAcceptsOperatorAdjacentToQuotedOperand()
     {
