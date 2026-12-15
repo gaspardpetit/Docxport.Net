@@ -33,6 +33,29 @@ public class IncludeTextExpanderTests
     }
 
     [Fact]
+    public void Export_PreservesContinuationParagraphFormattingOnIncludeFallback()
+    {
+        byte[] parent = CreateDocument(
+            new Paragraph(
+                new Run(new FieldChar { FieldCharType = FieldCharValues.Begin }),
+                new Run(new FieldCode(" INCLUDETEXT \"missing.docx\" ") { Space = SpaceProcessingModeValues.Preserve })),
+            new Paragraph(
+                new ParagraphProperties(new Justification { Val = JustificationValues.Center }),
+                new Run(new FieldChar { FieldCharType = FieldCharValues.Separate }),
+                new Run(new Text("Cached content")),
+                new Run(new FieldChar { FieldCharType = FieldCharValues.End }),
+                new Run(new Text(" follows") { Space = SpaceProcessingModeValues.Preserve })));
+
+        byte[] result = DxpDocxExport.Export(parent, fieldEval: new DxpFieldEval());
+
+        using var stream = new MemoryStream(result);
+        using WordprocessingDocument document = WordprocessingDocument.Open(stream, false);
+        Paragraph continuation = Assert.Single(document.MainDocumentPart!.Document.Body!.Elements<Paragraph>(),
+            paragraph => paragraph.InnerText == "Cached content follows");
+        Assert.Equal(JustificationValues.Center, continuation.ParagraphProperties?.Justification?.Val?.Value);
+    }
+
+    [Fact]
     public void Expand_ExpandsIncludeTextAndPreservesOtherFields()
     {
         byte[] child = CreateDocument(new Paragraph(new Run(new Text("CHILD"))));

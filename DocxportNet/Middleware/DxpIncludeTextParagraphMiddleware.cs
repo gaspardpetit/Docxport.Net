@@ -16,6 +16,7 @@ internal sealed class DxpIncludeTextParagraphMiddleware : DxpMiddleware,
     private readonly DxpEvalFieldNodeBufferRecorder _recorder = new();
     private DxpFieldNodeBuffer? _buffer;
     private Paragraph? _paragraph;
+    private readonly List<(Paragraph Paragraph, DxpFieldNodeBuffer Buffer)> _completedParagraphs = new();
     private DxpIDocumentContext? _documentContext;
     private IDxpStructuredFieldSpliceCollector? _previousCollector;
     private bool _rootParagraphClosed;
@@ -37,9 +38,15 @@ internal sealed class DxpIncludeTextParagraphMiddleware : DxpMiddleware,
 
     public override IDisposable VisitParagraphBegin(Paragraph p, DxpIDocumentContext d, DxpIParagraphContext paragraph)
     {
-        if (_buffer != null && _rootParagraphClosed && ReferenceEquals(_documentContext, d))
+        if (_buffer != null && _paragraph != null && _rootParagraphClosed &&
+            ReferenceEquals(_documentContext, d))
         {
-            // Keep the continuation's field results at the splice buffer's root.
+            // Collect each source paragraph separately so inline content keeps
+            // its paragraph properties while expansions stay at the buffer root.
+            _completedParagraphs.Add((_paragraph, _buffer));
+            _paragraph = p;
+            _buffer = new DxpFieldNodeBuffer();
+            _recorder.Reset(_buffer);
             _continuationParagraphOpen = true;
             return DocxportNet.Core.DxpDisposable.Create(() =>
             {
@@ -106,6 +113,8 @@ internal sealed class DxpIncludeTextParagraphMiddleware : DxpMiddleware,
         var buffer = _buffer;
         var paragraph = _paragraph;
         var documentContext = _documentContext;
+        var completedParagraphs = _completedParagraphs.ToArray();
+        _completedParagraphs.Clear();
         _context.StructuredFieldSpliceCollector = _previousCollector;
         _buffer = null;
         _paragraph = null;
@@ -114,6 +123,16 @@ internal sealed class DxpIncludeTextParagraphMiddleware : DxpMiddleware,
         _rootParagraphClosed = false;
 
         if (buffer == null || paragraph == null || documentContext == null)
+            return;
+
+        foreach (var (sourceParagraph, sourceBuffer) in completedParagraphs)
+            ReplayParagraph(documentContext, sourceParagraph, sourceBuffer);
+        ReplayParagraph(documentContext, paragraph, buffer);
+    }
+
+    private void ReplayParagraph(DxpIDocumentContext documentContext, Paragraph paragraph, DxpFieldNodeBuffer buffer)
+    {
+        if (buffer.IsEmpty)
             return;
 
         var parts = buffer.SplitIncludeTextExpansions();
