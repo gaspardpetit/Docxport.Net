@@ -19,6 +19,7 @@ internal sealed class DxpIncludeTextParagraphMiddleware : DxpMiddleware,
     private DxpIDocumentContext? _documentContext;
     private IDxpStructuredFieldSpliceCollector? _previousCollector;
     private bool _rootParagraphClosed;
+    private bool _continuationParagraphOpen;
 
     public DxpIncludeTextParagraphMiddleware(DxpIVisitor next, DxpFieldEval eval, ILogger? logger)
     {
@@ -36,6 +37,16 @@ internal sealed class DxpIncludeTextParagraphMiddleware : DxpMiddleware,
 
     public override IDisposable VisitParagraphBegin(Paragraph p, DxpIDocumentContext d, DxpIParagraphContext paragraph)
     {
+        if (_buffer != null && _rootParagraphClosed && ReferenceEquals(_documentContext, d))
+        {
+            // Keep the continuation's field results at the splice buffer's root.
+            _continuationParagraphOpen = true;
+            return DocxportNet.Core.DxpDisposable.Create(() =>
+            {
+                _continuationParagraphOpen = false;
+                Flush();
+            });
+        }
         if (_buffer != null || !ContainsBlockProducingField(p))
             return base.VisitParagraphBegin(p, d, paragraph);
 
@@ -71,7 +82,7 @@ internal sealed class DxpIncludeTextParagraphMiddleware : DxpMiddleware,
 
     public void Complete()
     {
-        if (_rootParagraphClosed)
+        if (_rootParagraphClosed && !_continuationParagraphOpen)
             Flush(force: true);
     }
 
@@ -112,7 +123,8 @@ internal sealed class DxpIncludeTextParagraphMiddleware : DxpMiddleware,
             ReplayPart(documentContext, paragraph, buffer);
             return;
         }
-        if (parts.Count == 3 && parts[1].Expansion != null)
+        if (parts.Count == 3 && parts[0].Inline != null &&
+            parts[1].Expansion != null && parts[2].Inline != null)
         {
             parts[1].Expansion!.Emit(_next, documentContext, paragraph, parts[0].Inline, parts[2].Inline);
             return;
@@ -121,13 +133,16 @@ internal sealed class DxpIncludeTextParagraphMiddleware : DxpMiddleware,
         {
             var firstExpansion = parts[0].Expansion;
             var secondExpansion = parts[1].Expansion;
-            if (firstExpansion != null)
+            if (firstExpansion != null && parts[1].Inline != null)
+            {
                 firstExpansion.Emit(_next, documentContext, paragraph, null, parts[1].Inline);
-            else if (secondExpansion != null)
+                return;
+            }
+            if (secondExpansion != null && parts[0].Inline != null)
+            {
                 secondExpansion.Emit(_next, documentContext, paragraph, parts[0].Inline, null);
-            else
-                buffer.Replay(_next, documentContext);
-            return;
+                return;
+            }
         }
         if (parts.Count == 1 && parts[0].Expansion is { } onlyExpansion)
         {

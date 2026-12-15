@@ -226,6 +226,12 @@ internal sealed class DxpSemanticFieldEvaluator
         int depth)
     {
         var arguments = tokens.Skip(1)
+            .Where(static token => token.Parts.Count == 0 ||
+                token.Parts.Any(static part => part is not DxpFieldTemplateParagraph))
+            .Select(static token => token.Parts.Any(static part => part is DxpFieldTemplateParagraph)
+                ? new DxpFieldExpressionToken(
+                    token.Parts.Where(static part => part is not DxpFieldTemplateParagraph).ToArray())
+                : token)
             .TakeWhile(static token => token.LiteralText?.StartsWith("\\", StringComparison.Ordinal) != true)
             .ToList();
         if (arguments.Count is < 1 or > 2)
