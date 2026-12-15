@@ -9,6 +9,30 @@ namespace DocxportNet.Tests;
 public class IncludeTextExpanderTests
 {
     [Fact]
+    public void Export_ExpandsCrossParagraphFieldAndFollowingInclude()
+    {
+        byte[] child = CreateDocument(new Paragraph(new Run(new Text("Included text"))));
+        byte[] parent = CreateDocument(
+            new Paragraph(
+                new Run(new FieldChar { FieldCharType = FieldCharValues.Begin }),
+                new Run(new FieldCode(" INCLUDETEXT \"first.docx\" ") { Space = SpaceProcessingModeValues.Preserve })),
+            new Paragraph(
+                new Run(new FieldChar { FieldCharType = FieldCharValues.Separate }),
+                new Run(new Text("cached")),
+                new Run(new FieldChar { FieldCharType = FieldCharValues.End }),
+                CreateIncludeField("second.docx")));
+        var eval = new DxpFieldEval();
+        eval.Context.IncludeTextResolver = new StaticResolver(child);
+
+        byte[] result = DxpDocxExport.Export(parent, fieldEval: eval);
+
+        using var stream = new MemoryStream(result);
+        using WordprocessingDocument document = WordprocessingDocument.Open(stream, false);
+        var text = document.MainDocumentPart!.Document.Body!.Descendants<Text>().Select(node => node.Text);
+        Assert.Equal(new[] { "Included text", "Included text" }, text);
+    }
+
+    [Fact]
     public void Expand_ExpandsIncludeTextAndPreservesOtherFields()
     {
         byte[] child = CreateDocument(new Paragraph(new Run(new Text("CHILD"))));
