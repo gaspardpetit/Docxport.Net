@@ -1,5 +1,5 @@
 {
-  "scope": "Entry-first outside-cycle fallback to Normal own color regardless of its basedOn ancestry; inherited colors and alternate repair paths guarded. No-default-flag Normal guard promoted by HtmlMarkerNormalWithoutDefaultFlagColor; earlier export evidence remains historical.",
+  "scope": "Entry-first outside-cycle fallback to Normal own color regardless of its basedOn ancestry; inherited colors and alternate repair paths guarded. No-default-flag Normal guard promoted by HtmlMarkerNormalWithoutDefaultFlagColor; earlier export evidence remains historical. Acyclic Normal inheritance guard promoted by HtmlMarkerInheritedNormalFallbackColor; earlier export evidence remains historical.",
   "cases": [
     {
       "case": "depth1-cycle1-based",
@@ -4066,8 +4066,8 @@
       "case": "no-own-color-guard",
       "source": "fixtures/docx/regressions/list-markers/HtmlMarkerBasedNormalOwnColor/source/no-own-color-guard.docx",
       "sourceSha256": "88ea1a962e7dea47fe2b178ee53e17bbf5fa929f807f25d019fac77c579d9262",
-      "expectedCssColor": null,
-      "wordGuard": true,
+      "expectedCssColor": "#800080",
+      "wordGuard": false,
       "wordCompatibleStyleMark": false,
       "expectedVisibleLabels": [
         "a1b",
@@ -4191,7 +4191,8 @@
             ]
           }
         }
-      }
+      },
+      "promotionNote": "Selected named Normal fallback now inherits purple through acyclic known ancestry; prior export/browser records remain historical. Current comparisons in HtmlMarkerInheritedNormalFallbackColor."
     },
     {
       "case": "reverse-order-guard",

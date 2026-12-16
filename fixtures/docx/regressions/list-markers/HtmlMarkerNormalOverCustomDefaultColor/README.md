@@ -58,3 +58,9 @@ using retained Word evidence. Named Normal's concrete own color wins over
 the flagged Normal ID with another explicit name. Current comparisons are
 in the new group; counts and export/browser records above remain historical.
 Inherited, auto and unsupported theme conflicts retain their prior paint.
+
+Follow-up: HtmlMarkerInheritedNormalFallbackColor promotes no-own-color-guard
+using retained Word evidence: named Normal inherits purple from its acyclic
+ancestry. Current comparisons are in the new group; counts and export/browser
+records above remain historical. Cyclic ancestry and identity-conflict paint
+remain guarded.

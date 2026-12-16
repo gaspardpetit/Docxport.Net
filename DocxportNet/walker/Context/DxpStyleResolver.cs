@@ -770,7 +770,21 @@ public sealed class DxpStyleResolver : DxpIStyleResolver
                     (style.Type == null || style.Type.Value == StyleValues.Paragraph) &&
                     string.Equals(style.StyleName?.Val?.Value, DxpWordBuiltInStyleId.wdStyleNormal, StringComparison.OrdinalIgnoreCase));
             }
-            return ReadStyleColor(fallback);
+            if (ReadStyleColor(fallback) is { } fallbackColor) return fallbackColor;
+            if (!string.Equals(fallback?.StyleName?.Val?.Value, DxpWordBuiltInStyleId.wdStyleNormal, StringComparison.OrdinalIgnoreCase))
+                return null;
+            // Normal can inherit its fallback color, but Word repairs cyclic
+            // ancestry differently. Validate the known chain before reading it.
+            var fallbackChain = new List<Style>();
+            var fallbackSeen = new HashSet<string>(StringComparer.Ordinal);
+            for (var style = fallback; style != null; style = Find(style.BasedOn?.Val?.Value))
+            {
+                if (!fallbackSeen.Add(style.StyleId?.Value ?? "")) return null;
+                fallbackChain.Add(style);
+            }
+            foreach (var ancestor in fallbackChain.Skip(1))
+                if (ReadStyleColor(ancestor) is { } inheritedColor) return inheritedColor;
+            return null;
         }
         return cycleStart.HasValue ? null : Read(_docDefaultRunProps);
     }
