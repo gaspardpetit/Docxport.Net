@@ -54,3 +54,9 @@ flag-off Normal source using its Word evidence, when no paragraph default
 is flagged. Current comparisons are in the new group; counts and export/
 browser records above remain historical. Explicit default selection and
 other repair boundaries remain unchanged.
+
+Follow-up: HtmlMarkerInheritedNormalFallbackColor promotes no-own-color-guard
+using retained Word evidence: named Normal inherits purple from its acyclic
+ancestry. Current comparisons are in the new group; counts and export/browser
+records above remain historical. Cyclic ancestry and identity-conflict paint
+remain guarded.
