@@ -3675,8 +3675,8 @@
       "case": "no-default-color-guard",
       "source": "fixtures/docx/regressions/list-markers/HtmlMarkerCycleDefaultOwnColor/source/no-default-color-guard.docx",
       "sourceSha256": "69cd607e25fe9de1966b443ef284f16450934c63a1fdc98610999fcb97862d69",
-      "expectedCssColor": null,
-      "wordGuard": true,
+      "expectedCssColor": "#C08040",
+      "wordGuard": false,
       "wordCompatibleStyleMark": false,
       "expectedVisibleLabels": [
         "a1b",
@@ -3800,7 +3800,8 @@
             ]
           }
         }
-      }
+      },
+      "evidenceStatus": "Promoted by HtmlMarkerNormalDocDefaultTailColor; earlier export/browser evidence is historical."
     },
     {
       "case": "reverse-style-order",

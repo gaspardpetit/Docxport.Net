@@ -786,7 +786,8 @@ public sealed class DxpStyleResolver : DxpIStyleResolver
             }
             foreach (var ancestor in fallbackChain.Skip(1))
                 if (ReadStyleColor(ancestor) is { } inheritedColor) return inheritedColor;
-            return null;
+            // A colorless acyclic Normal falls through to document defaults in Word.
+            return Read(_docDefaultRunProps);
         }
         return cycleStart.HasValue ? null : Read(_docDefaultRunProps);
     }

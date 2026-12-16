@@ -3938,8 +3938,8 @@
       "case": "interior-guard",
       "source": "fixtures/docx/regressions/list-markers/HtmlMarkerDefaultCycleEntryColor/source/interior-guard.docx",
       "sourceSha256": "865a3721c510986a537b9a0a4204f5cbc826a7d6984d35dd4c86e662fa3b6432",
-      "expectedCssColor": null,
-      "wordGuard": true,
+      "expectedCssColor": "#C08040",
+      "wordGuard": false,
       "wordCompatibleStyleMark": false,
       "expectedVisibleLabels": [
         "a1b",
@@ -4063,7 +4063,8 @@
             ]
           }
         }
-      }
+      },
+      "evidenceStatus": "Promoted by HtmlMarkerNormalDocDefaultTailColor; earlier export/browser evidence is historical."
     },
     {
       "case": "custom-default-entry",

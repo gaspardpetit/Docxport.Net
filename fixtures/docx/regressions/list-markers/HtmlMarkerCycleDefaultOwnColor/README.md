@@ -64,3 +64,7 @@ flag-off Normal source using its Word evidence, when no paragraph default
 is flagged. Current comparisons are in the new group; counts and export/
 browser records above remain historical. Explicit default selection and
 other repair boundaries remain unchanged.
+
+Document-default tail expectations promoted by HtmlMarkerNormalDocDefaultTailColor.
+Retained Word captures remain authoritative; earlier export/browser evidence
+for those promoted cases is historical.

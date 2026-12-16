@@ -4590,8 +4590,8 @@
       "case": "missing-base-guard",
       "source": "fixtures/docx/regressions/list-markers/HtmlMarkerInheritedNormalFallbackColor/source/missing-base-guard.docx",
       "sourceSha256": "e7de7ffb0f8cb5c6bf0c741053580c4890d8f920fc6cd92d95e06d7994ff64f7",
-      "expectedCssColor": null,
-      "wordGuard": true,
+      "expectedCssColor": "#C08040",
+      "wordGuard": false,
       "wordCompatibleStyleMark": false,
       "expectedVisibleLabels": [
         "a1b",
@@ -4715,14 +4715,15 @@
             ]
           }
         }
-      }
+      },
+      "evidenceStatus": "Promoted by HtmlMarkerNormalDocDefaultTailColor; earlier export/browser evidence is historical."
     },
     {
       "case": "no-color-guard",
       "source": "fixtures/docx/regressions/list-markers/HtmlMarkerInheritedNormalFallbackColor/source/no-color-guard.docx",
       "sourceSha256": "3ec8b5e321e1de1e0706a6fdf3558196511dd73e2ee8b5ab3dee9105937b4f6a",
-      "expectedCssColor": null,
-      "wordGuard": true,
+      "expectedCssColor": "#C08040",
+      "wordGuard": false,
       "wordCompatibleStyleMark": false,
       "expectedVisibleLabels": [
         "a1b",
@@ -4846,7 +4847,8 @@
             ]
           }
         }
-      }
+      },
+      "evidenceStatus": "Promoted by HtmlMarkerNormalDocDefaultTailColor; earlier export/browser evidence is historical."
     },
     {
       "case": "reverse-list-order-guard",
