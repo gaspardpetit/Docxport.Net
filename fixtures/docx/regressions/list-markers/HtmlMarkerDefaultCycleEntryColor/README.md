@@ -53,3 +53,7 @@ Follow-up: HtmlMarkerCyclicDefaultPrefixColor promotes the cyclic Normal-prefix
 guards using their retained Word evidence. Current comparisons are in that new
 group; counts and export/browser records above remain historical. Custom default
 prefixes, general fallback and deeper cycle repair remain guarded.
+
+Document-default tail expectations promoted by HtmlMarkerNormalDocDefaultTailColor.
+Retained Word captures remain authoritative; earlier export/browser evidence
+for those promoted cases is historical.

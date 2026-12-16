@@ -55,3 +55,7 @@ color-only changes, 456 unchanged), 1,333 prior rich HTML controls unchanged,
 and the local-only sequence/hash unchanged. Browser component checks match Word
 for all 39 supported cases, including 25 visible fixes; eight guards retain
 prior paint.
+
+Document-default tail expectations promoted by HtmlMarkerNormalDocDefaultTailColor.
+Retained Word captures remain authoritative; earlier export/browser evidence
+for those promoted cases is historical.
