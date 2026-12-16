@@ -50,5 +50,8 @@ comparison. All submitted inputs are generic synthetic fixtures.
 A missing Normal ID can require Word import repair that raw-ID cycle validation
 cannot model. The byte-identical missing-ID Word probe uses black; the new guard
 retains that existing paint instead of importing purple. Own declarations keep
-their earlier priority. Final export/browser/full checks are rerunning for this
-stable-ID revision.
+their earlier priority. Final export checks passed: 564 target pairs (108 rich
+color-only changes, 456 unchanged), 1,333 prior rich HTML controls unchanged,
+and the local-only sequence/hash unchanged. Browser component checks match Word
+for all 39 supported cases, including 25 visible fixes; eight guards retain
+prior paint.
