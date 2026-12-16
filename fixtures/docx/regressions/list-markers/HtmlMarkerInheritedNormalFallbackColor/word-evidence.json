@@ -6025,6 +6025,34 @@
           }
         }
       }
+    },
+    {
+      "case": "missing-normal-id-existing-paint",
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerInheritedNormalFallbackColor/source/missing-normal-id-existing-paint.docx",
+      "sourceSha256": "fa950c1ea5dfa1e56833fbe0c1b0f494d3cfd71109de1009052ffa4b08350c91",
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerInheritedNormalFallbackColor/source/missing-normal-id-existing-paint.pdf",
+      "wordPdfSha256": "ec2f2e0cc94f3bb2c1d7360b11ce60ba0521a2281bae9195d1cd45700e413e09",
+      "wordVersion": "16.0",
+      "captureNote": "Captured read-only from a byte-identical temporary generic input.",
+      "expectedCssColor": null,
+      "wordGuard": false,
+      "wordCompatibleStyleMark": false,
+      "expectedVisibleLabels": [
+        "a1b",
+        "a2b",
+        "a3b"
+      ],
+      "wordGlyphRgb": "000000",
+      "wordStrikeRgb": [
+        "000000",
+        "000000",
+        "000000"
+      ],
+      "wordUnderlineRgb": [
+        "FF0000",
+        "FF0000",
+        "FF0000"
+      ]
     }
   ],
   "reusedHtmlControls": [
@@ -14027,9 +14055,5 @@
       "afterSha256Lf": "0741de786bf3074068d08ab2c5824270332e2be9f7bc872da1f3e28c98c861d4"
     }
   ],
-  "exactForegroundPropertyComparison": {
-    "targetPairs": 552,
-    "passed": true,
-    "scope": "Remove only exact color declaration in outer marker styles; preserve all other marker declarations and HTML bytes after LF normalization."
-  }
+  "validationStatus": "Stable-ID revision: focused 1973 passed and one existing skip; final CLI/browser/full checks rerunning."
 }

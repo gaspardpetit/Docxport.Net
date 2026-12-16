@@ -771,7 +771,9 @@ public sealed class DxpStyleResolver : DxpIStyleResolver
                     string.Equals(style.StyleName?.Val?.Value, DxpWordBuiltInStyleId.wdStyleNormal, StringComparison.OrdinalIgnoreCase));
             }
             if (ReadStyleColor(fallback) is { } fallbackColor) return fallbackColor;
-            if (!string.Equals(fallback?.StyleName?.Val?.Value, DxpWordBuiltInStyleId.wdStyleNormal, StringComparison.OrdinalIgnoreCase))
+            // Missing IDs need Word import repair before cycles can be validated reliably.
+            if (string.IsNullOrWhiteSpace(fallback?.StyleId?.Value) ||
+                !string.Equals(fallback.StyleName?.Val?.Value, DxpWordBuiltInStyleId.wdStyleNormal, StringComparison.OrdinalIgnoreCase))
                 return null;
             // Normal can inherit its fallback color, but Word repairs cyclic
             // ancestry differently. Validate the known chain before reading it.
