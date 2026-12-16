@@ -28,3 +28,9 @@ marker declarations and the rest of the HTML. Plain HTML, Markdown and text
 must remain identical. Browser component PDFs compare marker glyph/strike RGB
 and independent underlines on gray; whole-page layout is outside that check.
 Only generic synthetic documents are submitted.
+
+Final CLI checks: 396 target pairs, 92 rich marker-color-only changes and
+304 unchanged; marker HTML identical across four rich revision modes. All
+1,376 earlier rich HTML controls and the local-only sequence/hash are unchanged.
+Browser checks match Word in 31 supported cases, including 21 visible fixes;
+two import-repair guards retain prior paint.
