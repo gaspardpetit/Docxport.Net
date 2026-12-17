@@ -59,3 +59,7 @@ prior paint.
 Document-default tail expectations promoted by HtmlMarkerNormalDocDefaultTailColor.
 Retained Word captures remain authoritative; earlier export/browser evidence
 for those promoted cases is historical.
+
+Cyclic-Normal expectations promoted by HtmlMarkerNormalCyclicDefaultColor.
+Retained Word captures remain authoritative; earlier export/browser evidence
+for those cases is historical.

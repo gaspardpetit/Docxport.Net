@@ -34,3 +34,7 @@ Final CLI checks: 396 target pairs, 92 rich marker-color-only changes and
 1,376 earlier rich HTML controls and the local-only sequence/hash are unchanged.
 Browser checks match Word in 31 supported cases, including 21 visible fixes;
 two import-repair guards retain prior paint.
+
+Cyclic-Normal expectations promoted by HtmlMarkerNormalCyclicDefaultColor.
+Retained Word captures remain authoritative; earlier export/browser evidence
+for those cases is historical.

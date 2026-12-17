@@ -57,3 +57,7 @@ prefixes, general fallback and deeper cycle repair remain guarded.
 Document-default tail expectations promoted by HtmlMarkerNormalDocDefaultTailColor.
 Retained Word captures remain authoritative; earlier export/browser evidence
 for those promoted cases is historical.
+
+Normal-interior expectations promoted by HtmlMarkerNormalCyclicDefaultColor.
+Retained Word captures remain authoritative; earlier export/browser evidence
+for that case is historical.

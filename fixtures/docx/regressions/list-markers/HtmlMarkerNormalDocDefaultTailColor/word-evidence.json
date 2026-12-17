@@ -3149,8 +3149,8 @@
       "case": "cycle-guard",
       "source": "fixtures/docx/regressions/list-markers/HtmlMarkerNormalDocDefaultTailColor/source/cycle-guard.docx",
       "sourceSha256": "49599769b1f480b8d4b7e8304d54742863a7503405e3243e6aa6059e0df88c96",
-      "expectedCssColor": null,
-      "wordGuard": true,
+      "expectedCssColor": "#C07828",
+      "wordGuard": false,
       "wordCompatibleStyleMark": false,
       "expectedVisibleLabels": [
         "a1b",
@@ -3274,7 +3274,8 @@
             ]
           }
         }
-      }
+      },
+      "evidenceStatus": "Promoted by HtmlMarkerNormalCyclicDefaultColor; earlier export/browser evidence is historical."
     },
     {
       "case": "missing-id-guard",
