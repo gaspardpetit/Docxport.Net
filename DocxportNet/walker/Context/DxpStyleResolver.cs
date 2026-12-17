@@ -781,7 +781,8 @@ public sealed class DxpStyleResolver : DxpIStyleResolver
             var fallbackSeen = new HashSet<string>(StringComparer.Ordinal);
             for (var style = fallback; style != null; style = Find(style.BasedOn?.Val?.Value))
             {
-                if (!fallbackSeen.Add(style.StyleId?.Value ?? "")) return null;
+                // Word discards Normal's cyclic ancestry, including nearer declarations.
+                if (!fallbackSeen.Add(style.StyleId?.Value ?? "")) return Read(_docDefaultRunProps);
                 fallbackChain.Add(style);
             }
             foreach (var ancestor in fallbackChain.Skip(1))

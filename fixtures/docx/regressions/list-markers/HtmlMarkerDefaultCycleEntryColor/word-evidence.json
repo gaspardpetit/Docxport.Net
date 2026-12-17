@@ -4594,8 +4594,8 @@
       "case": "normal-interior-guard",
       "source": "fixtures/docx/regressions/list-markers/HtmlMarkerDefaultCycleEntryColor/source/normal-interior-guard.docx",
       "sourceSha256": "9b2560558378c4de9d109fef84d3a13f678fce80992397cb51eae733a4831400",
-      "expectedCssColor": null,
-      "wordGuard": true,
+      "expectedCssColor": "#C08040",
+      "wordGuard": false,
       "wordCompatibleStyleMark": false,
       "expectedVisibleLabels": [
         "a1b",
@@ -4719,7 +4719,8 @@
             ]
           }
         }
-      }
+      },
+      "evidenceStatus": "Promoted by HtmlMarkerNormalCyclicDefaultColor; earlier export/browser evidence is historical."
     },
     {
       "case": "retained-cycle2-green",

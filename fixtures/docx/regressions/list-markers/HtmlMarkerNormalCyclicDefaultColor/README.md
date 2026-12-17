@@ -1,0 +1,30 @@
+# Document-default marker color after Normal's cyclic ancestry
+
+For the existing entry-first list-cycle repair, Word discards a named Normal's
+cyclic ancestry and uses document-default run color. It discards even a nearer
+ancestor color or auto declaration before the repeated member. Normal's own
+color/auto remains authoritative. The implementation keeps the stable-ID,
+Normal selection/identity and list-definition-order boundaries, validating the
+entire known ancestry before reading inherited declarations.
+
+32 fresh synthetic DOCX/Word PDF pairs plus four reused source/PDF pairs cover
+Normal self-cycles, cycles containing Normal, ancestor cycles of different
+depths, RGB/auto/absent defaults, themes/endpoints, nearer ancestor color/auto,
+own color/auto, flags/aliases, ancestor definition order and direct level,
+paragraph-mark, selected-style and entry colors. Controls retain missing-ID
+paint, reverse list-definition order and a local color before a dangling tail.
+All 36 sources validate for Office2013 after compatibility processing. Four
+font/color configurations and source XML immutability are tested.
+
+Word opened sources read-only, exported PDFs and closed without saving repairs.
+Source/PDF hashes, labels, glyph/strike RGB and independent red underline RGB
+are recorded in word-evidence.json; rendered captures were inspected. 35 cases
+match Word; one reverse-order import-repair guard retains existing marker paint.
+Four prior guards are promoted with retained Word captures; earlier export and
+browser evidence for those cases remains historical.
+
+CLI comparisons allow only the exact outer marker foreground declaration to
+change, preserving every other marker declaration and the rest of the HTML.
+Plain HTML, Markdown and text must remain identical. Browser component PDFs
+compare glyph/strike RGB and independent underlines on gray; whole-page layout
+is outside that check. Only generic synthetic documents are submitted.
