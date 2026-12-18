@@ -4328,8 +4328,8 @@
       "case": "no-own-color-guard",
       "source": "fixtures/docx/regressions/list-markers/HtmlMarkerNamedNormalIdConflictColor/source/no-own-color-guard.docx",
       "sourceSha256": "92057fd22434201b7b1a7ce58ca060cae4331154fce0fc2b40930554f35572bc",
-      "expectedCssColor": "#0000FF",
-      "wordGuard": true,
+      "expectedCssColor": "#800080",
+      "wordGuard": false,
       "wordCompatibleStyleMark": false,
       "expectedVisibleLabels": [
         "a1b",
@@ -4453,7 +4453,8 @@
             ]
           }
         }
-      }
+      },
+      "evidenceStatus": "Promoted by HtmlMarkerNormalConflictInheritedColor; earlier export/browser evidence is historical."
     },
     {
       "case": "reverse-order-guard",

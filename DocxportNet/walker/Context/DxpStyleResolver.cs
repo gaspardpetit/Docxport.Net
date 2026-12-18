@@ -697,6 +697,22 @@ public sealed class DxpStyleResolver : DxpIStyleResolver
             if (_byIdType.TryGetValue((id!, StyleValues.Paragraph), out var paragraphStyle)) return paragraphStyle;
             return _byIdType.TryGetValue((id!, null), out var untypedStyle) ? untypedStyle : null;
         }
+        Color? ReadNormalConflictColor(Style? candidate)
+        {
+            if (ReadStyleColor(candidate) is { } ownColor) return ownColor;
+            if (string.IsNullOrWhiteSpace(candidate?.StyleId?.Value)) return null;
+            var ancestry = new List<Style>();
+            var ancestryIds = new HashSet<string>(StringComparer.Ordinal);
+            for (var style = candidate; style != null; style = Find(style.BasedOn?.Val?.Value))
+            {
+                // Inherited conflict colors require the entire known chain to be acyclic.
+                if (!ancestryIds.Add(style.StyleId?.Value ?? "")) return null;
+                ancestry.Add(style);
+            }
+            foreach (var ancestor in ancestry.Skip(1))
+                if (ReadStyleColor(ancestor) is { } inheritedColor) return inheritedColor;
+            return null;
+        }
         var selected = Find(styleId) ?? _styles?.Elements<Style>().FirstOrDefault(style =>
             (style.Type == null || style.Type.Value == StyleValues.Paragraph) && style.Default?.Value == true);
         // The selected style's own declarations need no basedOn traversal.
@@ -754,8 +770,8 @@ public sealed class DxpStyleResolver : DxpIStyleResolver
                 var namedNormal = _styles?.Elements<Style>().FirstOrDefault(style =>
                     (style.Type == null || style.Type.Value == StyleValues.Paragraph) &&
                     string.Equals(style.StyleName?.Val?.Value, DxpWordBuiltInStyleId.wdStyleNormal, StringComparison.OrdinalIgnoreCase));
-                // Do not erase usable ID fallback paint for inherited, auto or unsupported colors.
-                if (ReadStyleColor(namedNormal) is { } namedColor &&
+                // Do not erase usable ID fallback paint for auto or unsupported colors.
+                if (ReadNormalConflictColor(namedNormal) is { } namedColor &&
                     (namedColor.ThemeColor != null ? ResolveMarkerGlyphThemeColor(namedColor) != null :
                      namedColor.Val?.Value is { Length: 6 } rgb &&
                      uint.TryParse(rgb, NumberStyles.AllowHexSpecifier, CultureInfo.InvariantCulture, out _)))

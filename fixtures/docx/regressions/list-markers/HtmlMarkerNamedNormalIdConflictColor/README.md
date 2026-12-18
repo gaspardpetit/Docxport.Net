@@ -54,3 +54,7 @@ All 1,295 prior rich HTML controls remain unchanged, as does the local-only
 plain Markdown sequence/hash. A strict cached comparison of all 540 target
 pairs removes only the exact outer marker color declaration and preserves
 every other marker declaration. No private input or content is submitted.
+
+Inherited named-Normal identity-conflict expectations promoted by
+HtmlMarkerNormalConflictInheritedColor using retained Word captures. Earlier
+export/browser evidence for the promoted source is historical.
