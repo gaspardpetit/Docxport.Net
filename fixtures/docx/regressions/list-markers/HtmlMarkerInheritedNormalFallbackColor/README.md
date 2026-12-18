@@ -63,3 +63,7 @@ for those promoted cases is historical.
 Cyclic-Normal expectations promoted by HtmlMarkerNormalCyclicDefaultColor.
 Retained Word captures remain authoritative; earlier export/browser evidence
 for those cases is historical.
+
+Inherited named-Normal identity-conflict expectations promoted by
+HtmlMarkerNormalConflictInheritedColor using retained Word captures. Earlier
+export/browser evidence for the promoted source is historical.

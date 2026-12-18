@@ -5781,8 +5781,8 @@
       "wordPdfSha256": "8cb062443584fbe597cfdcb6a03a7751b2f7bacbe61ababac701fff29a8dec54",
       "wordVersion": "16.0",
       "case": "retained-HtmlMarkerNamedNormalIdConflictColor-no-own-color-guard",
-      "expectedCssColor": "#0000FF",
-      "wordGuard": true,
+      "expectedCssColor": "#800080",
+      "wordGuard": false,
       "wordGlyphRgb": "800080",
       "wordStrikeRgb": [
         "800080",
@@ -5897,7 +5897,8 @@
             ]
           }
         }
-      }
+      },
+      "evidenceStatus": "Promoted by HtmlMarkerNormalConflictInheritedColor; earlier export/browser evidence is historical."
     },
     {
       "source": "fixtures/docx/regressions/list-markers/HtmlMarkerNamedNormalIdConflictColor/source/inherited-existing-match.docx",
