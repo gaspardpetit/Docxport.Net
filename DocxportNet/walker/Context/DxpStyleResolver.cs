@@ -711,7 +711,8 @@ public sealed class DxpStyleResolver : DxpIStyleResolver
             }
             foreach (var ancestor in ancestry.Skip(1))
                 if (ReadStyleColor(ancestor) is { } inheritedColor) return inheritedColor;
-            return null;
+            // Word uses document defaults when named Normal's acyclic chain has no color.
+            return Read(_docDefaultRunProps);
         }
         var selected = Find(styleId) ?? _styles?.Elements<Style>().FirstOrDefault(style =>
             (style.Type == null || style.Type.Value == StyleValues.Paragraph) && style.Default?.Value == true);
