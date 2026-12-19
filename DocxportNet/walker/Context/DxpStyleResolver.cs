@@ -788,24 +788,45 @@ public sealed class DxpStyleResolver : DxpIStyleResolver
                     string.Equals(style.StyleName?.Val?.Value, DxpWordBuiltInStyleId.wdStyleNormal, StringComparison.OrdinalIgnoreCase));
             }
             if (ReadStyleColor(fallback) is { } fallbackColor) return fallbackColor;
-            // Missing IDs need Word import repair before cycles can be validated reliably.
-            if (string.IsNullOrWhiteSpace(fallback?.StyleId?.Value) ||
+            // Word can repair an unambiguous Normal with no ID.
+            // Other missing-ID identities still require import repair before traversal.
+            var repairMissingId = fallback?.StyleId == null &&
+                _styles?.Elements<Style>().Count(style => string.Equals(style.StyleName?.Val?.Value,
+                    DxpWordBuiltInStyleId.wdStyleNormal, StringComparison.OrdinalIgnoreCase)) == 1 &&
+                _styles?.Elements<Style>().Any(style => string.Equals(style.StyleId?.Value,
+                    DxpWordBuiltInStyleId.wdStyleNormal, StringComparison.OrdinalIgnoreCase)) == false;
+            if ((string.IsNullOrWhiteSpace(fallback?.StyleId?.Value) && !repairMissingId) ||
                 !string.Equals(fallback?.StyleName?.Val?.Value, DxpWordBuiltInStyleId.wdStyleNormal, StringComparison.OrdinalIgnoreCase))
                 return null;
             // Normal can inherit its fallback color, but Word repairs cyclic
             // ancestry differently. Validate the known chain before reading it.
             var fallbackChain = new List<Style>();
             var fallbackSeen = new HashSet<string>(StringComparer.Ordinal);
-            for (var style = fallback; style != null; style = Find(style.BasedOn?.Val?.Value))
+            for (var style = fallback; style != null;)
             {
                 // Word discards Normal's cyclic ancestry, including nearer declarations.
-                if (!fallbackSeen.Add(style.StyleId?.Value ?? "")) return Read(_docDefaultRunProps);
+                if (!fallbackSeen.Add(style.StyleId?.Value ?? ""))
+                    return repairMissingId ? null : Read(_docDefaultRunProps);
                 fallbackChain.Add(style);
+                var parentId = style.BasedOn?.Val?.Value;
+                var parent = Find(parentId);
+                // An unresolved reference may name the ID Word assigns during repair.
+                if (repairMissingId && !string.IsNullOrEmpty(parentId) && parent == null) return null;
+                style = parent;
             }
+            Color? inheritedColor = null;
             foreach (var ancestor in fallbackChain.Skip(1))
-                if (ReadStyleColor(ancestor) is { } inheritedColor) return inheritedColor;
+            {
+                inheritedColor = ReadStyleColor(ancestor);
+                if (inheritedColor != null) break;
+            }
             // A colorless acyclic Normal falls through to document defaults in Word.
-            return Read(_docDefaultRunProps);
+            var result = inheritedColor ?? Read(_docDefaultRunProps);
+            // Preserve an already correct implicit-black marker for missing-ID repair.
+            if (repairMissingId && string.Equals(result?.ThemeColor != null ?
+                ResolveMarkerGlyphThemeColor(result) : "#" + result?.Val?.Value,
+                "#000000", StringComparison.OrdinalIgnoreCase)) return null;
+            return result;
         }
         return cycleStart.HasValue ? null : Read(_docDefaultRunProps);
     }
