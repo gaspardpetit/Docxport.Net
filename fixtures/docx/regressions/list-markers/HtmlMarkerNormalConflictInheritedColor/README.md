@@ -41,3 +41,7 @@ Final CLI checks: 468 target pairs, 96 rich marker-color-only changes and
 1,439 earlier rich HTML controls and the local-only sequence/hash are unchanged.
 Browser checks match Word in 30 supported cases, including 24 visible fixes;
 nine guarded cases retain prior paint.
+
+The colorless acyclic identity-conflict case is promoted by
+HtmlMarkerNormalConflictDefaultColor using its retained Word capture. Earlier
+export/browser evidence for that source is historical.
