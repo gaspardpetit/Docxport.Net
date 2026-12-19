@@ -4197,8 +4197,8 @@
       "case": "ancestry-cycle-guard",
       "source": "fixtures/docx/regressions/list-markers/HtmlMarkerNormalConflictInheritedColor/source/ancestry-cycle-guard.docx",
       "sourceSha256": "d3ba969bf0790a749ba7427835a87ae0197bba52d27b937012e40e0906bee99b",
-      "expectedCssColor": "#0000FF",
-      "wordGuard": true,
+      "expectedCssColor": "#C08040",
+      "wordGuard": false,
       "wordCompatibleStyleMark": false,
       "expectedVisibleLabels": [
         "a1b",
@@ -4322,14 +4322,15 @@
             ]
           }
         }
-      }
+      },
+      "evidenceStatus": "Promoted by HtmlMarkerNormalConflictCycleColor; earlier export/browser evidence is historical."
     },
     {
       "case": "near-color-before-cycle-guard",
       "source": "fixtures/docx/regressions/list-markers/HtmlMarkerNormalConflictInheritedColor/source/near-color-before-cycle-guard.docx",
       "sourceSha256": "c077a73bd117e1e0966c5a99242d4d47591e3601fd854fb64180f47d5de30e11",
-      "expectedCssColor": "#0000FF",
-      "wordGuard": true,
+      "expectedCssColor": "#C08040",
+      "wordGuard": false,
       "wordCompatibleStyleMark": false,
       "expectedVisibleLabels": [
         "a1b",
@@ -4453,7 +4454,8 @@
             ]
           }
         }
-      }
+      },
+      "evidenceStatus": "Promoted by HtmlMarkerNormalConflictCycleColor; earlier export/browser evidence is historical."
     },
     {
       "case": "no-color-guard",

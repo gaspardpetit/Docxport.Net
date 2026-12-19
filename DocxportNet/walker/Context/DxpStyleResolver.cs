@@ -705,8 +705,8 @@ public sealed class DxpStyleResolver : DxpIStyleResolver
             var ancestryIds = new HashSet<string>(StringComparer.Ordinal);
             for (var style = candidate; style != null; style = Find(style.BasedOn?.Val?.Value))
             {
-                // Inherited conflict colors require the entire known chain to be acyclic.
-                if (!ancestryIds.Add(style.StyleId?.Value ?? "")) return null;
+                // Word discards cyclic Normal ancestry before applying usable document defaults.
+                if (!ancestryIds.Add(style.StyleId?.Value ?? "")) return Read(_docDefaultRunProps);
                 ancestry.Add(style);
             }
             foreach (var ancestor in ancestry.Skip(1))
