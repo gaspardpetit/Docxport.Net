@@ -45,3 +45,7 @@ nine guarded cases retain prior paint.
 The colorless acyclic identity-conflict case is promoted by
 HtmlMarkerNormalConflictDefaultColor using its retained Word capture. Earlier
 export/browser evidence for that source is historical.
+
+Cyclic-Normal identity-conflict expectations promoted by
+HtmlMarkerNormalConflictCycleColor using retained Word captures. Earlier
+export/browser evidence for those sources is historical.
