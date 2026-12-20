@@ -806,7 +806,10 @@ public sealed class DxpStyleResolver : DxpIStyleResolver
             {
                 // Word discards Normal's cyclic ancestry, including nearer declarations.
                 if (!fallbackSeen.Add(style.StyleId?.Value ?? ""))
-                    return repairMissingId ? null : Read(_docDefaultRunProps);
+                {
+                    fallbackChain.Clear();
+                    break;
+                }
                 fallbackChain.Add(style);
                 var parentId = style.BasedOn?.Val?.Value;
                 var parent = Find(parentId);
@@ -820,7 +823,7 @@ public sealed class DxpStyleResolver : DxpIStyleResolver
                 inheritedColor = ReadStyleColor(ancestor);
                 if (inheritedColor != null) break;
             }
-            // A colorless acyclic Normal falls through to document defaults in Word.
+            // Exhausted or discarded ancestry falls through to document defaults in Word.
             var result = inheritedColor ?? Read(_docDefaultRunProps);
             // Preserve an already correct implicit-black marker for missing-ID repair.
             if (repairMissingId && string.Equals(result?.ThemeColor != null ?
