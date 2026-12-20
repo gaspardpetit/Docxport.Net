@@ -34,3 +34,9 @@ change; every other declaration and HTML byte (LF normalized) is retained.
 Plain HTML, Markdown and text remain identical. Browser component PDFs compare
 glyph/strike RGB and independent underlines on gray; whole-page layout is outside
 that check. Only generic synthetic inputs are submitted.
+
+Final CLI checks: 612 target pairs, 104 rich marker-color-only changes and
+508 unchanged; marker HTML identical across four rich revision modes. All
+1,623 earlier rich HTML controls and the local-only sequence/hash are unchanged.
+Browser checks match Word in 41 supported cases, including 26 visible fixes;
+ten guarded cases retain prior paint.
