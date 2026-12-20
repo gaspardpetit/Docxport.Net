@@ -103,6 +103,57 @@ public sealed class PdfFontCatalogTests
         }, alternative, bold);
     }
 
+    [Theory]
+    [InlineData("Black", false)]
+    [InlineData("Black", true)]
+    [InlineData("Heavy", false)]
+    [InlineData("Heavy", true)]
+    [InlineData("Semibold", false)]
+    [InlineData("Semibold", true)]
+    public void NamedWeightSelectsItsItalicCompanion(string weight, bool includeUpright)
+    {
+        string family = "Example " + weight;
+        byte[] upright = NameTable((1, family), (2, "Regular"), (16, "Example"), (17, weight));
+        byte[] italic = NameTable((1, family), (2, "Italic"), (16, "Example"), (17, weight + " Italic"));
+        WithCatalog(catalog =>
+        {
+            Assert.Equal(includeUpright, catalog.IsAvailable(family, false, false));
+            Assert.True(catalog.IsAvailable(family, false, true));
+            var selected = Assert.IsType<DxpPdfFontFace>(catalog.Resolve(family, false, true));
+            Assert.Equal(italic, selected.Data);
+            Assert.False(selected.SimulateBold);
+            Assert.False(selected.SimulateItalic);
+        }, includeUpright ? [upright, italic] : [italic]);
+    }
+
+    [Theory]
+    [InlineData("Italic")]
+    [InlineData("Oblique")]
+    public void NamedSlantSelectsItsBoldCompanion(string slant)
+    {
+        string family = "Example " + slant;
+        byte[] upright = NameTable((1, family), (2, "Regular"), (16, "Example"), (17, slant));
+        byte[] bold = NameTable((1, family), (2, "Bold"), (16, "Example"), (17, "Bold " + slant));
+        WithCatalog(catalog =>
+        {
+            var selected = Assert.IsType<DxpPdfFontFace>(catalog.Resolve(family, true, false));
+            Assert.Equal(bold, selected.Data);
+            Assert.False(selected.SimulateBold);
+            Assert.False(selected.SimulateItalic);
+        }, upright, bold);
+    }
+
+    [Fact]
+    public void TypographicFamilyKeepsItsTypographicStyleSelection()
+    {
+        WithCatalog(catalog =>
+        {
+            Assert.False(catalog.IsAvailable("Example", false, false));
+            var selected = Assert.IsType<DxpPdfFontFace>(catalog.Resolve("Example", true, false));
+            Assert.False(selected.SimulateBold);
+        }, NameTable((1, "Legacy Family"), (2, "Regular"), (16, "Example"), (17, "Bold")));
+    }
+
     private static void WithCatalog(Action<DxpDirectoryPdfFontProvider> verify, params byte[][] fonts)
     {
         string directory = Path.Combine(Path.GetTempPath(), "docxport-font-names-" + Guid.NewGuid());
