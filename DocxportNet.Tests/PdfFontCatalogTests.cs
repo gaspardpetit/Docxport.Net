@@ -17,6 +17,90 @@ public sealed class PdfFontCatalogTests
         Assert.Equal("Display", style);
     }
 
+    [Theory]
+    [InlineData("Semibold", true, false)]
+    [InlineData("Black", true, false)]
+    [InlineData("Heavy", true, false)]
+    [InlineData("Italic", false, true)]
+    [InlineData("Oblique", false, true)]
+    [InlineData("Bold Italic", true, true)]
+    public void NamedStyleIsRegularWithinItsLegacyFamily(string style, bool intrinsicBold, bool intrinsicItalic)
+    {
+        string family = "Example " + style;
+        WithCatalog(catalog =>
+        {
+            Assert.True(catalog.IsAvailable(family, false, false));
+            var regular = Assert.IsType<DxpPdfFontFace>(catalog.Resolve(family, false, false));
+            Assert.False(regular.SimulateBold);
+            Assert.False(regular.SimulateItalic);
+            var emphasized = Assert.IsType<DxpPdfFontFace>(catalog.Resolve(family, true, true));
+            Assert.Equal(!intrinsicBold, emphasized.SimulateBold);
+            Assert.Equal(!intrinsicItalic, emphasized.SimulateItalic);
+        }, NameTable((1, family), (2, "Regular"), (16, "Example"), (17, style)));
+    }
+
+    [Theory]
+    [InlineData("Bold", true, false)]
+    [InlineData("Black", true, false)]
+    [InlineData("Heavy", true, false)]
+    [InlineData("Italic", false, true)]
+    [InlineData("Oblique", false, true)]
+    public void StyledFaceDoesNotSatisfyRegularFamilyRequest(string style, bool bold, bool italic)
+    {
+        WithCatalog(catalog =>
+        {
+            Assert.False(catalog.IsAvailable("Example", false, false));
+            Assert.Null(catalog.Resolve("Example", false, false));
+            var selected = Assert.IsType<DxpPdfFontFace>(catalog.Resolve("Example", bold, italic));
+            Assert.False(selected.SimulateBold);
+            Assert.False(selected.SimulateItalic);
+        }, NameTable((1, "Example"), (2, style), (16, "Example"), (17, style)));
+    }
+
+    [Theory]
+    [InlineData(true, false)]
+    [InlineData(false, true)]
+    [InlineData(true, true)]
+    public void RegularFaceStillSynthesizesMissingStyles(bool bold, bool italic)
+    {
+        WithCatalog(catalog =>
+        {
+            var selected = Assert.IsType<DxpPdfFontFace>(catalog.Resolve("Example", bold, italic));
+            Assert.Equal(bold, selected.SimulateBold);
+            Assert.Equal(italic, selected.SimulateItalic);
+        }, NameTable((1, "Example"), (2, "Regular")));
+    }
+
+    [Fact]
+    public void ExactBoldFaceWinsOverRegularFaceWithSimulatedBold()
+    {
+        byte[] regular = NameTable((1, "Example"), (2, "Regular"));
+        byte[] bold = NameTable((1, "Example"), (2, "Bold"));
+        WithCatalog(catalog =>
+        {
+            var selected = Assert.IsType<DxpPdfFontFace>(catalog.Resolve("Example", true, false));
+            Assert.Equal(bold, selected.Data);
+            Assert.False(selected.SimulateBold);
+            Assert.False(selected.SimulateItalic);
+        }, regular, bold);
+    }
+
+    private static void WithCatalog(Action<DxpDirectoryPdfFontProvider> verify, params byte[][] fonts)
+    {
+        string directory = Path.Combine(Path.GetTempPath(), "docxport-font-names-" + Guid.NewGuid());
+        Directory.CreateDirectory(directory);
+        try
+        {
+            for (int index = 0; index < fonts.Length; index++)
+                File.WriteAllBytes(Path.Combine(directory, $"face-{index}.ttf"), fonts[index]);
+            verify(new DxpDirectoryPdfFontProvider([directory]));
+        }
+        finally
+        {
+            Directory.Delete(directory, recursive: true);
+        }
+    }
+
     private static byte[] NameTable(params (ushort Id, string Value)[] names)
     {
         byte[][] strings = names.Select(name => Encoding.BigEndianUnicode.GetBytes(name.Value)).ToArray();
