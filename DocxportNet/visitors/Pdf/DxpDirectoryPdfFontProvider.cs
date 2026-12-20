@@ -27,12 +27,17 @@ public sealed class DxpDirectoryPdfFontProvider : IDxpPdfFontProvider
                 {
                     foreach (var (index, family, style) in ReadFaceNames(path))
                     {
-                        bool bold = style.Contains("Bold", StringComparison.OrdinalIgnoreCase);
-                        bool italic = style.Contains("Italic", StringComparison.OrdinalIgnoreCase) ||
-                                      style.Contains("Oblique", StringComparison.OrdinalIgnoreCase);
+                        bool namedStyle = family.EndsWith(" " + style, StringComparison.OrdinalIgnoreCase);
+                        bool intrinsicBold = style.Contains("Bold", StringComparison.OrdinalIgnoreCase) ||
+                            style.Contains("Black", StringComparison.OrdinalIgnoreCase) ||
+                            style.Contains("Heavy", StringComparison.OrdinalIgnoreCase);
+                        bool intrinsicItalic = style.Contains("Italic", StringComparison.OrdinalIgnoreCase) ||
+                            style.Contains("Oblique", StringComparison.OrdinalIgnoreCase);
+                        bool bold = !namedStyle && intrinsicBold;
+                        bool italic = !namedStyle && intrinsicItalic;
                         if (!_families.TryGetValue(family, out var faces))
                             _families[family] = faces = [];
-                        faces.Add(new Face(family, path, index, bold, italic));
+                        faces.Add(new Face(family, path, index, bold, italic, intrinsicBold, intrinsicItalic));
                     }
                 }
                 catch (IOException) { }
@@ -96,7 +101,7 @@ public sealed class DxpDirectoryPdfFontProvider : IDxpPdfFontProvider
 
     private DxpPdfFontFace Materialize(Face face, bool bold, bool italic) =>
         new(FaceKey(face), FontBytes(face),
-            bold && !face.Bold, italic && !face.Italic);
+            bold && !face.IntrinsicBold, italic && !face.IntrinsicItalic);
 
     private static string FaceKey(Face face) => face.Path + "#" + face.Index;
 
@@ -338,5 +343,6 @@ public sealed class DxpDirectoryPdfFontProvider : IDxpPdfFontProvider
     private static uint U32(byte[] bytes, int offset) =>
         BinaryPrimitives.ReadUInt32BigEndian(bytes.AsSpan(offset, 4));
 
-    private sealed record Face(string Family, string Path, int Index, bool Bold, bool Italic);
+    private sealed record Face(string Family, string Path, int Index, bool Bold, bool Italic,
+        bool IntrinsicBold, bool IntrinsicItalic);
 }
