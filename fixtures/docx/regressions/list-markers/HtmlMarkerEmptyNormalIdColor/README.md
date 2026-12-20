@@ -1,0 +1,32 @@
+# Marker color when Normal's style ID is empty
+
+Word repairs an unambiguous style named Normal with styleId="" like an absent
+ID for the captured complete acyclic ancestor chains. Permit the same existing
+fallback: nearest run/mark color, then document defaults. Keep exactly one Normal
+name, no case-insensitive Normal-ID collision and fully resolved typed/ordinal
+ancestor references. Cycles, unresolved references and ambiguous identities stay
+guarded; own/direct/nearer declarations retain priority. Preserve already correct
+implicit-black output. Whitespace-only IDs remain outside this change.
+
+42 fresh synthetic DOCX/Word PDF pairs and one reused pair cover ancestor/list
+cycle depths, RGB/auto, nearest run/mark priority, compatibility choices, themes
+and endpoints, flags/aliases, both ancestor definition orders, ordinal IDs,
+document defaults, unbased Normal, own/direct/nearer overrides and import guards.
+41 sources validate for Office2013 after compatibility processing; two Word-
+compatible style-mark cases allow only the existing narrow styles.xml
+rPr-under-pPr/style schema exception. Four font/color configurations and source
+XML immutability are tested. Every fixture asserts its intended Normal/default
+style ID exists and is empty.
+
+Word opened sources read-only, exported PDFs and closed without saving repairs.
+Source/PDF hashes, labels, glyph/strike RGB and independent red underline RGB
+are recorded in word-evidence.json; rendered captures were inspected. 35 cases
+match Word; eight unsupported/import guards retain previous paint. The earlier
+blank-ID guard is promoted with its retained Word PDF; earlier export/browser
+evidence for that source is historical.
+
+CLI comparisons allow only the exact outer marker foreground declaration to
+change; every other declaration and HTML byte (LF normalized) is retained.
+Plain HTML, Markdown and text remain identical. Browser component PDFs compare
+glyph/strike RGB and independent underlines on gray; whole-page layout is outside
+that check. Only generic synthetic inputs are submitted.
