@@ -25,18 +25,14 @@ public sealed class DxpDirectoryPdfFontProvider : IDxpPdfFontProvider
                     continue;
                 try
                 {
-                    foreach (var (index, family, style) in ReadFaceNames(path))
+                    foreach (var (index, family, style, selectionStyle) in ReadFaceNames(path))
                     {
-                        bool namedStyle = family.EndsWith(" " + style, StringComparison.OrdinalIgnoreCase);
-                        bool intrinsicBold = style.Contains("Bold", StringComparison.OrdinalIgnoreCase) ||
-                            style.Contains("Black", StringComparison.OrdinalIgnoreCase) ||
-                            style.Contains("Heavy", StringComparison.OrdinalIgnoreCase);
-                        bool alternativeBold = intrinsicBold &&
-                            !style.Contains("Bold", StringComparison.OrdinalIgnoreCase);
-                        bool intrinsicItalic = style.Contains("Italic", StringComparison.OrdinalIgnoreCase) ||
-                            style.Contains("Oblique", StringComparison.OrdinalIgnoreCase);
-                        bool bold = !namedStyle && intrinsicBold;
-                        bool italic = !namedStyle && intrinsicItalic;
+                        bool intrinsicBold = IsBoldStyle(style);
+                        bool intrinsicItalic = IsItalicStyle(style);
+                        bool bold = IsBoldStyle(selectionStyle);
+                        bool italic = IsItalicStyle(selectionStyle);
+                        bool alternativeBold = bold &&
+                            !selectionStyle.Contains("Bold", StringComparison.OrdinalIgnoreCase);
                         if (!_families.TryGetValue(family, out var faces))
                             _families[family] = faces = [];
                         faces.Add(new Face(family, path, index, bold, italic, intrinsicBold, intrinsicItalic,
@@ -128,6 +124,15 @@ public sealed class DxpDirectoryPdfFontProvider : IDxpPdfFontProvider
         return descriptor?.CodepointToGlyphIndex(character.Value) > 0;
     }
 
+    private static bool IsBoldStyle(string style) =>
+        style.Contains("Bold", StringComparison.OrdinalIgnoreCase) ||
+        style.Contains("Black", StringComparison.OrdinalIgnoreCase) ||
+        style.Contains("Heavy", StringComparison.OrdinalIgnoreCase);
+
+    private static bool IsItalicStyle(string style) =>
+        style.Contains("Italic", StringComparison.OrdinalIgnoreCase) ||
+        style.Contains("Oblique", StringComparison.OrdinalIgnoreCase);
+
     private static Face? BestFace(IEnumerable<Face> faces, bool bold, bool italic)
     {
         // A bold-only face must not satisfy a regular request. Missing requested
@@ -143,7 +148,7 @@ public sealed class DxpDirectoryPdfFontProvider : IDxpPdfFontProvider
         Path.GetExtension(path).Equals(".otf", StringComparison.OrdinalIgnoreCase) ||
         Path.GetExtension(path).Equals(".ttc", StringComparison.OrdinalIgnoreCase);
 
-    private static IEnumerable<(int Index, string Family, string Style)> ReadFaceNames(string path)
+    private static IEnumerable<(int Index, string Family, string Style, string SelectionStyle)> ReadFaceNames(string path)
     {
         using var stream = File.OpenRead(path);
         byte[] header = new byte[12];
@@ -151,7 +156,7 @@ public sealed class DxpDirectoryPdfFontProvider : IDxpPdfFontProvider
         if (U32(header, 0) != 0x74746366) // 'ttcf'
         {
             var names = ReadNamesAt(stream, 0);
-            if (names is { } result) yield return (-1, result.Family, result.Style);
+            if (names is { } result) yield return (-1, result.Family, result.Style, result.SelectionStyle);
             yield break;
         }
         uint count = U32(header, 8);
@@ -163,11 +168,11 @@ public sealed class DxpDirectoryPdfFontProvider : IDxpPdfFontProvider
             uint offset = U32(offsets, index * 4);
             if (offset > stream.Length - 12) continue;
             var names = ReadNamesAt(stream, offset);
-            if (names is { } result) yield return (index, result.Family, result.Style);
+            if (names is { } result) yield return (index, result.Family, result.Style, result.SelectionStyle);
         }
     }
 
-    private static (string Family, string Style)? ReadNamesAt(FileStream stream, long faceOffset)
+    private static (string Family, string Style, string SelectionStyle)? ReadNamesAt(FileStream stream, long faceOffset)
     {
         stream.Position = faceOffset;
         byte[] header = new byte[12];
@@ -192,7 +197,8 @@ public sealed class DxpDirectoryPdfFontProvider : IDxpPdfFontProvider
             BinaryPrimitives.WriteUInt32BigEndian(font.AsSpan(24, 4), length);
             stream.Position = offset;
             stream.ReadExactly(font.AsSpan(28));
-            return TryReadNames(font, out string family, out string style) ? (family, style) : null;
+            return TryReadNames(font, out string family, out string style, out string selectionStyle)
+                ? (family, style, selectionStyle) : null;
         }
         return null;
     }
@@ -268,8 +274,11 @@ public sealed class DxpDirectoryPdfFontProvider : IDxpPdfFontProvider
     }
 
     internal static bool TryReadNames(byte[] bytes, out string family, out string style)
+        => TryReadNames(bytes, out family, out style, out _);
+
+    private static bool TryReadNames(byte[] bytes, out string family, out string style, out string selectionStyle)
     {
-        family = style = "";
+        family = style = selectionStyle = "";
         if (!CanRead(bytes, 0, 12))
             return false;
         uint signature = U32(bytes, 0);
@@ -335,6 +344,10 @@ public sealed class DxpDirectoryPdfFontProvider : IDxpPdfFontProvider
                  legacyFamily.StartsWith(typographicFamily + " ", StringComparison.OrdinalIgnoreCase)
             ? legacyFamily : typographicFamily ?? legacyFamily ?? "";
         style = names.GetValueOrDefault(17).Value ?? names.GetValueOrDefault(2).Value ?? "Regular";
+        selectionStyle = family.EndsWith(" " + style, StringComparison.OrdinalIgnoreCase) ? "Regular" : style;
+        if (family.Equals(legacyFamily, StringComparison.OrdinalIgnoreCase) &&
+            !family.Equals(typographicFamily, StringComparison.OrdinalIgnoreCase))
+            selectionStyle = names.GetValueOrDefault(2).Value ?? selectionStyle;
         return family.Length > 0;
     }
 
