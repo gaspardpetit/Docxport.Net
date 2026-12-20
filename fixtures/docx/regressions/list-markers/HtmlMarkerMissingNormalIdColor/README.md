@@ -5,8 +5,9 @@ its marker color through fully resolved acyclic paragraph-style ancestors. Read
 that known ancestry without rewriting source XML; use document-default run color
 when no ancestor declares a color. Both ancestor definition orders are captured.
 
-Only an absent ID is supported here. Keep blank IDs, duplicate Normal names,
-existing Normal IDs (case-insensitive), cycles and unresolved references guarded.
+Absent IDs are covered here; empty IDs are additionally covered by
+HtmlMarkerEmptyNormalIdColor. Keep duplicate Normal names, existing Normal IDs
+(case-insensitive), cycles and unresolved references guarded.
 An unresolved reference can name the ID Word assigns during import and cannot
 be treated as a safe dangling tail. Own declarations and direct/nearer overrides
 retain their earlier priority. Preserve already correct implicit-black output
@@ -41,3 +42,7 @@ Final CLI checks: 516 target pairs, 88 rich marker-color-only changes and
 1,542 earlier rich HTML controls and the local-only sequence/hash are unchanged.
 Browser checks match Word in 33 supported cases, including 22 visible fixes;
 ten guarded cases retain prior paint.
+
+The former blank-ID guard is promoted by HtmlMarkerEmptyNormalIdColor using
+its retained Word capture. Earlier export/browser evidence and the original
+case/guard totals for that source are historical.

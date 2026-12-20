@@ -1,0 +1,3918 @@
+{
+  "scope": "Empty Normal style ID with unambiguous identity and fully resolved acyclic ancestry; preserve other repair guards.",
+  "cases": [
+    {
+      "case": "parents1-cycle1",
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerEmptyNormalIdColor/source/parents1-cycle1.docx",
+      "sourceSha256": "7a23906b32e41a5890c5660ace2cbc46a18bb348a00e074d214c88f411a53891",
+      "expectedCssColor": "#800080",
+      "wordGuard": false,
+      "wordCompatibleStyleMark": false,
+      "expectedVisibleLabels": [
+        "a1b",
+        "a2b",
+        "a3b"
+      ],
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerEmptyNormalIdColor/source/parents1-cycle1.pdf",
+      "wordPdfSha256": "c8f64c436d4756561aa6390ce00d9fd097958f5911ed0381961de000f9f4fda5",
+      "wordGlyphRgb": "800080",
+      "wordStrikeRgb": [
+        "800080",
+        "800080",
+        "800080"
+      ],
+      "wordUnderlineRgb": [
+        "FF0000",
+        "FF0000",
+        "FF0000"
+      ],
+      "wordVersion": "16.0",
+      "richMarkerHtmlSha256Lf": "11de8c1c873ae0727c5f8b8757c179bf3713852a6088c64eb963ed480d36cfa8",
+      "richMarkersIdenticalAcrossRevisionModes": true,
+      "cliOutputs": {
+        "accepted": {
+          "baselineSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "afterSha256Lf": "dbc4a4278bebc8a547a056da9c2d3f07f7c6a979e18948d1b712c2cb9d5df1c5",
+          "changed": true
+        },
+        "rejected": {
+          "baselineSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "afterSha256Lf": "dbc4a4278bebc8a547a056da9c2d3f07f7c6a979e18948d1b712c2cb9d5df1c5",
+          "changed": true
+        },
+        "inline": {
+          "baselineSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "afterSha256Lf": "dbc4a4278bebc8a547a056da9c2d3f07f7c6a979e18948d1b712c2cb9d5df1c5",
+          "changed": true
+        },
+        "split": {
+          "baselineSha256Lf": "f83d8361c62fcc633fe3c5d9dd9ed8e37fe26cd6499824815f00a400c20e7804",
+          "afterSha256Lf": "caffb01b0d4750c29df9642cd1862434117544c02f4dd085b1b20e65290ac7e1",
+          "changed": true
+        },
+        "plain-accepted": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-rejected": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-inline": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-split": {
+          "baselineSha256Lf": "d6c482c0c3606f0b29630f9564674df5a22ab9f1d751264231e6d2be02c034e0",
+          "afterSha256Lf": "d6c482c0c3606f0b29630f9564674df5a22ab9f1d751264231e6d2be02c034e0",
+          "changed": false
+        },
+        "markdown": {
+          "baselineSha256Lf": "78f176fff6702d4b09cb52d4b06b6f1775102158e7a6053f067de4383616aed3",
+          "afterSha256Lf": "78f176fff6702d4b09cb52d4b06b6f1775102158e7a6053f067de4383616aed3",
+          "changed": false
+        },
+        "plain-markdown": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        },
+        "text": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        },
+        "reject-text": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        }
+      }
+    },
+    {
+      "case": "parents1-cycle2",
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerEmptyNormalIdColor/source/parents1-cycle2.docx",
+      "sourceSha256": "1100e769848998adc4685a99699f740eaabdec0350176dcaef3bde9fee3896c2",
+      "expectedCssColor": "#800080",
+      "wordGuard": false,
+      "wordCompatibleStyleMark": false,
+      "expectedVisibleLabels": [
+        "a1b",
+        "a2b",
+        "a3b"
+      ],
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerEmptyNormalIdColor/source/parents1-cycle2.pdf",
+      "wordPdfSha256": "55fefc440514816704812d762f53cc6f1dce9f2bcbace642fbee1dbdfd4af1f7",
+      "wordGlyphRgb": "800080",
+      "wordStrikeRgb": [
+        "800080",
+        "800080",
+        "800080"
+      ],
+      "wordUnderlineRgb": [
+        "FF0000",
+        "FF0000",
+        "FF0000"
+      ],
+      "wordVersion": "16.0",
+      "richMarkerHtmlSha256Lf": "11de8c1c873ae0727c5f8b8757c179bf3713852a6088c64eb963ed480d36cfa8",
+      "richMarkersIdenticalAcrossRevisionModes": true,
+      "cliOutputs": {
+        "accepted": {
+          "baselineSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "afterSha256Lf": "dbc4a4278bebc8a547a056da9c2d3f07f7c6a979e18948d1b712c2cb9d5df1c5",
+          "changed": true
+        },
+        "rejected": {
+          "baselineSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "afterSha256Lf": "dbc4a4278bebc8a547a056da9c2d3f07f7c6a979e18948d1b712c2cb9d5df1c5",
+          "changed": true
+        },
+        "inline": {
+          "baselineSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "afterSha256Lf": "dbc4a4278bebc8a547a056da9c2d3f07f7c6a979e18948d1b712c2cb9d5df1c5",
+          "changed": true
+        },
+        "split": {
+          "baselineSha256Lf": "f83d8361c62fcc633fe3c5d9dd9ed8e37fe26cd6499824815f00a400c20e7804",
+          "afterSha256Lf": "caffb01b0d4750c29df9642cd1862434117544c02f4dd085b1b20e65290ac7e1",
+          "changed": true
+        },
+        "plain-accepted": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-rejected": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-inline": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-split": {
+          "baselineSha256Lf": "d6c482c0c3606f0b29630f9564674df5a22ab9f1d751264231e6d2be02c034e0",
+          "afterSha256Lf": "d6c482c0c3606f0b29630f9564674df5a22ab9f1d751264231e6d2be02c034e0",
+          "changed": false
+        },
+        "markdown": {
+          "baselineSha256Lf": "78f176fff6702d4b09cb52d4b06b6f1775102158e7a6053f067de4383616aed3",
+          "afterSha256Lf": "78f176fff6702d4b09cb52d4b06b6f1775102158e7a6053f067de4383616aed3",
+          "changed": false
+        },
+        "plain-markdown": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        },
+        "text": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        },
+        "reject-text": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        }
+      }
+    },
+    {
+      "case": "parents2-cycle2",
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerEmptyNormalIdColor/source/parents2-cycle2.docx",
+      "sourceSha256": "a694b22a3f3f99f88f85c7cb4e39c1937eb447d1e3ff08dcdbee4c33a2aaf776",
+      "expectedCssColor": "#800080",
+      "wordGuard": false,
+      "wordCompatibleStyleMark": false,
+      "expectedVisibleLabels": [
+        "a1b",
+        "a2b",
+        "a3b"
+      ],
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerEmptyNormalIdColor/source/parents2-cycle2.pdf",
+      "wordPdfSha256": "dc529d85772429a89d707f6a2a0ec2a63805bf2932ea4b39dc3abeafbeee99c3",
+      "wordGlyphRgb": "800080",
+      "wordStrikeRgb": [
+        "800080",
+        "800080",
+        "800080"
+      ],
+      "wordUnderlineRgb": [
+        "FF0000",
+        "FF0000",
+        "FF0000"
+      ],
+      "wordVersion": "16.0",
+      "richMarkerHtmlSha256Lf": "11de8c1c873ae0727c5f8b8757c179bf3713852a6088c64eb963ed480d36cfa8",
+      "richMarkersIdenticalAcrossRevisionModes": true,
+      "cliOutputs": {
+        "accepted": {
+          "baselineSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "afterSha256Lf": "dbc4a4278bebc8a547a056da9c2d3f07f7c6a979e18948d1b712c2cb9d5df1c5",
+          "changed": true
+        },
+        "rejected": {
+          "baselineSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "afterSha256Lf": "dbc4a4278bebc8a547a056da9c2d3f07f7c6a979e18948d1b712c2cb9d5df1c5",
+          "changed": true
+        },
+        "inline": {
+          "baselineSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "afterSha256Lf": "dbc4a4278bebc8a547a056da9c2d3f07f7c6a979e18948d1b712c2cb9d5df1c5",
+          "changed": true
+        },
+        "split": {
+          "baselineSha256Lf": "f83d8361c62fcc633fe3c5d9dd9ed8e37fe26cd6499824815f00a400c20e7804",
+          "afterSha256Lf": "caffb01b0d4750c29df9642cd1862434117544c02f4dd085b1b20e65290ac7e1",
+          "changed": true
+        },
+        "plain-accepted": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-rejected": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-inline": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-split": {
+          "baselineSha256Lf": "d6c482c0c3606f0b29630f9564674df5a22ab9f1d751264231e6d2be02c034e0",
+          "afterSha256Lf": "d6c482c0c3606f0b29630f9564674df5a22ab9f1d751264231e6d2be02c034e0",
+          "changed": false
+        },
+        "markdown": {
+          "baselineSha256Lf": "78f176fff6702d4b09cb52d4b06b6f1775102158e7a6053f067de4383616aed3",
+          "afterSha256Lf": "78f176fff6702d4b09cb52d4b06b6f1775102158e7a6053f067de4383616aed3",
+          "changed": false
+        },
+        "plain-markdown": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        },
+        "text": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        },
+        "reject-text": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        }
+      }
+    },
+    {
+      "case": "parents3-cycle2",
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerEmptyNormalIdColor/source/parents3-cycle2.docx",
+      "sourceSha256": "4cd0a64e98de5a7959b21a8d272c26a4efeb2919da27cfc37a75e312e8bc69eb",
+      "expectedCssColor": "#800080",
+      "wordGuard": false,
+      "wordCompatibleStyleMark": false,
+      "expectedVisibleLabels": [
+        "a1b",
+        "a2b",
+        "a3b"
+      ],
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerEmptyNormalIdColor/source/parents3-cycle2.pdf",
+      "wordPdfSha256": "92e3b53f75f85ffafe69ff1e1191b5a9fb40d03f6b207adc7b331492661b6b8a",
+      "wordGlyphRgb": "800080",
+      "wordStrikeRgb": [
+        "800080",
+        "800080",
+        "800080"
+      ],
+      "wordUnderlineRgb": [
+        "FF0000",
+        "FF0000",
+        "FF0000"
+      ],
+      "wordVersion": "16.0",
+      "richMarkerHtmlSha256Lf": "11de8c1c873ae0727c5f8b8757c179bf3713852a6088c64eb963ed480d36cfa8",
+      "richMarkersIdenticalAcrossRevisionModes": true,
+      "cliOutputs": {
+        "accepted": {
+          "baselineSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "afterSha256Lf": "dbc4a4278bebc8a547a056da9c2d3f07f7c6a979e18948d1b712c2cb9d5df1c5",
+          "changed": true
+        },
+        "rejected": {
+          "baselineSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "afterSha256Lf": "dbc4a4278bebc8a547a056da9c2d3f07f7c6a979e18948d1b712c2cb9d5df1c5",
+          "changed": true
+        },
+        "inline": {
+          "baselineSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "afterSha256Lf": "dbc4a4278bebc8a547a056da9c2d3f07f7c6a979e18948d1b712c2cb9d5df1c5",
+          "changed": true
+        },
+        "split": {
+          "baselineSha256Lf": "f83d8361c62fcc633fe3c5d9dd9ed8e37fe26cd6499824815f00a400c20e7804",
+          "afterSha256Lf": "caffb01b0d4750c29df9642cd1862434117544c02f4dd085b1b20e65290ac7e1",
+          "changed": true
+        },
+        "plain-accepted": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-rejected": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-inline": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-split": {
+          "baselineSha256Lf": "d6c482c0c3606f0b29630f9564674df5a22ab9f1d751264231e6d2be02c034e0",
+          "afterSha256Lf": "d6c482c0c3606f0b29630f9564674df5a22ab9f1d751264231e6d2be02c034e0",
+          "changed": false
+        },
+        "markdown": {
+          "baselineSha256Lf": "78f176fff6702d4b09cb52d4b06b6f1775102158e7a6053f067de4383616aed3",
+          "afterSha256Lf": "78f176fff6702d4b09cb52d4b06b6f1775102158e7a6053f067de4383616aed3",
+          "changed": false
+        },
+        "plain-markdown": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        },
+        "text": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        },
+        "reject-text": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        }
+      }
+    },
+    {
+      "case": "parents2-cycle3",
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerEmptyNormalIdColor/source/parents2-cycle3.docx",
+      "sourceSha256": "2b293c22b83caad20a58368e54c8f09d40587cbc0927e385ae6746a5fd3f19af",
+      "expectedCssColor": "#800080",
+      "wordGuard": false,
+      "wordCompatibleStyleMark": false,
+      "expectedVisibleLabels": [
+        "a1b",
+        "a2b",
+        "a3b"
+      ],
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerEmptyNormalIdColor/source/parents2-cycle3.pdf",
+      "wordPdfSha256": "683fce41910ee3d229044fdddcae15ae3de7071e867e1625e211478792cc381c",
+      "wordGlyphRgb": "800080",
+      "wordStrikeRgb": [
+        "800080",
+        "800080",
+        "800080"
+      ],
+      "wordUnderlineRgb": [
+        "FF0000",
+        "FF0000",
+        "FF0000"
+      ],
+      "wordVersion": "16.0",
+      "richMarkerHtmlSha256Lf": "11de8c1c873ae0727c5f8b8757c179bf3713852a6088c64eb963ed480d36cfa8",
+      "richMarkersIdenticalAcrossRevisionModes": true,
+      "cliOutputs": {
+        "accepted": {
+          "baselineSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "afterSha256Lf": "dbc4a4278bebc8a547a056da9c2d3f07f7c6a979e18948d1b712c2cb9d5df1c5",
+          "changed": true
+        },
+        "rejected": {
+          "baselineSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "afterSha256Lf": "dbc4a4278bebc8a547a056da9c2d3f07f7c6a979e18948d1b712c2cb9d5df1c5",
+          "changed": true
+        },
+        "inline": {
+          "baselineSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "afterSha256Lf": "dbc4a4278bebc8a547a056da9c2d3f07f7c6a979e18948d1b712c2cb9d5df1c5",
+          "changed": true
+        },
+        "split": {
+          "baselineSha256Lf": "f83d8361c62fcc633fe3c5d9dd9ed8e37fe26cd6499824815f00a400c20e7804",
+          "afterSha256Lf": "caffb01b0d4750c29df9642cd1862434117544c02f4dd085b1b20e65290ac7e1",
+          "changed": true
+        },
+        "plain-accepted": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-rejected": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-inline": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-split": {
+          "baselineSha256Lf": "d6c482c0c3606f0b29630f9564674df5a22ab9f1d751264231e6d2be02c034e0",
+          "afterSha256Lf": "d6c482c0c3606f0b29630f9564674df5a22ab9f1d751264231e6d2be02c034e0",
+          "changed": false
+        },
+        "markdown": {
+          "baselineSha256Lf": "78f176fff6702d4b09cb52d4b06b6f1775102158e7a6053f067de4383616aed3",
+          "afterSha256Lf": "78f176fff6702d4b09cb52d4b06b6f1775102158e7a6053f067de4383616aed3",
+          "changed": false
+        },
+        "plain-markdown": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        },
+        "text": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        },
+        "reject-text": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        }
+      }
+    },
+    {
+      "case": "red",
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerEmptyNormalIdColor/source/red.docx",
+      "sourceSha256": "b9b35271d6b32c0b56fc70eb3d93dd08a955c4dbd483ad2777f2fb47bac1f099",
+      "expectedCssColor": "#FF0000",
+      "wordGuard": false,
+      "wordCompatibleStyleMark": false,
+      "expectedVisibleLabels": [
+        "a1b",
+        "a2b",
+        "a3b"
+      ],
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerEmptyNormalIdColor/source/red.pdf",
+      "wordPdfSha256": "21d68c5c19d4170a02a31478d76f76c4c7711032a8d57064d630943ae09b2b8d",
+      "wordGlyphRgb": "FF0000",
+      "wordStrikeRgb": [
+        "FF0000",
+        "FF0000",
+        "FF0000"
+      ],
+      "wordUnderlineRgb": [
+        "FF0000",
+        "FF0000",
+        "FF0000"
+      ],
+      "wordVersion": "16.0",
+      "richMarkerHtmlSha256Lf": "fa470382f6b9b0f7ccac22cb9918912f2054d6b9196b0119c7474b32a65767d6",
+      "richMarkersIdenticalAcrossRevisionModes": true,
+      "cliOutputs": {
+        "accepted": {
+          "baselineSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "afterSha256Lf": "4377f7ff6b4b1aaaf18876cf7ab6482d1fd867bd84659962b488ff5df2fd2c49",
+          "changed": true
+        },
+        "rejected": {
+          "baselineSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "afterSha256Lf": "4377f7ff6b4b1aaaf18876cf7ab6482d1fd867bd84659962b488ff5df2fd2c49",
+          "changed": true
+        },
+        "inline": {
+          "baselineSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "afterSha256Lf": "4377f7ff6b4b1aaaf18876cf7ab6482d1fd867bd84659962b488ff5df2fd2c49",
+          "changed": true
+        },
+        "split": {
+          "baselineSha256Lf": "f83d8361c62fcc633fe3c5d9dd9ed8e37fe26cd6499824815f00a400c20e7804",
+          "afterSha256Lf": "c4cfd0b1d968fb4609c7b69f2827a97df5fae739256c4cc94e0b55af65a81d50",
+          "changed": true
+        },
+        "plain-accepted": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-rejected": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-inline": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-split": {
+          "baselineSha256Lf": "d6c482c0c3606f0b29630f9564674df5a22ab9f1d751264231e6d2be02c034e0",
+          "afterSha256Lf": "d6c482c0c3606f0b29630f9564674df5a22ab9f1d751264231e6d2be02c034e0",
+          "changed": false
+        },
+        "markdown": {
+          "baselineSha256Lf": "78f176fff6702d4b09cb52d4b06b6f1775102158e7a6053f067de4383616aed3",
+          "afterSha256Lf": "78f176fff6702d4b09cb52d4b06b6f1775102158e7a6053f067de4383616aed3",
+          "changed": false
+        },
+        "plain-markdown": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        },
+        "text": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        },
+        "reject-text": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        }
+      }
+    },
+    {
+      "case": "green",
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerEmptyNormalIdColor/source/green.docx",
+      "sourceSha256": "1524d74709b19ea0c33b45276e9d6f4ecddef6bc162df9724827cebd9d093d67",
+      "expectedCssColor": "#00FF00",
+      "wordGuard": false,
+      "wordCompatibleStyleMark": false,
+      "expectedVisibleLabels": [
+        "a1b",
+        "a2b",
+        "a3b"
+      ],
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerEmptyNormalIdColor/source/green.pdf",
+      "wordPdfSha256": "bce995ba8424a5e7e6c042f3b91cd38c2feec714107304025f1453b54a05f59e",
+      "wordGlyphRgb": "00FF00",
+      "wordStrikeRgb": [
+        "00FF00",
+        "00FF00",
+        "00FF00"
+      ],
+      "wordUnderlineRgb": [
+        "FF0000",
+        "FF0000",
+        "FF0000"
+      ],
+      "wordVersion": "16.0",
+      "richMarkerHtmlSha256Lf": "97c6180e8aec391db03723ea614add9366148af05f64b4d383ef6d507bb1e7f8",
+      "richMarkersIdenticalAcrossRevisionModes": true,
+      "cliOutputs": {
+        "accepted": {
+          "baselineSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "afterSha256Lf": "55e82a43773408a07ce30bf46f7b4dd1092d07b2264f34ff4e07a211e75b01de",
+          "changed": true
+        },
+        "rejected": {
+          "baselineSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "afterSha256Lf": "55e82a43773408a07ce30bf46f7b4dd1092d07b2264f34ff4e07a211e75b01de",
+          "changed": true
+        },
+        "inline": {
+          "baselineSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "afterSha256Lf": "55e82a43773408a07ce30bf46f7b4dd1092d07b2264f34ff4e07a211e75b01de",
+          "changed": true
+        },
+        "split": {
+          "baselineSha256Lf": "f83d8361c62fcc633fe3c5d9dd9ed8e37fe26cd6499824815f00a400c20e7804",
+          "afterSha256Lf": "631cdaa415c845ae8f5983b71717d3eb61597f8050a615b00f2c4b2edfd0d1cb",
+          "changed": true
+        },
+        "plain-accepted": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-rejected": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-inline": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-split": {
+          "baselineSha256Lf": "d6c482c0c3606f0b29630f9564674df5a22ab9f1d751264231e6d2be02c034e0",
+          "afterSha256Lf": "d6c482c0c3606f0b29630f9564674df5a22ab9f1d751264231e6d2be02c034e0",
+          "changed": false
+        },
+        "markdown": {
+          "baselineSha256Lf": "78f176fff6702d4b09cb52d4b06b6f1775102158e7a6053f067de4383616aed3",
+          "afterSha256Lf": "78f176fff6702d4b09cb52d4b06b6f1775102158e7a6053f067de4383616aed3",
+          "changed": false
+        },
+        "plain-markdown": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        },
+        "text": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        },
+        "reject-text": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        }
+      }
+    },
+    {
+      "case": "black",
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerEmptyNormalIdColor/source/black.docx",
+      "sourceSha256": "5f5b9daf58cf8494f69bc3812a405e565b9bd4bf72024a2abd735fb8801b96b4",
+      "expectedCssColor": null,
+      "wordGuard": false,
+      "wordCompatibleStyleMark": false,
+      "expectedVisibleLabels": [
+        "a1b",
+        "a2b",
+        "a3b"
+      ],
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerEmptyNormalIdColor/source/black.pdf",
+      "wordPdfSha256": "b4cbf2f429b19f7389aaee478ceb84ab7b406644a4759aa570991c5a28e5d2f6",
+      "wordGlyphRgb": "000000",
+      "wordStrikeRgb": [
+        "000000",
+        "000000",
+        "000000"
+      ],
+      "wordUnderlineRgb": [
+        "FF0000",
+        "FF0000",
+        "FF0000"
+      ],
+      "wordVersion": "16.0",
+      "richMarkerHtmlSha256Lf": "539eb9f2336ca68b7c61b313c6e6d78908a81ef4804ea63ea3e08fdcf080640a",
+      "richMarkersIdenticalAcrossRevisionModes": true,
+      "cliOutputs": {
+        "accepted": {
+          "baselineSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "afterSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "changed": false
+        },
+        "rejected": {
+          "baselineSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "afterSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "changed": false
+        },
+        "inline": {
+          "baselineSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "afterSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "changed": false
+        },
+        "split": {
+          "baselineSha256Lf": "f83d8361c62fcc633fe3c5d9dd9ed8e37fe26cd6499824815f00a400c20e7804",
+          "afterSha256Lf": "f83d8361c62fcc633fe3c5d9dd9ed8e37fe26cd6499824815f00a400c20e7804",
+          "changed": false
+        },
+        "plain-accepted": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-rejected": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-inline": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-split": {
+          "baselineSha256Lf": "d6c482c0c3606f0b29630f9564674df5a22ab9f1d751264231e6d2be02c034e0",
+          "afterSha256Lf": "d6c482c0c3606f0b29630f9564674df5a22ab9f1d751264231e6d2be02c034e0",
+          "changed": false
+        },
+        "markdown": {
+          "baselineSha256Lf": "78f176fff6702d4b09cb52d4b06b6f1775102158e7a6053f067de4383616aed3",
+          "afterSha256Lf": "78f176fff6702d4b09cb52d4b06b6f1775102158e7a6053f067de4383616aed3",
+          "changed": false
+        },
+        "plain-markdown": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        },
+        "text": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        },
+        "reject-text": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        }
+      }
+    },
+    {
+      "case": "white",
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerEmptyNormalIdColor/source/white.docx",
+      "sourceSha256": "a998cd711ec53c12bbf4566b02e67a2878885049dc97c5b4e341bff57f741f20",
+      "expectedCssColor": "#FFFFFF",
+      "wordGuard": false,
+      "wordCompatibleStyleMark": false,
+      "expectedVisibleLabels": [
+        "a1b",
+        "a2b",
+        "a3b"
+      ],
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerEmptyNormalIdColor/source/white.pdf",
+      "wordPdfSha256": "8ee40ba9b112d4ab1ea8054bffc410750683f27eeadd351289f0aa6d4d4b39ec",
+      "wordGlyphRgb": "FFFFFF",
+      "wordStrikeRgb": [
+        "FFFFFF",
+        "FFFFFF",
+        "FFFFFF"
+      ],
+      "wordUnderlineRgb": [
+        "FF0000",
+        "FF0000",
+        "FF0000"
+      ],
+      "wordVersion": "16.0",
+      "richMarkerHtmlSha256Lf": "9169d417b2f1a481da7f23045f9a39e49bace1720ce74ba2bc39b54a039846a9",
+      "richMarkersIdenticalAcrossRevisionModes": true,
+      "cliOutputs": {
+        "accepted": {
+          "baselineSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "afterSha256Lf": "5ea412949dd549e08bbe05b287649ae5ac49c18efb5031e3789c59d38a5b9192",
+          "changed": true
+        },
+        "rejected": {
+          "baselineSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "afterSha256Lf": "5ea412949dd549e08bbe05b287649ae5ac49c18efb5031e3789c59d38a5b9192",
+          "changed": true
+        },
+        "inline": {
+          "baselineSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "afterSha256Lf": "5ea412949dd549e08bbe05b287649ae5ac49c18efb5031e3789c59d38a5b9192",
+          "changed": true
+        },
+        "split": {
+          "baselineSha256Lf": "f83d8361c62fcc633fe3c5d9dd9ed8e37fe26cd6499824815f00a400c20e7804",
+          "afterSha256Lf": "de16dc11359b2b8f0ed653c912ff7195d2d85a9a097c31c1fbb69e495be45fdb",
+          "changed": true
+        },
+        "plain-accepted": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-rejected": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-inline": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-split": {
+          "baselineSha256Lf": "d6c482c0c3606f0b29630f9564674df5a22ab9f1d751264231e6d2be02c034e0",
+          "afterSha256Lf": "d6c482c0c3606f0b29630f9564674df5a22ab9f1d751264231e6d2be02c034e0",
+          "changed": false
+        },
+        "markdown": {
+          "baselineSha256Lf": "78f176fff6702d4b09cb52d4b06b6f1775102158e7a6053f067de4383616aed3",
+          "afterSha256Lf": "78f176fff6702d4b09cb52d4b06b6f1775102158e7a6053f067de4383616aed3",
+          "changed": false
+        },
+        "plain-markdown": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        },
+        "text": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        },
+        "reject-text": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        }
+      }
+    },
+    {
+      "case": "auto",
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerEmptyNormalIdColor/source/auto.docx",
+      "sourceSha256": "2232ccae5aa701f56267f2a6e03ee3ab93874751a5e806cecf5cb79c32c5d7e0",
+      "expectedCssColor": null,
+      "wordGuard": false,
+      "wordCompatibleStyleMark": false,
+      "expectedVisibleLabels": [
+        "a1b",
+        "a2b",
+        "a3b"
+      ],
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerEmptyNormalIdColor/source/auto.pdf",
+      "wordPdfSha256": "2410a4792567a757e8a63ccac99c42da1cefd59dcdd9c2334e44a50e61fa43d5",
+      "wordGlyphRgb": "000000",
+      "wordStrikeRgb": [
+        "000000",
+        "000000",
+        "000000"
+      ],
+      "wordUnderlineRgb": [
+        "FF0000",
+        "FF0000",
+        "FF0000"
+      ],
+      "wordVersion": "16.0",
+      "richMarkerHtmlSha256Lf": "539eb9f2336ca68b7c61b313c6e6d78908a81ef4804ea63ea3e08fdcf080640a",
+      "richMarkersIdenticalAcrossRevisionModes": true,
+      "cliOutputs": {
+        "accepted": {
+          "baselineSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "afterSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "changed": false
+        },
+        "rejected": {
+          "baselineSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "afterSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "changed": false
+        },
+        "inline": {
+          "baselineSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "afterSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "changed": false
+        },
+        "split": {
+          "baselineSha256Lf": "f83d8361c62fcc633fe3c5d9dd9ed8e37fe26cd6499824815f00a400c20e7804",
+          "afterSha256Lf": "f83d8361c62fcc633fe3c5d9dd9ed8e37fe26cd6499824815f00a400c20e7804",
+          "changed": false
+        },
+        "plain-accepted": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-rejected": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-inline": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-split": {
+          "baselineSha256Lf": "d6c482c0c3606f0b29630f9564674df5a22ab9f1d751264231e6d2be02c034e0",
+          "afterSha256Lf": "d6c482c0c3606f0b29630f9564674df5a22ab9f1d751264231e6d2be02c034e0",
+          "changed": false
+        },
+        "markdown": {
+          "baselineSha256Lf": "78f176fff6702d4b09cb52d4b06b6f1775102158e7a6053f067de4383616aed3",
+          "afterSha256Lf": "78f176fff6702d4b09cb52d4b06b6f1775102158e7a6053f067de4383616aed3",
+          "changed": false
+        },
+        "plain-markdown": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        },
+        "text": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        },
+        "reject-text": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        }
+      }
+    },
+    {
+      "case": "near-run",
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerEmptyNormalIdColor/source/near-run.docx",
+      "sourceSha256": "8b36ad33b07fd469b34fc753092f546fec305b2a28d5d327c20d1c596180cc52",
+      "expectedCssColor": "#00FF00",
+      "wordGuard": false,
+      "wordCompatibleStyleMark": false,
+      "expectedVisibleLabels": [
+        "a1b",
+        "a2b",
+        "a3b"
+      ],
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerEmptyNormalIdColor/source/near-run.pdf",
+      "wordPdfSha256": "181b235f3c870c5d64b3574a423f53e600ca991c1bd7e1235282afc5925be633",
+      "wordGlyphRgb": "00FF00",
+      "wordStrikeRgb": [
+        "00FF00",
+        "00FF00",
+        "00FF00"
+      ],
+      "wordUnderlineRgb": [
+        "FF0000",
+        "FF0000",
+        "FF0000"
+      ],
+      "wordVersion": "16.0",
+      "richMarkerHtmlSha256Lf": "97c6180e8aec391db03723ea614add9366148af05f64b4d383ef6d507bb1e7f8",
+      "richMarkersIdenticalAcrossRevisionModes": true,
+      "cliOutputs": {
+        "accepted": {
+          "baselineSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "afterSha256Lf": "55e82a43773408a07ce30bf46f7b4dd1092d07b2264f34ff4e07a211e75b01de",
+          "changed": true
+        },
+        "rejected": {
+          "baselineSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "afterSha256Lf": "55e82a43773408a07ce30bf46f7b4dd1092d07b2264f34ff4e07a211e75b01de",
+          "changed": true
+        },
+        "inline": {
+          "baselineSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "afterSha256Lf": "55e82a43773408a07ce30bf46f7b4dd1092d07b2264f34ff4e07a211e75b01de",
+          "changed": true
+        },
+        "split": {
+          "baselineSha256Lf": "f83d8361c62fcc633fe3c5d9dd9ed8e37fe26cd6499824815f00a400c20e7804",
+          "afterSha256Lf": "631cdaa415c845ae8f5983b71717d3eb61597f8050a615b00f2c4b2edfd0d1cb",
+          "changed": true
+        },
+        "plain-accepted": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-rejected": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-inline": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-split": {
+          "baselineSha256Lf": "d6c482c0c3606f0b29630f9564674df5a22ab9f1d751264231e6d2be02c034e0",
+          "afterSha256Lf": "d6c482c0c3606f0b29630f9564674df5a22ab9f1d751264231e6d2be02c034e0",
+          "changed": false
+        },
+        "markdown": {
+          "baselineSha256Lf": "78f176fff6702d4b09cb52d4b06b6f1775102158e7a6053f067de4383616aed3",
+          "afterSha256Lf": "78f176fff6702d4b09cb52d4b06b6f1775102158e7a6053f067de4383616aed3",
+          "changed": false
+        },
+        "plain-markdown": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        },
+        "text": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        },
+        "reject-text": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        }
+      }
+    },
+    {
+      "case": "near-mark",
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerEmptyNormalIdColor/source/near-mark.docx",
+      "sourceSha256": "aec189b875547f483d33b260e861b3dd419c10062001bb3180a4bd79f3f0aedb",
+      "expectedCssColor": "#00FF00",
+      "wordGuard": false,
+      "wordCompatibleStyleMark": true,
+      "expectedVisibleLabels": [
+        "a1b",
+        "a2b",
+        "a3b"
+      ],
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerEmptyNormalIdColor/source/near-mark.pdf",
+      "wordPdfSha256": "76d77cdb1882e2833fc8ed487b9d05d00275081cd1b649147b4ddbf062abc8a1",
+      "wordGlyphRgb": "00FF00",
+      "wordStrikeRgb": [
+        "00FF00",
+        "00FF00",
+        "00FF00"
+      ],
+      "wordUnderlineRgb": [
+        "FF0000",
+        "FF0000",
+        "FF0000"
+      ],
+      "wordVersion": "16.0",
+      "richMarkerHtmlSha256Lf": "97c6180e8aec391db03723ea614add9366148af05f64b4d383ef6d507bb1e7f8",
+      "richMarkersIdenticalAcrossRevisionModes": true,
+      "cliOutputs": {
+        "accepted": {
+          "baselineSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "afterSha256Lf": "55e82a43773408a07ce30bf46f7b4dd1092d07b2264f34ff4e07a211e75b01de",
+          "changed": true
+        },
+        "rejected": {
+          "baselineSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "afterSha256Lf": "55e82a43773408a07ce30bf46f7b4dd1092d07b2264f34ff4e07a211e75b01de",
+          "changed": true
+        },
+        "inline": {
+          "baselineSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "afterSha256Lf": "55e82a43773408a07ce30bf46f7b4dd1092d07b2264f34ff4e07a211e75b01de",
+          "changed": true
+        },
+        "split": {
+          "baselineSha256Lf": "f83d8361c62fcc633fe3c5d9dd9ed8e37fe26cd6499824815f00a400c20e7804",
+          "afterSha256Lf": "631cdaa415c845ae8f5983b71717d3eb61597f8050a615b00f2c4b2edfd0d1cb",
+          "changed": true
+        },
+        "plain-accepted": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-rejected": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-inline": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-split": {
+          "baselineSha256Lf": "d6c482c0c3606f0b29630f9564674df5a22ab9f1d751264231e6d2be02c034e0",
+          "afterSha256Lf": "d6c482c0c3606f0b29630f9564674df5a22ab9f1d751264231e6d2be02c034e0",
+          "changed": false
+        },
+        "markdown": {
+          "baselineSha256Lf": "78f176fff6702d4b09cb52d4b06b6f1775102158e7a6053f067de4383616aed3",
+          "afterSha256Lf": "78f176fff6702d4b09cb52d4b06b6f1775102158e7a6053f067de4383616aed3",
+          "changed": false
+        },
+        "plain-markdown": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        },
+        "text": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        },
+        "reject-text": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        }
+      }
+    },
+    {
+      "case": "run-before-mark",
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerEmptyNormalIdColor/source/run-before-mark.docx",
+      "sourceSha256": "61ebeee585e7a935256b23f9b3810f6b79e160139533ac0edcb344544cef07ad",
+      "expectedCssColor": "#FF0000",
+      "wordGuard": false,
+      "wordCompatibleStyleMark": true,
+      "expectedVisibleLabels": [
+        "a1b",
+        "a2b",
+        "a3b"
+      ],
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerEmptyNormalIdColor/source/run-before-mark.pdf",
+      "wordPdfSha256": "e22f3fc1eed6deef1eb13522ae4b0d9c746801a27630ef51f42fa43ecc81848b",
+      "wordGlyphRgb": "FF0000",
+      "wordStrikeRgb": [
+        "FF0000",
+        "FF0000",
+        "FF0000"
+      ],
+      "wordUnderlineRgb": [
+        "FF0000",
+        "FF0000",
+        "FF0000"
+      ],
+      "wordVersion": "16.0",
+      "richMarkerHtmlSha256Lf": "fa470382f6b9b0f7ccac22cb9918912f2054d6b9196b0119c7474b32a65767d6",
+      "richMarkersIdenticalAcrossRevisionModes": true,
+      "cliOutputs": {
+        "accepted": {
+          "baselineSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "afterSha256Lf": "4377f7ff6b4b1aaaf18876cf7ab6482d1fd867bd84659962b488ff5df2fd2c49",
+          "changed": true
+        },
+        "rejected": {
+          "baselineSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "afterSha256Lf": "4377f7ff6b4b1aaaf18876cf7ab6482d1fd867bd84659962b488ff5df2fd2c49",
+          "changed": true
+        },
+        "inline": {
+          "baselineSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "afterSha256Lf": "4377f7ff6b4b1aaaf18876cf7ab6482d1fd867bd84659962b488ff5df2fd2c49",
+          "changed": true
+        },
+        "split": {
+          "baselineSha256Lf": "f83d8361c62fcc633fe3c5d9dd9ed8e37fe26cd6499824815f00a400c20e7804",
+          "afterSha256Lf": "c4cfd0b1d968fb4609c7b69f2827a97df5fae739256c4cc94e0b55af65a81d50",
+          "changed": true
+        },
+        "plain-accepted": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-rejected": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-inline": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-split": {
+          "baselineSha256Lf": "d6c482c0c3606f0b29630f9564674df5a22ab9f1d751264231e6d2be02c034e0",
+          "afterSha256Lf": "d6c482c0c3606f0b29630f9564674df5a22ab9f1d751264231e6d2be02c034e0",
+          "changed": false
+        },
+        "markdown": {
+          "baselineSha256Lf": "78f176fff6702d4b09cb52d4b06b6f1775102158e7a6053f067de4383616aed3",
+          "afterSha256Lf": "78f176fff6702d4b09cb52d4b06b6f1775102158e7a6053f067de4383616aed3",
+          "changed": false
+        },
+        "plain-markdown": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        },
+        "text": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        },
+        "reject-text": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        }
+      }
+    },
+    {
+      "case": "mc-choice",
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerEmptyNormalIdColor/source/mc-choice.docx",
+      "sourceSha256": "649b9dbfd16ed90fdd3657944539b38d7e24928dfe1a5cb970eb54518fc9a4e6",
+      "expectedCssColor": "#00FF00",
+      "wordGuard": false,
+      "wordCompatibleStyleMark": false,
+      "expectedVisibleLabels": [
+        "a1b",
+        "a2b",
+        "a3b"
+      ],
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerEmptyNormalIdColor/source/mc-choice.pdf",
+      "wordPdfSha256": "ff381c3282c6dddb7dc3a40615fe3282c1b288f0e81f3dc53ecac0713d3da01b",
+      "wordGlyphRgb": "00FF00",
+      "wordStrikeRgb": [
+        "00FF00",
+        "00FF00",
+        "00FF00"
+      ],
+      "wordUnderlineRgb": [
+        "FF0000",
+        "FF0000",
+        "FF0000"
+      ],
+      "wordVersion": "16.0",
+      "richMarkerHtmlSha256Lf": "97c6180e8aec391db03723ea614add9366148af05f64b4d383ef6d507bb1e7f8",
+      "richMarkersIdenticalAcrossRevisionModes": true,
+      "cliOutputs": {
+        "accepted": {
+          "baselineSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "afterSha256Lf": "55e82a43773408a07ce30bf46f7b4dd1092d07b2264f34ff4e07a211e75b01de",
+          "changed": true
+        },
+        "rejected": {
+          "baselineSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "afterSha256Lf": "55e82a43773408a07ce30bf46f7b4dd1092d07b2264f34ff4e07a211e75b01de",
+          "changed": true
+        },
+        "inline": {
+          "baselineSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "afterSha256Lf": "55e82a43773408a07ce30bf46f7b4dd1092d07b2264f34ff4e07a211e75b01de",
+          "changed": true
+        },
+        "split": {
+          "baselineSha256Lf": "f83d8361c62fcc633fe3c5d9dd9ed8e37fe26cd6499824815f00a400c20e7804",
+          "afterSha256Lf": "631cdaa415c845ae8f5983b71717d3eb61597f8050a615b00f2c4b2edfd0d1cb",
+          "changed": true
+        },
+        "plain-accepted": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-rejected": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-inline": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-split": {
+          "baselineSha256Lf": "d6c482c0c3606f0b29630f9564674df5a22ab9f1d751264231e6d2be02c034e0",
+          "afterSha256Lf": "d6c482c0c3606f0b29630f9564674df5a22ab9f1d751264231e6d2be02c034e0",
+          "changed": false
+        },
+        "markdown": {
+          "baselineSha256Lf": "78f176fff6702d4b09cb52d4b06b6f1775102158e7a6053f067de4383616aed3",
+          "afterSha256Lf": "78f176fff6702d4b09cb52d4b06b6f1775102158e7a6053f067de4383616aed3",
+          "changed": false
+        },
+        "plain-markdown": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        },
+        "text": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        },
+        "reject-text": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        }
+      }
+    },
+    {
+      "case": "mc-fallback",
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerEmptyNormalIdColor/source/mc-fallback.docx",
+      "sourceSha256": "214c2dbef6d77a9b693388712ab73131b7496769c7bd946cff7383288cdd9ad0",
+      "expectedCssColor": "#00FF00",
+      "wordGuard": false,
+      "wordCompatibleStyleMark": false,
+      "expectedVisibleLabels": [
+        "a1b",
+        "a2b",
+        "a3b"
+      ],
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerEmptyNormalIdColor/source/mc-fallback.pdf",
+      "wordPdfSha256": "57710576a2d278eff804149868567c0115a07987a6817799ea77dd0694c64ae6",
+      "wordGlyphRgb": "00FF00",
+      "wordStrikeRgb": [
+        "00FF00",
+        "00FF00",
+        "00FF00"
+      ],
+      "wordUnderlineRgb": [
+        "FF0000",
+        "FF0000",
+        "FF0000"
+      ],
+      "wordVersion": "16.0",
+      "richMarkerHtmlSha256Lf": "97c6180e8aec391db03723ea614add9366148af05f64b4d383ef6d507bb1e7f8",
+      "richMarkersIdenticalAcrossRevisionModes": true,
+      "cliOutputs": {
+        "accepted": {
+          "baselineSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "afterSha256Lf": "55e82a43773408a07ce30bf46f7b4dd1092d07b2264f34ff4e07a211e75b01de",
+          "changed": true
+        },
+        "rejected": {
+          "baselineSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "afterSha256Lf": "55e82a43773408a07ce30bf46f7b4dd1092d07b2264f34ff4e07a211e75b01de",
+          "changed": true
+        },
+        "inline": {
+          "baselineSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "afterSha256Lf": "55e82a43773408a07ce30bf46f7b4dd1092d07b2264f34ff4e07a211e75b01de",
+          "changed": true
+        },
+        "split": {
+          "baselineSha256Lf": "f83d8361c62fcc633fe3c5d9dd9ed8e37fe26cd6499824815f00a400c20e7804",
+          "afterSha256Lf": "631cdaa415c845ae8f5983b71717d3eb61597f8050a615b00f2c4b2edfd0d1cb",
+          "changed": true
+        },
+        "plain-accepted": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-rejected": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-inline": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-split": {
+          "baselineSha256Lf": "d6c482c0c3606f0b29630f9564674df5a22ab9f1d751264231e6d2be02c034e0",
+          "afterSha256Lf": "d6c482c0c3606f0b29630f9564674df5a22ab9f1d751264231e6d2be02c034e0",
+          "changed": false
+        },
+        "markdown": {
+          "baselineSha256Lf": "78f176fff6702d4b09cb52d4b06b6f1775102158e7a6053f067de4383616aed3",
+          "afterSha256Lf": "78f176fff6702d4b09cb52d4b06b6f1775102158e7a6053f067de4383616aed3",
+          "changed": false
+        },
+        "plain-markdown": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        },
+        "text": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        },
+        "reject-text": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        }
+      }
+    },
+    {
+      "case": "theme-base",
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerEmptyNormalIdColor/source/theme-base.docx",
+      "sourceSha256": "b366e3ff5f489dc9b52c8f879c300bbb9195419f1afc07c4418e58c3dd099b48",
+      "expectedCssColor": "#00FF00",
+      "wordGuard": false,
+      "wordCompatibleStyleMark": false,
+      "expectedVisibleLabels": [
+        "a1b",
+        "a2b",
+        "a3b"
+      ],
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerEmptyNormalIdColor/source/theme-base.pdf",
+      "wordPdfSha256": "4b50b381806b4232f5636565fc0c6626ee551d49de539b84eccc488f15ff183e",
+      "wordGlyphRgb": "00FF00",
+      "wordStrikeRgb": [
+        "00FF00",
+        "00FF00",
+        "00FF00"
+      ],
+      "wordUnderlineRgb": [
+        "FF0000",
+        "FF0000",
+        "FF0000"
+      ],
+      "wordVersion": "16.0",
+      "richMarkerHtmlSha256Lf": "97c6180e8aec391db03723ea614add9366148af05f64b4d383ef6d507bb1e7f8",
+      "richMarkersIdenticalAcrossRevisionModes": true,
+      "cliOutputs": {
+        "accepted": {
+          "baselineSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "afterSha256Lf": "55e82a43773408a07ce30bf46f7b4dd1092d07b2264f34ff4e07a211e75b01de",
+          "changed": true
+        },
+        "rejected": {
+          "baselineSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "afterSha256Lf": "55e82a43773408a07ce30bf46f7b4dd1092d07b2264f34ff4e07a211e75b01de",
+          "changed": true
+        },
+        "inline": {
+          "baselineSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "afterSha256Lf": "55e82a43773408a07ce30bf46f7b4dd1092d07b2264f34ff4e07a211e75b01de",
+          "changed": true
+        },
+        "split": {
+          "baselineSha256Lf": "f83d8361c62fcc633fe3c5d9dd9ed8e37fe26cd6499824815f00a400c20e7804",
+          "afterSha256Lf": "631cdaa415c845ae8f5983b71717d3eb61597f8050a615b00f2c4b2edfd0d1cb",
+          "changed": true
+        },
+        "plain-accepted": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-rejected": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-inline": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-split": {
+          "baselineSha256Lf": "d6c482c0c3606f0b29630f9564674df5a22ab9f1d751264231e6d2be02c034e0",
+          "afterSha256Lf": "d6c482c0c3606f0b29630f9564674df5a22ab9f1d751264231e6d2be02c034e0",
+          "changed": false
+        },
+        "markdown": {
+          "baselineSha256Lf": "78f176fff6702d4b09cb52d4b06b6f1775102158e7a6053f067de4383616aed3",
+          "afterSha256Lf": "78f176fff6702d4b09cb52d4b06b6f1775102158e7a6053f067de4383616aed3",
+          "changed": false
+        },
+        "plain-markdown": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        },
+        "text": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        },
+        "reject-text": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        }
+      }
+    },
+    {
+      "case": "theme-tint-white",
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerEmptyNormalIdColor/source/theme-tint-white.docx",
+      "sourceSha256": "1564199f7dc5177dc87a907f18a182819fe7b874fbd6c51a865715832553fb88",
+      "expectedCssColor": "#FFFFFF",
+      "wordGuard": false,
+      "wordCompatibleStyleMark": false,
+      "expectedVisibleLabels": [
+        "a1b",
+        "a2b",
+        "a3b"
+      ],
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerEmptyNormalIdColor/source/theme-tint-white.pdf",
+      "wordPdfSha256": "0d744b3b541ded0773a48c95b277e6213e853b0a59a434238ee2259b680dc2b2",
+      "wordGlyphRgb": "FFFFFF",
+      "wordStrikeRgb": [
+        "FFFFFF",
+        "FFFFFF",
+        "FFFFFF"
+      ],
+      "wordUnderlineRgb": [
+        "FF0000",
+        "FF0000",
+        "FF0000"
+      ],
+      "wordVersion": "16.0",
+      "richMarkerHtmlSha256Lf": "9169d417b2f1a481da7f23045f9a39e49bace1720ce74ba2bc39b54a039846a9",
+      "richMarkersIdenticalAcrossRevisionModes": true,
+      "cliOutputs": {
+        "accepted": {
+          "baselineSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "afterSha256Lf": "5ea412949dd549e08bbe05b287649ae5ac49c18efb5031e3789c59d38a5b9192",
+          "changed": true
+        },
+        "rejected": {
+          "baselineSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "afterSha256Lf": "5ea412949dd549e08bbe05b287649ae5ac49c18efb5031e3789c59d38a5b9192",
+          "changed": true
+        },
+        "inline": {
+          "baselineSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "afterSha256Lf": "5ea412949dd549e08bbe05b287649ae5ac49c18efb5031e3789c59d38a5b9192",
+          "changed": true
+        },
+        "split": {
+          "baselineSha256Lf": "f83d8361c62fcc633fe3c5d9dd9ed8e37fe26cd6499824815f00a400c20e7804",
+          "afterSha256Lf": "de16dc11359b2b8f0ed653c912ff7195d2d85a9a097c31c1fbb69e495be45fdb",
+          "changed": true
+        },
+        "plain-accepted": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-rejected": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-inline": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-split": {
+          "baselineSha256Lf": "d6c482c0c3606f0b29630f9564674df5a22ab9f1d751264231e6d2be02c034e0",
+          "afterSha256Lf": "d6c482c0c3606f0b29630f9564674df5a22ab9f1d751264231e6d2be02c034e0",
+          "changed": false
+        },
+        "markdown": {
+          "baselineSha256Lf": "78f176fff6702d4b09cb52d4b06b6f1775102158e7a6053f067de4383616aed3",
+          "afterSha256Lf": "78f176fff6702d4b09cb52d4b06b6f1775102158e7a6053f067de4383616aed3",
+          "changed": false
+        },
+        "plain-markdown": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        },
+        "text": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        },
+        "reject-text": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        }
+      }
+    },
+    {
+      "case": "theme-shade-black",
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerEmptyNormalIdColor/source/theme-shade-black.docx",
+      "sourceSha256": "62d8178cca16a4de7ba651f3c933386c3d0b64f566e8ba3632c03917251390be",
+      "expectedCssColor": null,
+      "wordGuard": false,
+      "wordCompatibleStyleMark": false,
+      "expectedVisibleLabels": [
+        "a1b",
+        "a2b",
+        "a3b"
+      ],
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerEmptyNormalIdColor/source/theme-shade-black.pdf",
+      "wordPdfSha256": "51b4136737b55938da6f1fa9d91e5e920653ee90fce57cef4efcc6536065f632",
+      "wordGlyphRgb": "000000",
+      "wordStrikeRgb": [
+        "000000",
+        "000000",
+        "000000"
+      ],
+      "wordUnderlineRgb": [
+        "FF0000",
+        "FF0000",
+        "FF0000"
+      ],
+      "wordVersion": "16.0",
+      "richMarkerHtmlSha256Lf": "539eb9f2336ca68b7c61b313c6e6d78908a81ef4804ea63ea3e08fdcf080640a",
+      "richMarkersIdenticalAcrossRevisionModes": true,
+      "cliOutputs": {
+        "accepted": {
+          "baselineSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "afterSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "changed": false
+        },
+        "rejected": {
+          "baselineSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "afterSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "changed": false
+        },
+        "inline": {
+          "baselineSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "afterSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "changed": false
+        },
+        "split": {
+          "baselineSha256Lf": "f83d8361c62fcc633fe3c5d9dd9ed8e37fe26cd6499824815f00a400c20e7804",
+          "afterSha256Lf": "f83d8361c62fcc633fe3c5d9dd9ed8e37fe26cd6499824815f00a400c20e7804",
+          "changed": false
+        },
+        "plain-accepted": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-rejected": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-inline": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-split": {
+          "baselineSha256Lf": "d6c482c0c3606f0b29630f9564674df5a22ab9f1d751264231e6d2be02c034e0",
+          "afterSha256Lf": "d6c482c0c3606f0b29630f9564674df5a22ab9f1d751264231e6d2be02c034e0",
+          "changed": false
+        },
+        "markdown": {
+          "baselineSha256Lf": "78f176fff6702d4b09cb52d4b06b6f1775102158e7a6053f067de4383616aed3",
+          "afterSha256Lf": "78f176fff6702d4b09cb52d4b06b6f1775102158e7a6053f067de4383616aed3",
+          "changed": false
+        },
+        "plain-markdown": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        },
+        "text": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        },
+        "reject-text": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        }
+      }
+    },
+    {
+      "case": "theme-intermediate-guard",
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerEmptyNormalIdColor/source/theme-intermediate-guard.docx",
+      "sourceSha256": "17dd0be06c0d1e7245429c5d7fb560afba7defd70e508da00eda8a8d83c6d2e0",
+      "expectedCssColor": null,
+      "wordGuard": true,
+      "wordCompatibleStyleMark": false,
+      "expectedVisibleLabels": [
+        "a1b",
+        "a2b",
+        "a3b"
+      ],
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerEmptyNormalIdColor/source/theme-intermediate-guard.pdf",
+      "wordPdfSha256": "3e4635ebf543f38c642c0fb0f839302c6696547873fb21530c564f0603d08c63",
+      "wordGlyphRgb": "7FFF7F",
+      "wordStrikeRgb": [
+        "7FFF7F",
+        "7FFF7F",
+        "7FFF7F"
+      ],
+      "wordUnderlineRgb": [
+        "FF0000",
+        "FF0000",
+        "FF0000"
+      ],
+      "wordVersion": "16.0",
+      "richMarkerHtmlSha256Lf": "539eb9f2336ca68b7c61b313c6e6d78908a81ef4804ea63ea3e08fdcf080640a",
+      "richMarkersIdenticalAcrossRevisionModes": true,
+      "cliOutputs": {
+        "accepted": {
+          "baselineSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "afterSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "changed": false
+        },
+        "rejected": {
+          "baselineSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "afterSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "changed": false
+        },
+        "inline": {
+          "baselineSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "afterSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "changed": false
+        },
+        "split": {
+          "baselineSha256Lf": "f83d8361c62fcc633fe3c5d9dd9ed8e37fe26cd6499824815f00a400c20e7804",
+          "afterSha256Lf": "f83d8361c62fcc633fe3c5d9dd9ed8e37fe26cd6499824815f00a400c20e7804",
+          "changed": false
+        },
+        "plain-accepted": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-rejected": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-inline": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-split": {
+          "baselineSha256Lf": "d6c482c0c3606f0b29630f9564674df5a22ab9f1d751264231e6d2be02c034e0",
+          "afterSha256Lf": "d6c482c0c3606f0b29630f9564674df5a22ab9f1d751264231e6d2be02c034e0",
+          "changed": false
+        },
+        "markdown": {
+          "baselineSha256Lf": "78f176fff6702d4b09cb52d4b06b6f1775102158e7a6053f067de4383616aed3",
+          "afterSha256Lf": "78f176fff6702d4b09cb52d4b06b6f1775102158e7a6053f067de4383616aed3",
+          "changed": false
+        },
+        "plain-markdown": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        },
+        "text": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        },
+        "reject-text": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        }
+      }
+    },
+    {
+      "case": "flag-off",
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerEmptyNormalIdColor/source/flag-off.docx",
+      "sourceSha256": "ec298ec1e97d0827e197e9fbfedf2a599958b3301371e6dd897df53d93f917b9",
+      "expectedCssColor": "#800080",
+      "wordGuard": false,
+      "wordCompatibleStyleMark": false,
+      "expectedVisibleLabels": [
+        "a1b",
+        "a2b",
+        "a3b"
+      ],
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerEmptyNormalIdColor/source/flag-off.pdf",
+      "wordPdfSha256": "88fd7bc80f96253339cc45bc1d99e007c8815e10325176a723583c71722b4aa2",
+      "wordGlyphRgb": "800080",
+      "wordStrikeRgb": [
+        "800080",
+        "800080",
+        "800080"
+      ],
+      "wordUnderlineRgb": [
+        "FF0000",
+        "FF0000",
+        "FF0000"
+      ],
+      "wordVersion": "16.0",
+      "richMarkerHtmlSha256Lf": "11de8c1c873ae0727c5f8b8757c179bf3713852a6088c64eb963ed480d36cfa8",
+      "richMarkersIdenticalAcrossRevisionModes": true,
+      "cliOutputs": {
+        "accepted": {
+          "baselineSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "afterSha256Lf": "dbc4a4278bebc8a547a056da9c2d3f07f7c6a979e18948d1b712c2cb9d5df1c5",
+          "changed": true
+        },
+        "rejected": {
+          "baselineSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "afterSha256Lf": "dbc4a4278bebc8a547a056da9c2d3f07f7c6a979e18948d1b712c2cb9d5df1c5",
+          "changed": true
+        },
+        "inline": {
+          "baselineSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "afterSha256Lf": "dbc4a4278bebc8a547a056da9c2d3f07f7c6a979e18948d1b712c2cb9d5df1c5",
+          "changed": true
+        },
+        "split": {
+          "baselineSha256Lf": "f83d8361c62fcc633fe3c5d9dd9ed8e37fe26cd6499824815f00a400c20e7804",
+          "afterSha256Lf": "caffb01b0d4750c29df9642cd1862434117544c02f4dd085b1b20e65290ac7e1",
+          "changed": true
+        },
+        "plain-accepted": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-rejected": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-inline": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-split": {
+          "baselineSha256Lf": "d6c482c0c3606f0b29630f9564674df5a22ab9f1d751264231e6d2be02c034e0",
+          "afterSha256Lf": "d6c482c0c3606f0b29630f9564674df5a22ab9f1d751264231e6d2be02c034e0",
+          "changed": false
+        },
+        "markdown": {
+          "baselineSha256Lf": "78f176fff6702d4b09cb52d4b06b6f1775102158e7a6053f067de4383616aed3",
+          "afterSha256Lf": "78f176fff6702d4b09cb52d4b06b6f1775102158e7a6053f067de4383616aed3",
+          "changed": false
+        },
+        "plain-markdown": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        },
+        "text": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        },
+        "reject-text": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        }
+      }
+    },
+    {
+      "case": "flag-absent",
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerEmptyNormalIdColor/source/flag-absent.docx",
+      "sourceSha256": "2a7f8bbaddd1ef57905c239287c70f516bd5a858bb9f7a3eaa309603588ed317",
+      "expectedCssColor": "#800080",
+      "wordGuard": false,
+      "wordCompatibleStyleMark": false,
+      "expectedVisibleLabels": [
+        "a1b",
+        "a2b",
+        "a3b"
+      ],
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerEmptyNormalIdColor/source/flag-absent.pdf",
+      "wordPdfSha256": "5c329ae3ec321d4ebbf13fe6e240a0ab2ec5df037d58ab333aecdd3c0fe73963",
+      "wordGlyphRgb": "800080",
+      "wordStrikeRgb": [
+        "800080",
+        "800080",
+        "800080"
+      ],
+      "wordUnderlineRgb": [
+        "FF0000",
+        "FF0000",
+        "FF0000"
+      ],
+      "wordVersion": "16.0",
+      "richMarkerHtmlSha256Lf": "11de8c1c873ae0727c5f8b8757c179bf3713852a6088c64eb963ed480d36cfa8",
+      "richMarkersIdenticalAcrossRevisionModes": true,
+      "cliOutputs": {
+        "accepted": {
+          "baselineSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "afterSha256Lf": "dbc4a4278bebc8a547a056da9c2d3f07f7c6a979e18948d1b712c2cb9d5df1c5",
+          "changed": true
+        },
+        "rejected": {
+          "baselineSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "afterSha256Lf": "dbc4a4278bebc8a547a056da9c2d3f07f7c6a979e18948d1b712c2cb9d5df1c5",
+          "changed": true
+        },
+        "inline": {
+          "baselineSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "afterSha256Lf": "dbc4a4278bebc8a547a056da9c2d3f07f7c6a979e18948d1b712c2cb9d5df1c5",
+          "changed": true
+        },
+        "split": {
+          "baselineSha256Lf": "f83d8361c62fcc633fe3c5d9dd9ed8e37fe26cd6499824815f00a400c20e7804",
+          "afterSha256Lf": "caffb01b0d4750c29df9642cd1862434117544c02f4dd085b1b20e65290ac7e1",
+          "changed": true
+        },
+        "plain-accepted": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-rejected": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-inline": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-split": {
+          "baselineSha256Lf": "d6c482c0c3606f0b29630f9564674df5a22ab9f1d751264231e6d2be02c034e0",
+          "afterSha256Lf": "d6c482c0c3606f0b29630f9564674df5a22ab9f1d751264231e6d2be02c034e0",
+          "changed": false
+        },
+        "markdown": {
+          "baselineSha256Lf": "78f176fff6702d4b09cb52d4b06b6f1775102158e7a6053f067de4383616aed3",
+          "afterSha256Lf": "78f176fff6702d4b09cb52d4b06b6f1775102158e7a6053f067de4383616aed3",
+          "changed": false
+        },
+        "plain-markdown": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        },
+        "text": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        },
+        "reject-text": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        }
+      }
+    },
+    {
+      "case": "normal-alias",
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerEmptyNormalIdColor/source/normal-alias.docx",
+      "sourceSha256": "9c4bbac8a61123eacb43f36629af1b40348f1075b87a3c7fd3216ec7c7ce003e",
+      "expectedCssColor": "#800080",
+      "wordGuard": false,
+      "wordCompatibleStyleMark": false,
+      "expectedVisibleLabels": [
+        "a1b",
+        "a2b",
+        "a3b"
+      ],
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerEmptyNormalIdColor/source/normal-alias.pdf",
+      "wordPdfSha256": "e49ad3f18501d62c40a3c6a8a7c74739c22909068add7fdc3c7e0343c11c5c75",
+      "wordGlyphRgb": "800080",
+      "wordStrikeRgb": [
+        "800080",
+        "800080",
+        "800080"
+      ],
+      "wordUnderlineRgb": [
+        "FF0000",
+        "FF0000",
+        "FF0000"
+      ],
+      "wordVersion": "16.0",
+      "richMarkerHtmlSha256Lf": "11de8c1c873ae0727c5f8b8757c179bf3713852a6088c64eb963ed480d36cfa8",
+      "richMarkersIdenticalAcrossRevisionModes": true,
+      "cliOutputs": {
+        "accepted": {
+          "baselineSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "afterSha256Lf": "dbc4a4278bebc8a547a056da9c2d3f07f7c6a979e18948d1b712c2cb9d5df1c5",
+          "changed": true
+        },
+        "rejected": {
+          "baselineSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "afterSha256Lf": "dbc4a4278bebc8a547a056da9c2d3f07f7c6a979e18948d1b712c2cb9d5df1c5",
+          "changed": true
+        },
+        "inline": {
+          "baselineSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "afterSha256Lf": "dbc4a4278bebc8a547a056da9c2d3f07f7c6a979e18948d1b712c2cb9d5df1c5",
+          "changed": true
+        },
+        "split": {
+          "baselineSha256Lf": "f83d8361c62fcc633fe3c5d9dd9ed8e37fe26cd6499824815f00a400c20e7804",
+          "afterSha256Lf": "caffb01b0d4750c29df9642cd1862434117544c02f4dd085b1b20e65290ac7e1",
+          "changed": true
+        },
+        "plain-accepted": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-rejected": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-inline": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-split": {
+          "baselineSha256Lf": "d6c482c0c3606f0b29630f9564674df5a22ab9f1d751264231e6d2be02c034e0",
+          "afterSha256Lf": "d6c482c0c3606f0b29630f9564674df5a22ab9f1d751264231e6d2be02c034e0",
+          "changed": false
+        },
+        "markdown": {
+          "baselineSha256Lf": "78f176fff6702d4b09cb52d4b06b6f1775102158e7a6053f067de4383616aed3",
+          "afterSha256Lf": "78f176fff6702d4b09cb52d4b06b6f1775102158e7a6053f067de4383616aed3",
+          "changed": false
+        },
+        "plain-markdown": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        },
+        "text": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        },
+        "reject-text": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        }
+      }
+    },
+    {
+      "case": "base-before-normal",
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerEmptyNormalIdColor/source/base-before-normal.docx",
+      "sourceSha256": "b150c862592ef04fd65b971a378f71b36a868c6e6e62f3949a55794e2bd866e7",
+      "expectedCssColor": "#800080",
+      "wordGuard": false,
+      "wordCompatibleStyleMark": false,
+      "expectedVisibleLabels": [
+        "a1b",
+        "a2b",
+        "a3b"
+      ],
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerEmptyNormalIdColor/source/base-before-normal.pdf",
+      "wordPdfSha256": "269afd3eaf5755ce62f28af91e89ababce6935cc23412d1de6bfccc2bb36d75d",
+      "wordGlyphRgb": "800080",
+      "wordStrikeRgb": [
+        "800080",
+        "800080",
+        "800080"
+      ],
+      "wordUnderlineRgb": [
+        "FF0000",
+        "FF0000",
+        "FF0000"
+      ],
+      "wordVersion": "16.0",
+      "richMarkerHtmlSha256Lf": "11de8c1c873ae0727c5f8b8757c179bf3713852a6088c64eb963ed480d36cfa8",
+      "richMarkersIdenticalAcrossRevisionModes": true,
+      "cliOutputs": {
+        "accepted": {
+          "baselineSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "afterSha256Lf": "dbc4a4278bebc8a547a056da9c2d3f07f7c6a979e18948d1b712c2cb9d5df1c5",
+          "changed": true
+        },
+        "rejected": {
+          "baselineSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "afterSha256Lf": "dbc4a4278bebc8a547a056da9c2d3f07f7c6a979e18948d1b712c2cb9d5df1c5",
+          "changed": true
+        },
+        "inline": {
+          "baselineSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "afterSha256Lf": "dbc4a4278bebc8a547a056da9c2d3f07f7c6a979e18948d1b712c2cb9d5df1c5",
+          "changed": true
+        },
+        "split": {
+          "baselineSha256Lf": "f83d8361c62fcc633fe3c5d9dd9ed8e37fe26cd6499824815f00a400c20e7804",
+          "afterSha256Lf": "caffb01b0d4750c29df9642cd1862434117544c02f4dd085b1b20e65290ac7e1",
+          "changed": true
+        },
+        "plain-accepted": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-rejected": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-inline": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-split": {
+          "baselineSha256Lf": "d6c482c0c3606f0b29630f9564674df5a22ab9f1d751264231e6d2be02c034e0",
+          "afterSha256Lf": "d6c482c0c3606f0b29630f9564674df5a22ab9f1d751264231e6d2be02c034e0",
+          "changed": false
+        },
+        "markdown": {
+          "baselineSha256Lf": "78f176fff6702d4b09cb52d4b06b6f1775102158e7a6053f067de4383616aed3",
+          "afterSha256Lf": "78f176fff6702d4b09cb52d4b06b6f1775102158e7a6053f067de4383616aed3",
+          "changed": false
+        },
+        "plain-markdown": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        },
+        "text": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        },
+        "reject-text": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        }
+      }
+    },
+    {
+      "case": "base-last",
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerEmptyNormalIdColor/source/base-last.docx",
+      "sourceSha256": "3a007a28170c845fbc27f0d603d471d688da308ff0e655b740d3a3633918edaa",
+      "expectedCssColor": "#800080",
+      "wordGuard": false,
+      "wordCompatibleStyleMark": false,
+      "expectedVisibleLabels": [
+        "a1b",
+        "a2b",
+        "a3b"
+      ],
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerEmptyNormalIdColor/source/base-last.pdf",
+      "wordPdfSha256": "4527bfe3916120b9f275748ad9c13132c9721d228df1b10439a2a0dfcff5f183",
+      "wordGlyphRgb": "800080",
+      "wordStrikeRgb": [
+        "800080",
+        "800080",
+        "800080"
+      ],
+      "wordUnderlineRgb": [
+        "FF0000",
+        "FF0000",
+        "FF0000"
+      ],
+      "wordVersion": "16.0",
+      "richMarkerHtmlSha256Lf": "11de8c1c873ae0727c5f8b8757c179bf3713852a6088c64eb963ed480d36cfa8",
+      "richMarkersIdenticalAcrossRevisionModes": true,
+      "cliOutputs": {
+        "accepted": {
+          "baselineSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "afterSha256Lf": "dbc4a4278bebc8a547a056da9c2d3f07f7c6a979e18948d1b712c2cb9d5df1c5",
+          "changed": true
+        },
+        "rejected": {
+          "baselineSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "afterSha256Lf": "dbc4a4278bebc8a547a056da9c2d3f07f7c6a979e18948d1b712c2cb9d5df1c5",
+          "changed": true
+        },
+        "inline": {
+          "baselineSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "afterSha256Lf": "dbc4a4278bebc8a547a056da9c2d3f07f7c6a979e18948d1b712c2cb9d5df1c5",
+          "changed": true
+        },
+        "split": {
+          "baselineSha256Lf": "f83d8361c62fcc633fe3c5d9dd9ed8e37fe26cd6499824815f00a400c20e7804",
+          "afterSha256Lf": "caffb01b0d4750c29df9642cd1862434117544c02f4dd085b1b20e65290ac7e1",
+          "changed": true
+        },
+        "plain-accepted": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-rejected": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-inline": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-split": {
+          "baselineSha256Lf": "d6c482c0c3606f0b29630f9564674df5a22ab9f1d751264231e6d2be02c034e0",
+          "afterSha256Lf": "d6c482c0c3606f0b29630f9564674df5a22ab9f1d751264231e6d2be02c034e0",
+          "changed": false
+        },
+        "markdown": {
+          "baselineSha256Lf": "78f176fff6702d4b09cb52d4b06b6f1775102158e7a6053f067de4383616aed3",
+          "afterSha256Lf": "78f176fff6702d4b09cb52d4b06b6f1775102158e7a6053f067de4383616aed3",
+          "changed": false
+        },
+        "plain-markdown": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        },
+        "text": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        },
+        "reject-text": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        }
+      }
+    },
+    {
+      "case": "ordinal-base-ids",
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerEmptyNormalIdColor/source/ordinal-base-ids.docx",
+      "sourceSha256": "22f3e972ed8c2bfae47d1a16461925810a4d15f2c29777b79c5929cf2735c54b",
+      "expectedCssColor": "#800080",
+      "wordGuard": false,
+      "wordCompatibleStyleMark": false,
+      "expectedVisibleLabels": [
+        "a1b",
+        "a2b",
+        "a3b"
+      ],
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerEmptyNormalIdColor/source/ordinal-base-ids.pdf",
+      "wordPdfSha256": "6727d6ae526a46a961217d983ff529eed7c88b6b2e9ce04861d3006c3add3498",
+      "wordGlyphRgb": "800080",
+      "wordStrikeRgb": [
+        "800080",
+        "800080",
+        "800080"
+      ],
+      "wordUnderlineRgb": [
+        "FF0000",
+        "FF0000",
+        "FF0000"
+      ],
+      "wordVersion": "16.0",
+      "richMarkerHtmlSha256Lf": "11de8c1c873ae0727c5f8b8757c179bf3713852a6088c64eb963ed480d36cfa8",
+      "richMarkersIdenticalAcrossRevisionModes": true,
+      "cliOutputs": {
+        "accepted": {
+          "baselineSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "afterSha256Lf": "dbc4a4278bebc8a547a056da9c2d3f07f7c6a979e18948d1b712c2cb9d5df1c5",
+          "changed": true
+        },
+        "rejected": {
+          "baselineSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "afterSha256Lf": "dbc4a4278bebc8a547a056da9c2d3f07f7c6a979e18948d1b712c2cb9d5df1c5",
+          "changed": true
+        },
+        "inline": {
+          "baselineSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "afterSha256Lf": "dbc4a4278bebc8a547a056da9c2d3f07f7c6a979e18948d1b712c2cb9d5df1c5",
+          "changed": true
+        },
+        "split": {
+          "baselineSha256Lf": "f83d8361c62fcc633fe3c5d9dd9ed8e37fe26cd6499824815f00a400c20e7804",
+          "afterSha256Lf": "caffb01b0d4750c29df9642cd1862434117544c02f4dd085b1b20e65290ac7e1",
+          "changed": true
+        },
+        "plain-accepted": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-rejected": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-inline": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-split": {
+          "baselineSha256Lf": "d6c482c0c3606f0b29630f9564674df5a22ab9f1d751264231e6d2be02c034e0",
+          "afterSha256Lf": "d6c482c0c3606f0b29630f9564674df5a22ab9f1d751264231e6d2be02c034e0",
+          "changed": false
+        },
+        "markdown": {
+          "baselineSha256Lf": "78f176fff6702d4b09cb52d4b06b6f1775102158e7a6053f067de4383616aed3",
+          "afterSha256Lf": "78f176fff6702d4b09cb52d4b06b6f1775102158e7a6053f067de4383616aed3",
+          "changed": false
+        },
+        "plain-markdown": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        },
+        "text": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        },
+        "reject-text": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        }
+      }
+    },
+    {
+      "case": "color-before-missing",
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerEmptyNormalIdColor/source/color-before-missing.docx",
+      "sourceSha256": "a62ca056f630838493a72d8229833734d29ac863842f60fc4eb2590222d76875",
+      "expectedCssColor": null,
+      "wordGuard": true,
+      "wordCompatibleStyleMark": false,
+      "expectedVisibleLabels": [
+        "a1b",
+        "a2b",
+        "a3b"
+      ],
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerEmptyNormalIdColor/source/color-before-missing.pdf",
+      "wordPdfSha256": "05f21852900f14499cf880825aad1386d8236e654804ada4f2453bf8e34b3d73",
+      "wordGlyphRgb": "800080",
+      "wordStrikeRgb": [
+        "800080",
+        "800080",
+        "800080"
+      ],
+      "wordUnderlineRgb": [
+        "FF0000",
+        "FF0000",
+        "FF0000"
+      ],
+      "wordVersion": "16.0",
+      "richMarkerHtmlSha256Lf": "539eb9f2336ca68b7c61b313c6e6d78908a81ef4804ea63ea3e08fdcf080640a",
+      "richMarkersIdenticalAcrossRevisionModes": true,
+      "cliOutputs": {
+        "accepted": {
+          "baselineSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "afterSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "changed": false
+        },
+        "rejected": {
+          "baselineSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "afterSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "changed": false
+        },
+        "inline": {
+          "baselineSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "afterSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "changed": false
+        },
+        "split": {
+          "baselineSha256Lf": "f83d8361c62fcc633fe3c5d9dd9ed8e37fe26cd6499824815f00a400c20e7804",
+          "afterSha256Lf": "f83d8361c62fcc633fe3c5d9dd9ed8e37fe26cd6499824815f00a400c20e7804",
+          "changed": false
+        },
+        "plain-accepted": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-rejected": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-inline": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-split": {
+          "baselineSha256Lf": "d6c482c0c3606f0b29630f9564674df5a22ab9f1d751264231e6d2be02c034e0",
+          "afterSha256Lf": "d6c482c0c3606f0b29630f9564674df5a22ab9f1d751264231e6d2be02c034e0",
+          "changed": false
+        },
+        "markdown": {
+          "baselineSha256Lf": "78f176fff6702d4b09cb52d4b06b6f1775102158e7a6053f067de4383616aed3",
+          "afterSha256Lf": "78f176fff6702d4b09cb52d4b06b6f1775102158e7a6053f067de4383616aed3",
+          "changed": false
+        },
+        "plain-markdown": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        },
+        "text": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        },
+        "reject-text": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        }
+      }
+    },
+    {
+      "case": "own-priority",
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerEmptyNormalIdColor/source/own-priority.docx",
+      "sourceSha256": "28fe238255c8f4b663a20a8977036856f58f9c0d2ce7443db5c64a023703cc70",
+      "expectedCssColor": "#FF0000",
+      "wordGuard": false,
+      "wordCompatibleStyleMark": false,
+      "expectedVisibleLabels": [
+        "a1b",
+        "a2b",
+        "a3b"
+      ],
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerEmptyNormalIdColor/source/own-priority.pdf",
+      "wordPdfSha256": "1ffe7e738a6f64867e6ad28a0626d852fbef9a2886466b30b8c7edfd6503bb17",
+      "wordGlyphRgb": "FF0000",
+      "wordStrikeRgb": [
+        "FF0000",
+        "FF0000",
+        "FF0000"
+      ],
+      "wordUnderlineRgb": [
+        "FF0000",
+        "FF0000",
+        "FF0000"
+      ],
+      "wordVersion": "16.0",
+      "richMarkerHtmlSha256Lf": "fa470382f6b9b0f7ccac22cb9918912f2054d6b9196b0119c7474b32a65767d6",
+      "richMarkersIdenticalAcrossRevisionModes": true,
+      "cliOutputs": {
+        "accepted": {
+          "baselineSha256Lf": "4377f7ff6b4b1aaaf18876cf7ab6482d1fd867bd84659962b488ff5df2fd2c49",
+          "afterSha256Lf": "4377f7ff6b4b1aaaf18876cf7ab6482d1fd867bd84659962b488ff5df2fd2c49",
+          "changed": false
+        },
+        "rejected": {
+          "baselineSha256Lf": "4377f7ff6b4b1aaaf18876cf7ab6482d1fd867bd84659962b488ff5df2fd2c49",
+          "afterSha256Lf": "4377f7ff6b4b1aaaf18876cf7ab6482d1fd867bd84659962b488ff5df2fd2c49",
+          "changed": false
+        },
+        "inline": {
+          "baselineSha256Lf": "4377f7ff6b4b1aaaf18876cf7ab6482d1fd867bd84659962b488ff5df2fd2c49",
+          "afterSha256Lf": "4377f7ff6b4b1aaaf18876cf7ab6482d1fd867bd84659962b488ff5df2fd2c49",
+          "changed": false
+        },
+        "split": {
+          "baselineSha256Lf": "c4cfd0b1d968fb4609c7b69f2827a97df5fae739256c4cc94e0b55af65a81d50",
+          "afterSha256Lf": "c4cfd0b1d968fb4609c7b69f2827a97df5fae739256c4cc94e0b55af65a81d50",
+          "changed": false
+        },
+        "plain-accepted": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-rejected": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-inline": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-split": {
+          "baselineSha256Lf": "d6c482c0c3606f0b29630f9564674df5a22ab9f1d751264231e6d2be02c034e0",
+          "afterSha256Lf": "d6c482c0c3606f0b29630f9564674df5a22ab9f1d751264231e6d2be02c034e0",
+          "changed": false
+        },
+        "markdown": {
+          "baselineSha256Lf": "78f176fff6702d4b09cb52d4b06b6f1775102158e7a6053f067de4383616aed3",
+          "afterSha256Lf": "78f176fff6702d4b09cb52d4b06b6f1775102158e7a6053f067de4383616aed3",
+          "changed": false
+        },
+        "plain-markdown": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        },
+        "text": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        },
+        "reject-text": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        }
+      }
+    },
+    {
+      "case": "own-auto",
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerEmptyNormalIdColor/source/own-auto.docx",
+      "sourceSha256": "dc9c373537331325a18eb8b9e09c43b3844764c900e53d309a17288829913761",
+      "expectedCssColor": null,
+      "wordGuard": false,
+      "wordCompatibleStyleMark": false,
+      "expectedVisibleLabels": [
+        "a1b",
+        "a2b",
+        "a3b"
+      ],
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerEmptyNormalIdColor/source/own-auto.pdf",
+      "wordPdfSha256": "ed3dfedf3fd772707bbb671bfac993e61a1863d1f4c59847bf52efe8250b7c3f",
+      "wordGlyphRgb": "000000",
+      "wordStrikeRgb": [
+        "000000",
+        "000000",
+        "000000"
+      ],
+      "wordUnderlineRgb": [
+        "FF0000",
+        "FF0000",
+        "FF0000"
+      ],
+      "wordVersion": "16.0",
+      "richMarkerHtmlSha256Lf": "539eb9f2336ca68b7c61b313c6e6d78908a81ef4804ea63ea3e08fdcf080640a",
+      "richMarkersIdenticalAcrossRevisionModes": true,
+      "cliOutputs": {
+        "accepted": {
+          "baselineSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "afterSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "changed": false
+        },
+        "rejected": {
+          "baselineSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "afterSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "changed": false
+        },
+        "inline": {
+          "baselineSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "afterSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "changed": false
+        },
+        "split": {
+          "baselineSha256Lf": "f83d8361c62fcc633fe3c5d9dd9ed8e37fe26cd6499824815f00a400c20e7804",
+          "afterSha256Lf": "f83d8361c62fcc633fe3c5d9dd9ed8e37fe26cd6499824815f00a400c20e7804",
+          "changed": false
+        },
+        "plain-accepted": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-rejected": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-inline": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-split": {
+          "baselineSha256Lf": "d6c482c0c3606f0b29630f9564674df5a22ab9f1d751264231e6d2be02c034e0",
+          "afterSha256Lf": "d6c482c0c3606f0b29630f9564674df5a22ab9f1d751264231e6d2be02c034e0",
+          "changed": false
+        },
+        "markdown": {
+          "baselineSha256Lf": "78f176fff6702d4b09cb52d4b06b6f1775102158e7a6053f067de4383616aed3",
+          "afterSha256Lf": "78f176fff6702d4b09cb52d4b06b6f1775102158e7a6053f067de4383616aed3",
+          "changed": false
+        },
+        "plain-markdown": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        },
+        "text": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        },
+        "reject-text": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        }
+      }
+    },
+    {
+      "case": "parent-auto",
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerEmptyNormalIdColor/source/parent-auto.docx",
+      "sourceSha256": "5af09e875fc628971459d1348a37e35710212a47e3300410b1e95653695970b1",
+      "expectedCssColor": null,
+      "wordGuard": false,
+      "wordCompatibleStyleMark": false,
+      "expectedVisibleLabels": [
+        "a1b",
+        "a2b",
+        "a3b"
+      ],
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerEmptyNormalIdColor/source/parent-auto.pdf",
+      "wordPdfSha256": "5fd195d8035952564b5b8bc8be5a74c448ebfc25d9453c68232d038deef69dc6",
+      "wordGlyphRgb": "000000",
+      "wordStrikeRgb": [
+        "000000",
+        "000000",
+        "000000"
+      ],
+      "wordUnderlineRgb": [
+        "FF0000",
+        "FF0000",
+        "FF0000"
+      ],
+      "wordVersion": "16.0",
+      "richMarkerHtmlSha256Lf": "539eb9f2336ca68b7c61b313c6e6d78908a81ef4804ea63ea3e08fdcf080640a",
+      "richMarkersIdenticalAcrossRevisionModes": true,
+      "cliOutputs": {
+        "accepted": {
+          "baselineSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "afterSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "changed": false
+        },
+        "rejected": {
+          "baselineSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "afterSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "changed": false
+        },
+        "inline": {
+          "baselineSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "afterSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "changed": false
+        },
+        "split": {
+          "baselineSha256Lf": "f83d8361c62fcc633fe3c5d9dd9ed8e37fe26cd6499824815f00a400c20e7804",
+          "afterSha256Lf": "f83d8361c62fcc633fe3c5d9dd9ed8e37fe26cd6499824815f00a400c20e7804",
+          "changed": false
+        },
+        "plain-accepted": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-rejected": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-inline": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-split": {
+          "baselineSha256Lf": "d6c482c0c3606f0b29630f9564674df5a22ab9f1d751264231e6d2be02c034e0",
+          "afterSha256Lf": "d6c482c0c3606f0b29630f9564674df5a22ab9f1d751264231e6d2be02c034e0",
+          "changed": false
+        },
+        "markdown": {
+          "baselineSha256Lf": "78f176fff6702d4b09cb52d4b06b6f1775102158e7a6053f067de4383616aed3",
+          "afterSha256Lf": "78f176fff6702d4b09cb52d4b06b6f1775102158e7a6053f067de4383616aed3",
+          "changed": false
+        },
+        "plain-markdown": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        },
+        "text": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        },
+        "reject-text": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        }
+      }
+    },
+    {
+      "case": "level-precedence",
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerEmptyNormalIdColor/source/level-precedence.docx",
+      "sourceSha256": "605277334b0fb6eb7f52109db6707cc7c78bd2c42b4249f0a5db72386a3d3145",
+      "expectedCssColor": "#00FF00",
+      "wordGuard": false,
+      "wordCompatibleStyleMark": false,
+      "expectedVisibleLabels": [
+        "a1b",
+        "a2b",
+        "a3b"
+      ],
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerEmptyNormalIdColor/source/level-precedence.pdf",
+      "wordPdfSha256": "c02dc2d43cde40bf8555d1f0e4605d5bd5c53c53f2d4ac29602fc76807837e65",
+      "wordGlyphRgb": "00FF00",
+      "wordStrikeRgb": [
+        "00FF00",
+        "00FF00",
+        "00FF00"
+      ],
+      "wordUnderlineRgb": [
+        "FF0000",
+        "FF0000",
+        "FF0000"
+      ],
+      "wordVersion": "16.0",
+      "richMarkerHtmlSha256Lf": "97c6180e8aec391db03723ea614add9366148af05f64b4d383ef6d507bb1e7f8",
+      "richMarkersIdenticalAcrossRevisionModes": true,
+      "cliOutputs": {
+        "accepted": {
+          "baselineSha256Lf": "55e82a43773408a07ce30bf46f7b4dd1092d07b2264f34ff4e07a211e75b01de",
+          "afterSha256Lf": "55e82a43773408a07ce30bf46f7b4dd1092d07b2264f34ff4e07a211e75b01de",
+          "changed": false
+        },
+        "rejected": {
+          "baselineSha256Lf": "55e82a43773408a07ce30bf46f7b4dd1092d07b2264f34ff4e07a211e75b01de",
+          "afterSha256Lf": "55e82a43773408a07ce30bf46f7b4dd1092d07b2264f34ff4e07a211e75b01de",
+          "changed": false
+        },
+        "inline": {
+          "baselineSha256Lf": "55e82a43773408a07ce30bf46f7b4dd1092d07b2264f34ff4e07a211e75b01de",
+          "afterSha256Lf": "55e82a43773408a07ce30bf46f7b4dd1092d07b2264f34ff4e07a211e75b01de",
+          "changed": false
+        },
+        "split": {
+          "baselineSha256Lf": "631cdaa415c845ae8f5983b71717d3eb61597f8050a615b00f2c4b2edfd0d1cb",
+          "afterSha256Lf": "631cdaa415c845ae8f5983b71717d3eb61597f8050a615b00f2c4b2edfd0d1cb",
+          "changed": false
+        },
+        "plain-accepted": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-rejected": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-inline": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-split": {
+          "baselineSha256Lf": "d6c482c0c3606f0b29630f9564674df5a22ab9f1d751264231e6d2be02c034e0",
+          "afterSha256Lf": "d6c482c0c3606f0b29630f9564674df5a22ab9f1d751264231e6d2be02c034e0",
+          "changed": false
+        },
+        "markdown": {
+          "baselineSha256Lf": "78f176fff6702d4b09cb52d4b06b6f1775102158e7a6053f067de4383616aed3",
+          "afterSha256Lf": "78f176fff6702d4b09cb52d4b06b6f1775102158e7a6053f067de4383616aed3",
+          "changed": false
+        },
+        "plain-markdown": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        },
+        "text": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        },
+        "reject-text": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        }
+      }
+    },
+    {
+      "case": "paragraph-mark-precedence",
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerEmptyNormalIdColor/source/paragraph-mark-precedence.docx",
+      "sourceSha256": "536c9dc01747f3ac3c3a00d063f4a36a7b046aa63f7f0e9e0a037ba67a9e1ab9",
+      "expectedCssColor": "#00FF00",
+      "wordGuard": false,
+      "wordCompatibleStyleMark": false,
+      "expectedVisibleLabels": [
+        "a1b",
+        "a2b",
+        "a3b"
+      ],
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerEmptyNormalIdColor/source/paragraph-mark-precedence.pdf",
+      "wordPdfSha256": "316c0545c6c29d852d26f6210a9361859bfd4137244b893249e03381d41e5a92",
+      "wordGlyphRgb": "00FF00",
+      "wordStrikeRgb": [
+        "00FF00",
+        "00FF00",
+        "00FF00"
+      ],
+      "wordUnderlineRgb": [
+        "FF0000",
+        "FF0000",
+        "FF0000"
+      ],
+      "wordVersion": "16.0",
+      "richMarkerHtmlSha256Lf": "97c6180e8aec391db03723ea614add9366148af05f64b4d383ef6d507bb1e7f8",
+      "richMarkersIdenticalAcrossRevisionModes": true,
+      "cliOutputs": {
+        "accepted": {
+          "baselineSha256Lf": "55e82a43773408a07ce30bf46f7b4dd1092d07b2264f34ff4e07a211e75b01de",
+          "afterSha256Lf": "55e82a43773408a07ce30bf46f7b4dd1092d07b2264f34ff4e07a211e75b01de",
+          "changed": false
+        },
+        "rejected": {
+          "baselineSha256Lf": "55e82a43773408a07ce30bf46f7b4dd1092d07b2264f34ff4e07a211e75b01de",
+          "afterSha256Lf": "55e82a43773408a07ce30bf46f7b4dd1092d07b2264f34ff4e07a211e75b01de",
+          "changed": false
+        },
+        "inline": {
+          "baselineSha256Lf": "55e82a43773408a07ce30bf46f7b4dd1092d07b2264f34ff4e07a211e75b01de",
+          "afterSha256Lf": "55e82a43773408a07ce30bf46f7b4dd1092d07b2264f34ff4e07a211e75b01de",
+          "changed": false
+        },
+        "split": {
+          "baselineSha256Lf": "631cdaa415c845ae8f5983b71717d3eb61597f8050a615b00f2c4b2edfd0d1cb",
+          "afterSha256Lf": "631cdaa415c845ae8f5983b71717d3eb61597f8050a615b00f2c4b2edfd0d1cb",
+          "changed": false
+        },
+        "plain-accepted": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-rejected": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-inline": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-split": {
+          "baselineSha256Lf": "d6c482c0c3606f0b29630f9564674df5a22ab9f1d751264231e6d2be02c034e0",
+          "afterSha256Lf": "d6c482c0c3606f0b29630f9564674df5a22ab9f1d751264231e6d2be02c034e0",
+          "changed": false
+        },
+        "markdown": {
+          "baselineSha256Lf": "78f176fff6702d4b09cb52d4b06b6f1775102158e7a6053f067de4383616aed3",
+          "afterSha256Lf": "78f176fff6702d4b09cb52d4b06b6f1775102158e7a6053f067de4383616aed3",
+          "changed": false
+        },
+        "plain-markdown": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        },
+        "text": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        },
+        "reject-text": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        }
+      }
+    },
+    {
+      "case": "near-list-prefix",
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerEmptyNormalIdColor/source/near-list-prefix.docx",
+      "sourceSha256": "24da73a4ba090bc4ec126b6fefd4dda9f1a3d11ed7d334291f01221510e2d826",
+      "expectedCssColor": "#00FF00",
+      "wordGuard": false,
+      "wordCompatibleStyleMark": false,
+      "expectedVisibleLabels": [
+        "a1b",
+        "a2b",
+        "a3b"
+      ],
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerEmptyNormalIdColor/source/near-list-prefix.pdf",
+      "wordPdfSha256": "02793ee04e036389186a56b0ceb1d2b709ac30cf546d4d82a7e3c33070b78cad",
+      "wordGlyphRgb": "00FF00",
+      "wordStrikeRgb": [
+        "00FF00",
+        "00FF00",
+        "00FF00"
+      ],
+      "wordUnderlineRgb": [
+        "FF0000",
+        "FF0000",
+        "FF0000"
+      ],
+      "wordVersion": "16.0",
+      "richMarkerHtmlSha256Lf": "97c6180e8aec391db03723ea614add9366148af05f64b4d383ef6d507bb1e7f8",
+      "richMarkersIdenticalAcrossRevisionModes": true,
+      "cliOutputs": {
+        "accepted": {
+          "baselineSha256Lf": "55e82a43773408a07ce30bf46f7b4dd1092d07b2264f34ff4e07a211e75b01de",
+          "afterSha256Lf": "55e82a43773408a07ce30bf46f7b4dd1092d07b2264f34ff4e07a211e75b01de",
+          "changed": false
+        },
+        "rejected": {
+          "baselineSha256Lf": "55e82a43773408a07ce30bf46f7b4dd1092d07b2264f34ff4e07a211e75b01de",
+          "afterSha256Lf": "55e82a43773408a07ce30bf46f7b4dd1092d07b2264f34ff4e07a211e75b01de",
+          "changed": false
+        },
+        "inline": {
+          "baselineSha256Lf": "55e82a43773408a07ce30bf46f7b4dd1092d07b2264f34ff4e07a211e75b01de",
+          "afterSha256Lf": "55e82a43773408a07ce30bf46f7b4dd1092d07b2264f34ff4e07a211e75b01de",
+          "changed": false
+        },
+        "split": {
+          "baselineSha256Lf": "631cdaa415c845ae8f5983b71717d3eb61597f8050a615b00f2c4b2edfd0d1cb",
+          "afterSha256Lf": "631cdaa415c845ae8f5983b71717d3eb61597f8050a615b00f2c4b2edfd0d1cb",
+          "changed": false
+        },
+        "plain-accepted": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-rejected": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-inline": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-split": {
+          "baselineSha256Lf": "d6c482c0c3606f0b29630f9564674df5a22ab9f1d751264231e6d2be02c034e0",
+          "afterSha256Lf": "d6c482c0c3606f0b29630f9564674df5a22ab9f1d751264231e6d2be02c034e0",
+          "changed": false
+        },
+        "markdown": {
+          "baselineSha256Lf": "78f176fff6702d4b09cb52d4b06b6f1775102158e7a6053f067de4383616aed3",
+          "afterSha256Lf": "78f176fff6702d4b09cb52d4b06b6f1775102158e7a6053f067de4383616aed3",
+          "changed": false
+        },
+        "plain-markdown": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        },
+        "text": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        },
+        "reject-text": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        }
+      }
+    },
+    {
+      "case": "entry-priority",
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerEmptyNormalIdColor/source/entry-priority.docx",
+      "sourceSha256": "a9dcaa27f3c83c5f0f1ac18b8aafbbc487e7b54bec8124a03c7b37fcfe1b96a5",
+      "expectedCssColor": "#00FF00",
+      "wordGuard": false,
+      "wordCompatibleStyleMark": false,
+      "expectedVisibleLabels": [
+        "a1b",
+        "a2b",
+        "a3b"
+      ],
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerEmptyNormalIdColor/source/entry-priority.pdf",
+      "wordPdfSha256": "319938e8e56b8f6940fc21385881452f60779c3c08afa9881459dd7f8e8d0e57",
+      "wordGlyphRgb": "00FF00",
+      "wordStrikeRgb": [
+        "00FF00",
+        "00FF00",
+        "00FF00"
+      ],
+      "wordUnderlineRgb": [
+        "FF0000",
+        "FF0000",
+        "FF0000"
+      ],
+      "wordVersion": "16.0",
+      "richMarkerHtmlSha256Lf": "97c6180e8aec391db03723ea614add9366148af05f64b4d383ef6d507bb1e7f8",
+      "richMarkersIdenticalAcrossRevisionModes": true,
+      "cliOutputs": {
+        "accepted": {
+          "baselineSha256Lf": "55e82a43773408a07ce30bf46f7b4dd1092d07b2264f34ff4e07a211e75b01de",
+          "afterSha256Lf": "55e82a43773408a07ce30bf46f7b4dd1092d07b2264f34ff4e07a211e75b01de",
+          "changed": false
+        },
+        "rejected": {
+          "baselineSha256Lf": "55e82a43773408a07ce30bf46f7b4dd1092d07b2264f34ff4e07a211e75b01de",
+          "afterSha256Lf": "55e82a43773408a07ce30bf46f7b4dd1092d07b2264f34ff4e07a211e75b01de",
+          "changed": false
+        },
+        "inline": {
+          "baselineSha256Lf": "55e82a43773408a07ce30bf46f7b4dd1092d07b2264f34ff4e07a211e75b01de",
+          "afterSha256Lf": "55e82a43773408a07ce30bf46f7b4dd1092d07b2264f34ff4e07a211e75b01de",
+          "changed": false
+        },
+        "split": {
+          "baselineSha256Lf": "631cdaa415c845ae8f5983b71717d3eb61597f8050a615b00f2c4b2edfd0d1cb",
+          "afterSha256Lf": "631cdaa415c845ae8f5983b71717d3eb61597f8050a615b00f2c4b2edfd0d1cb",
+          "changed": false
+        },
+        "plain-accepted": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-rejected": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-inline": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-split": {
+          "baselineSha256Lf": "d6c482c0c3606f0b29630f9564674df5a22ab9f1d751264231e6d2be02c034e0",
+          "afterSha256Lf": "d6c482c0c3606f0b29630f9564674df5a22ab9f1d751264231e6d2be02c034e0",
+          "changed": false
+        },
+        "markdown": {
+          "baselineSha256Lf": "78f176fff6702d4b09cb52d4b06b6f1775102158e7a6053f067de4383616aed3",
+          "afterSha256Lf": "78f176fff6702d4b09cb52d4b06b6f1775102158e7a6053f067de4383616aed3",
+          "changed": false
+        },
+        "plain-markdown": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        },
+        "text": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        },
+        "reject-text": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        }
+      }
+    },
+    {
+      "case": "ancestry-cycle-guard",
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerEmptyNormalIdColor/source/ancestry-cycle-guard.docx",
+      "sourceSha256": "34bd763873b6d610dc816fd055b9018eac2201ca35e6e2413bbdaa5b1bd1f2d8",
+      "expectedCssColor": null,
+      "wordGuard": true,
+      "wordCompatibleStyleMark": false,
+      "expectedVisibleLabels": [
+        "a1b",
+        "a2b",
+        "a3b"
+      ],
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerEmptyNormalIdColor/source/ancestry-cycle-guard.pdf",
+      "wordPdfSha256": "3f2e3b69b69839849b56412d10b752447c7e667eaf9e25dc9dbedba9710014dc",
+      "wordGlyphRgb": "C08040",
+      "wordStrikeRgb": [
+        "C08040",
+        "C08040",
+        "C08040"
+      ],
+      "wordUnderlineRgb": [
+        "FF0000",
+        "FF0000",
+        "FF0000"
+      ],
+      "wordVersion": "16.0",
+      "richMarkerHtmlSha256Lf": "539eb9f2336ca68b7c61b313c6e6d78908a81ef4804ea63ea3e08fdcf080640a",
+      "richMarkersIdenticalAcrossRevisionModes": true,
+      "cliOutputs": {
+        "accepted": {
+          "baselineSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "afterSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "changed": false
+        },
+        "rejected": {
+          "baselineSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "afterSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "changed": false
+        },
+        "inline": {
+          "baselineSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "afterSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "changed": false
+        },
+        "split": {
+          "baselineSha256Lf": "f83d8361c62fcc633fe3c5d9dd9ed8e37fe26cd6499824815f00a400c20e7804",
+          "afterSha256Lf": "f83d8361c62fcc633fe3c5d9dd9ed8e37fe26cd6499824815f00a400c20e7804",
+          "changed": false
+        },
+        "plain-accepted": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-rejected": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-inline": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-split": {
+          "baselineSha256Lf": "d6c482c0c3606f0b29630f9564674df5a22ab9f1d751264231e6d2be02c034e0",
+          "afterSha256Lf": "d6c482c0c3606f0b29630f9564674df5a22ab9f1d751264231e6d2be02c034e0",
+          "changed": false
+        },
+        "markdown": {
+          "baselineSha256Lf": "78f176fff6702d4b09cb52d4b06b6f1775102158e7a6053f067de4383616aed3",
+          "afterSha256Lf": "78f176fff6702d4b09cb52d4b06b6f1775102158e7a6053f067de4383616aed3",
+          "changed": false
+        },
+        "plain-markdown": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        },
+        "text": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        },
+        "reject-text": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        }
+      }
+    },
+    {
+      "case": "near-color-before-cycle-guard",
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerEmptyNormalIdColor/source/near-color-before-cycle-guard.docx",
+      "sourceSha256": "9748a005a226b17330001b8cd299598bf59a0a760eb9c6d4c914fd1c555ecd9d",
+      "expectedCssColor": null,
+      "wordGuard": true,
+      "wordCompatibleStyleMark": false,
+      "expectedVisibleLabels": [
+        "a1b",
+        "a2b",
+        "a3b"
+      ],
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerEmptyNormalIdColor/source/near-color-before-cycle-guard.pdf",
+      "wordPdfSha256": "2dc0e935943ce5f35046a81835024d812492719836921677b3eead4b445c2964",
+      "wordGlyphRgb": "C08040",
+      "wordStrikeRgb": [
+        "C08040",
+        "C08040",
+        "C08040"
+      ],
+      "wordUnderlineRgb": [
+        "FF0000",
+        "FF0000",
+        "FF0000"
+      ],
+      "wordVersion": "16.0",
+      "richMarkerHtmlSha256Lf": "539eb9f2336ca68b7c61b313c6e6d78908a81ef4804ea63ea3e08fdcf080640a",
+      "richMarkersIdenticalAcrossRevisionModes": true,
+      "cliOutputs": {
+        "accepted": {
+          "baselineSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "afterSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "changed": false
+        },
+        "rejected": {
+          "baselineSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "afterSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "changed": false
+        },
+        "inline": {
+          "baselineSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "afterSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "changed": false
+        },
+        "split": {
+          "baselineSha256Lf": "f83d8361c62fcc633fe3c5d9dd9ed8e37fe26cd6499824815f00a400c20e7804",
+          "afterSha256Lf": "f83d8361c62fcc633fe3c5d9dd9ed8e37fe26cd6499824815f00a400c20e7804",
+          "changed": false
+        },
+        "plain-accepted": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-rejected": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-inline": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-split": {
+          "baselineSha256Lf": "d6c482c0c3606f0b29630f9564674df5a22ab9f1d751264231e6d2be02c034e0",
+          "afterSha256Lf": "d6c482c0c3606f0b29630f9564674df5a22ab9f1d751264231e6d2be02c034e0",
+          "changed": false
+        },
+        "markdown": {
+          "baselineSha256Lf": "78f176fff6702d4b09cb52d4b06b6f1775102158e7a6053f067de4383616aed3",
+          "afterSha256Lf": "78f176fff6702d4b09cb52d4b06b6f1775102158e7a6053f067de4383616aed3",
+          "changed": false
+        },
+        "plain-markdown": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        },
+        "text": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        },
+        "reject-text": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        }
+      }
+    },
+    {
+      "case": "missing-base-guard",
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerEmptyNormalIdColor/source/missing-base-guard.docx",
+      "sourceSha256": "3ecb2cd1f858de3a056c9d9d1d9422eafe5c15bbcaaeff597a94d188c9711b17",
+      "expectedCssColor": null,
+      "wordGuard": true,
+      "wordCompatibleStyleMark": false,
+      "expectedVisibleLabels": [
+        "a1b",
+        "a2b",
+        "a3b"
+      ],
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerEmptyNormalIdColor/source/missing-base-guard.pdf",
+      "wordPdfSha256": "a1fea43c431b0ec857c66d9e2f06adccbc2c98f23daf69e89d93c7e3bb849581",
+      "wordGlyphRgb": "C08040",
+      "wordStrikeRgb": [
+        "C08040",
+        "C08040",
+        "C08040"
+      ],
+      "wordUnderlineRgb": [
+        "FF0000",
+        "FF0000",
+        "FF0000"
+      ],
+      "wordVersion": "16.0",
+      "richMarkerHtmlSha256Lf": "539eb9f2336ca68b7c61b313c6e6d78908a81ef4804ea63ea3e08fdcf080640a",
+      "richMarkersIdenticalAcrossRevisionModes": true,
+      "cliOutputs": {
+        "accepted": {
+          "baselineSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "afterSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "changed": false
+        },
+        "rejected": {
+          "baselineSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "afterSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "changed": false
+        },
+        "inline": {
+          "baselineSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "afterSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "changed": false
+        },
+        "split": {
+          "baselineSha256Lf": "f83d8361c62fcc633fe3c5d9dd9ed8e37fe26cd6499824815f00a400c20e7804",
+          "afterSha256Lf": "f83d8361c62fcc633fe3c5d9dd9ed8e37fe26cd6499824815f00a400c20e7804",
+          "changed": false
+        },
+        "plain-accepted": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-rejected": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-inline": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-split": {
+          "baselineSha256Lf": "d6c482c0c3606f0b29630f9564674df5a22ab9f1d751264231e6d2be02c034e0",
+          "afterSha256Lf": "d6c482c0c3606f0b29630f9564674df5a22ab9f1d751264231e6d2be02c034e0",
+          "changed": false
+        },
+        "markdown": {
+          "baselineSha256Lf": "78f176fff6702d4b09cb52d4b06b6f1775102158e7a6053f067de4383616aed3",
+          "afterSha256Lf": "78f176fff6702d4b09cb52d4b06b6f1775102158e7a6053f067de4383616aed3",
+          "changed": false
+        },
+        "plain-markdown": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        },
+        "text": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        },
+        "reject-text": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        }
+      }
+    },
+    {
+      "case": "no-color-guard",
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerEmptyNormalIdColor/source/no-color-guard.docx",
+      "sourceSha256": "0221377e7b8160902e5d2d4017a72374b6b9c0ee91e24319b17022f4f497e610",
+      "expectedCssColor": "#C08040",
+      "wordGuard": false,
+      "wordCompatibleStyleMark": false,
+      "expectedVisibleLabels": [
+        "a1b",
+        "a2b",
+        "a3b"
+      ],
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerEmptyNormalIdColor/source/no-color-guard.pdf",
+      "wordPdfSha256": "15626f564d5b7f95b2de5f1106e4194bc9a5ca41e58cb32520b817277140b304",
+      "wordGlyphRgb": "C08040",
+      "wordStrikeRgb": [
+        "C08040",
+        "C08040",
+        "C08040"
+      ],
+      "wordUnderlineRgb": [
+        "FF0000",
+        "FF0000",
+        "FF0000"
+      ],
+      "wordVersion": "16.0",
+      "richMarkerHtmlSha256Lf": "5753681244debd5b065168dbfa2634647b3ad21b4485bcc56c824b38aa772af7",
+      "richMarkersIdenticalAcrossRevisionModes": true,
+      "cliOutputs": {
+        "accepted": {
+          "baselineSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "afterSha256Lf": "cf99b7776c20e60c5c99c30e5ad5a18bcf9cd8a7fb2950bf72fa08dfb3717a50",
+          "changed": true
+        },
+        "rejected": {
+          "baselineSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "afterSha256Lf": "cf99b7776c20e60c5c99c30e5ad5a18bcf9cd8a7fb2950bf72fa08dfb3717a50",
+          "changed": true
+        },
+        "inline": {
+          "baselineSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "afterSha256Lf": "cf99b7776c20e60c5c99c30e5ad5a18bcf9cd8a7fb2950bf72fa08dfb3717a50",
+          "changed": true
+        },
+        "split": {
+          "baselineSha256Lf": "f83d8361c62fcc633fe3c5d9dd9ed8e37fe26cd6499824815f00a400c20e7804",
+          "afterSha256Lf": "fd4a6469e48aaec8b3e42a3789be49f620f2983ea8e397cefc460c5b8a015461",
+          "changed": true
+        },
+        "plain-accepted": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-rejected": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-inline": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-split": {
+          "baselineSha256Lf": "d6c482c0c3606f0b29630f9564674df5a22ab9f1d751264231e6d2be02c034e0",
+          "afterSha256Lf": "d6c482c0c3606f0b29630f9564674df5a22ab9f1d751264231e6d2be02c034e0",
+          "changed": false
+        },
+        "markdown": {
+          "baselineSha256Lf": "78f176fff6702d4b09cb52d4b06b6f1775102158e7a6053f067de4383616aed3",
+          "afterSha256Lf": "78f176fff6702d4b09cb52d4b06b6f1775102158e7a6053f067de4383616aed3",
+          "changed": false
+        },
+        "plain-markdown": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        },
+        "text": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        },
+        "reject-text": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        }
+      }
+    },
+    {
+      "case": "reverse-list-order-guard",
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerEmptyNormalIdColor/source/reverse-list-order-guard.docx",
+      "sourceSha256": "350181709d34320df9790ee91d2295bb852548dca7bb7ffd22a386f36656ab70",
+      "expectedCssColor": null,
+      "wordGuard": true,
+      "wordCompatibleStyleMark": false,
+      "expectedVisibleLabels": [
+        "a1b",
+        "a2b",
+        "a3b"
+      ],
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerEmptyNormalIdColor/source/reverse-list-order-guard.pdf",
+      "wordPdfSha256": "e8103e8d1d3048243a1af96b2edca08ab91defad32a75fb676a79bf9558a33fb",
+      "wordGlyphRgb": "008080",
+      "wordStrikeRgb": [
+        "008080",
+        "008080",
+        "008080"
+      ],
+      "wordUnderlineRgb": [
+        "FF0000",
+        "FF0000",
+        "FF0000"
+      ],
+      "wordVersion": "16.0",
+      "richMarkerHtmlSha256Lf": "539eb9f2336ca68b7c61b313c6e6d78908a81ef4804ea63ea3e08fdcf080640a",
+      "richMarkersIdenticalAcrossRevisionModes": true,
+      "cliOutputs": {
+        "accepted": {
+          "baselineSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "afterSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "changed": false
+        },
+        "rejected": {
+          "baselineSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "afterSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "changed": false
+        },
+        "inline": {
+          "baselineSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "afterSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "changed": false
+        },
+        "split": {
+          "baselineSha256Lf": "f83d8361c62fcc633fe3c5d9dd9ed8e37fe26cd6499824815f00a400c20e7804",
+          "afterSha256Lf": "f83d8361c62fcc633fe3c5d9dd9ed8e37fe26cd6499824815f00a400c20e7804",
+          "changed": false
+        },
+        "plain-accepted": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-rejected": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-inline": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-split": {
+          "baselineSha256Lf": "d6c482c0c3606f0b29630f9564674df5a22ab9f1d751264231e6d2be02c034e0",
+          "afterSha256Lf": "d6c482c0c3606f0b29630f9564674df5a22ab9f1d751264231e6d2be02c034e0",
+          "changed": false
+        },
+        "markdown": {
+          "baselineSha256Lf": "78f176fff6702d4b09cb52d4b06b6f1775102158e7a6053f067de4383616aed3",
+          "afterSha256Lf": "78f176fff6702d4b09cb52d4b06b6f1775102158e7a6053f067de4383616aed3",
+          "changed": false
+        },
+        "plain-markdown": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        },
+        "text": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        },
+        "reject-text": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        }
+      }
+    },
+    {
+      "case": "id-only-existing-paint",
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerEmptyNormalIdColor/source/id-only-existing-paint.docx",
+      "sourceSha256": "4420d5bd3e452a76e2c31fce6928b135bb9970ac1d13d464c80032a034933cce",
+      "expectedCssColor": null,
+      "wordGuard": false,
+      "wordCompatibleStyleMark": false,
+      "expectedVisibleLabels": [
+        "a1b",
+        "a2b",
+        "a3b"
+      ],
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerEmptyNormalIdColor/source/id-only-existing-paint.pdf",
+      "wordPdfSha256": "7a9642a61983bb124ff95e6ed1506ebdc173b42ec24c7852e8857f148a461f05",
+      "wordGlyphRgb": "000000",
+      "wordStrikeRgb": [
+        "000000",
+        "000000",
+        "000000"
+      ],
+      "wordUnderlineRgb": [
+        "FF0000",
+        "FF0000",
+        "FF0000"
+      ],
+      "wordVersion": "16.0",
+      "richMarkerHtmlSha256Lf": "539eb9f2336ca68b7c61b313c6e6d78908a81ef4804ea63ea3e08fdcf080640a",
+      "richMarkersIdenticalAcrossRevisionModes": true,
+      "cliOutputs": {
+        "accepted": {
+          "baselineSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "afterSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "changed": false
+        },
+        "rejected": {
+          "baselineSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "afterSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "changed": false
+        },
+        "inline": {
+          "baselineSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "afterSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "changed": false
+        },
+        "split": {
+          "baselineSha256Lf": "f83d8361c62fcc633fe3c5d9dd9ed8e37fe26cd6499824815f00a400c20e7804",
+          "afterSha256Lf": "f83d8361c62fcc633fe3c5d9dd9ed8e37fe26cd6499824815f00a400c20e7804",
+          "changed": false
+        },
+        "plain-accepted": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-rejected": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-inline": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-split": {
+          "baselineSha256Lf": "d6c482c0c3606f0b29630f9564674df5a22ab9f1d751264231e6d2be02c034e0",
+          "afterSha256Lf": "d6c482c0c3606f0b29630f9564674df5a22ab9f1d751264231e6d2be02c034e0",
+          "changed": false
+        },
+        "markdown": {
+          "baselineSha256Lf": "78f176fff6702d4b09cb52d4b06b6f1775102158e7a6053f067de4383616aed3",
+          "afterSha256Lf": "78f176fff6702d4b09cb52d4b06b6f1775102158e7a6053f067de4383616aed3",
+          "changed": false
+        },
+        "plain-markdown": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        },
+        "text": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        },
+        "reject-text": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        }
+      }
+    },
+    {
+      "case": "normal-id-collision-guard",
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerEmptyNormalIdColor/source/normal-id-collision-guard.docx",
+      "sourceSha256": "d6ffc44d22237afb48b3b7c446ceb2c02fbdd008d65934a38d6d9f418b08b17e",
+      "expectedCssColor": null,
+      "wordGuard": true,
+      "wordCompatibleStyleMark": false,
+      "expectedVisibleLabels": [
+        "a1b",
+        "a2b",
+        "a3b"
+      ],
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerEmptyNormalIdColor/source/normal-id-collision-guard.pdf",
+      "wordPdfSha256": "e7fea5bdff8cacfd0f86c6d7fddd6a109932fb54dca4c75582b0c8e68be64829",
+      "wordGlyphRgb": "800080",
+      "wordStrikeRgb": [
+        "800080",
+        "800080",
+        "800080"
+      ],
+      "wordUnderlineRgb": [
+        "FF0000",
+        "FF0000",
+        "FF0000"
+      ],
+      "wordVersion": "16.0",
+      "richMarkerHtmlSha256Lf": "539eb9f2336ca68b7c61b313c6e6d78908a81ef4804ea63ea3e08fdcf080640a",
+      "richMarkersIdenticalAcrossRevisionModes": true,
+      "cliOutputs": {
+        "accepted": {
+          "baselineSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "afterSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "changed": false
+        },
+        "rejected": {
+          "baselineSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "afterSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "changed": false
+        },
+        "inline": {
+          "baselineSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "afterSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "changed": false
+        },
+        "split": {
+          "baselineSha256Lf": "f83d8361c62fcc633fe3c5d9dd9ed8e37fe26cd6499824815f00a400c20e7804",
+          "afterSha256Lf": "f83d8361c62fcc633fe3c5d9dd9ed8e37fe26cd6499824815f00a400c20e7804",
+          "changed": false
+        },
+        "plain-accepted": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-rejected": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-inline": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-split": {
+          "baselineSha256Lf": "d6c482c0c3606f0b29630f9564674df5a22ab9f1d751264231e6d2be02c034e0",
+          "afterSha256Lf": "d6c482c0c3606f0b29630f9564674df5a22ab9f1d751264231e6d2be02c034e0",
+          "changed": false
+        },
+        "markdown": {
+          "baselineSha256Lf": "78f176fff6702d4b09cb52d4b06b6f1775102158e7a6053f067de4383616aed3",
+          "afterSha256Lf": "78f176fff6702d4b09cb52d4b06b6f1775102158e7a6053f067de4383616aed3",
+          "changed": false
+        },
+        "plain-markdown": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        },
+        "text": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        },
+        "reject-text": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        }
+      }
+    },
+    {
+      "case": "duplicate-name-guard",
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerEmptyNormalIdColor/source/duplicate-name-guard.docx",
+      "sourceSha256": "c15735155fa73f57129d40311a6dc80c01d55b7dd0248364ac93a4d49cbeb180",
+      "expectedCssColor": null,
+      "wordGuard": true,
+      "wordCompatibleStyleMark": false,
+      "expectedVisibleLabels": [
+        "a1b",
+        "a2b",
+        "a3b"
+      ],
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerEmptyNormalIdColor/source/duplicate-name-guard.pdf",
+      "wordPdfSha256": "983801f31beebd23b3c59145e2ffae1b0d2bcd80ac50e9f3713b65ee863f1f25",
+      "wordGlyphRgb": "FF0000",
+      "wordStrikeRgb": [
+        "FF0000",
+        "FF0000",
+        "FF0000"
+      ],
+      "wordUnderlineRgb": [
+        "FF0000",
+        "FF0000",
+        "FF0000"
+      ],
+      "wordVersion": "16.0",
+      "richMarkerHtmlSha256Lf": "539eb9f2336ca68b7c61b313c6e6d78908a81ef4804ea63ea3e08fdcf080640a",
+      "richMarkersIdenticalAcrossRevisionModes": true,
+      "cliOutputs": {
+        "accepted": {
+          "baselineSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "afterSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "changed": false
+        },
+        "rejected": {
+          "baselineSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "afterSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "changed": false
+        },
+        "inline": {
+          "baselineSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "afterSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "changed": false
+        },
+        "split": {
+          "baselineSha256Lf": "f83d8361c62fcc633fe3c5d9dd9ed8e37fe26cd6499824815f00a400c20e7804",
+          "afterSha256Lf": "f83d8361c62fcc633fe3c5d9dd9ed8e37fe26cd6499824815f00a400c20e7804",
+          "changed": false
+        },
+        "plain-accepted": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-rejected": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-inline": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-split": {
+          "baselineSha256Lf": "d6c482c0c3606f0b29630f9564674df5a22ab9f1d751264231e6d2be02c034e0",
+          "afterSha256Lf": "d6c482c0c3606f0b29630f9564674df5a22ab9f1d751264231e6d2be02c034e0",
+          "changed": false
+        },
+        "markdown": {
+          "baselineSha256Lf": "78f176fff6702d4b09cb52d4b06b6f1775102158e7a6053f067de4383616aed3",
+          "afterSha256Lf": "78f176fff6702d4b09cb52d4b06b6f1775102158e7a6053f067de4383616aed3",
+          "changed": false
+        },
+        "plain-markdown": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        },
+        "text": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        },
+        "reject-text": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        }
+      }
+    },
+    {
+      "case": "empty-id-unbased",
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerEmptyNormalIdColor/source/empty-id-unbased.docx",
+      "sourceSha256": "2274ae8c87f0dc9f4f025e3808ad120f627493d1102a13aeab8d7d49493fdc76",
+      "expectedCssColor": "#C08040",
+      "wordGuard": false,
+      "wordCompatibleStyleMark": false,
+      "expectedVisibleLabels": [
+        "a1b",
+        "a2b",
+        "a3b"
+      ],
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerEmptyNormalIdColor/source/empty-id-unbased.pdf",
+      "wordPdfSha256": "d5cec98dd32b1c5f85631cafcd1c879df43055d35069ca03ecd48cc132ec8c38",
+      "wordGlyphRgb": "C08040",
+      "wordStrikeRgb": [
+        "C08040",
+        "C08040",
+        "C08040"
+      ],
+      "wordUnderlineRgb": [
+        "FF0000",
+        "FF0000",
+        "FF0000"
+      ],
+      "wordVersion": "16.0",
+      "richMarkerHtmlSha256Lf": "5753681244debd5b065168dbfa2634647b3ad21b4485bcc56c824b38aa772af7",
+      "richMarkersIdenticalAcrossRevisionModes": true,
+      "cliOutputs": {
+        "accepted": {
+          "baselineSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "afterSha256Lf": "cf99b7776c20e60c5c99c30e5ad5a18bcf9cd8a7fb2950bf72fa08dfb3717a50",
+          "changed": true
+        },
+        "rejected": {
+          "baselineSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "afterSha256Lf": "cf99b7776c20e60c5c99c30e5ad5a18bcf9cd8a7fb2950bf72fa08dfb3717a50",
+          "changed": true
+        },
+        "inline": {
+          "baselineSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "afterSha256Lf": "cf99b7776c20e60c5c99c30e5ad5a18bcf9cd8a7fb2950bf72fa08dfb3717a50",
+          "changed": true
+        },
+        "split": {
+          "baselineSha256Lf": "f83d8361c62fcc633fe3c5d9dd9ed8e37fe26cd6499824815f00a400c20e7804",
+          "afterSha256Lf": "fd4a6469e48aaec8b3e42a3789be49f620f2983ea8e397cefc460c5b8a015461",
+          "changed": true
+        },
+        "plain-accepted": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-rejected": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-inline": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-split": {
+          "baselineSha256Lf": "d6c482c0c3606f0b29630f9564674df5a22ab9f1d751264231e6d2be02c034e0",
+          "afterSha256Lf": "d6c482c0c3606f0b29630f9564674df5a22ab9f1d751264231e6d2be02c034e0",
+          "changed": false
+        },
+        "markdown": {
+          "baselineSha256Lf": "78f176fff6702d4b09cb52d4b06b6f1775102158e7a6053f067de4383616aed3",
+          "afterSha256Lf": "78f176fff6702d4b09cb52d4b06b6f1775102158e7a6053f067de4383616aed3",
+          "changed": false
+        },
+        "plain-markdown": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        },
+        "text": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        },
+        "reject-text": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        }
+      }
+    },
+    {
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerMissingNormalIdColor/source/blank-id-guard.docx",
+      "sourceSha256": "57987196efa8bc516f348d82670b7c4e36f1bb76a8e87129936aa85c57f51a4e",
+      "wordCompatibleStyleMark": false,
+      "expectedVisibleLabels": [
+        "a1b",
+        "a2b",
+        "a3b"
+      ],
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerMissingNormalIdColor/source/blank-id-guard.pdf",
+      "wordPdfSha256": "0fdb2ab24d77341df347b3592df197e25aa778a31590e794d02ba2bc69022328",
+      "wordVersion": "16.0",
+      "case": "retained-empty-id-inherited-purple",
+      "expectedCssColor": "#800080",
+      "wordGuard": false,
+      "wordGlyphRgb": "800080",
+      "wordStrikeRgb": [
+        "800080",
+        "800080",
+        "800080"
+      ],
+      "wordUnderlineRgb": [
+        "FF0000",
+        "FF0000",
+        "FF0000"
+      ],
+      "richMarkerHtmlSha256Lf": "11de8c1c873ae0727c5f8b8757c179bf3713852a6088c64eb963ed480d36cfa8",
+      "richMarkersIdenticalAcrossRevisionModes": true,
+      "cliOutputs": {
+        "accepted": {
+          "baselineSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "afterSha256Lf": "dbc4a4278bebc8a547a056da9c2d3f07f7c6a979e18948d1b712c2cb9d5df1c5",
+          "changed": true
+        },
+        "rejected": {
+          "baselineSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "afterSha256Lf": "dbc4a4278bebc8a547a056da9c2d3f07f7c6a979e18948d1b712c2cb9d5df1c5",
+          "changed": true
+        },
+        "inline": {
+          "baselineSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+          "afterSha256Lf": "dbc4a4278bebc8a547a056da9c2d3f07f7c6a979e18948d1b712c2cb9d5df1c5",
+          "changed": true
+        },
+        "split": {
+          "baselineSha256Lf": "f83d8361c62fcc633fe3c5d9dd9ed8e37fe26cd6499824815f00a400c20e7804",
+          "afterSha256Lf": "caffb01b0d4750c29df9642cd1862434117544c02f4dd085b1b20e65290ac7e1",
+          "changed": true
+        },
+        "plain-accepted": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-rejected": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-inline": {
+          "baselineSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "afterSha256Lf": "338ba12235c1679684e03a66607d9ca700941194befb52e9247feb17ded98f6e",
+          "changed": false
+        },
+        "plain-split": {
+          "baselineSha256Lf": "d6c482c0c3606f0b29630f9564674df5a22ab9f1d751264231e6d2be02c034e0",
+          "afterSha256Lf": "d6c482c0c3606f0b29630f9564674df5a22ab9f1d751264231e6d2be02c034e0",
+          "changed": false
+        },
+        "markdown": {
+          "baselineSha256Lf": "78f176fff6702d4b09cb52d4b06b6f1775102158e7a6053f067de4383616aed3",
+          "afterSha256Lf": "78f176fff6702d4b09cb52d4b06b6f1775102158e7a6053f067de4383616aed3",
+          "changed": false
+        },
+        "plain-markdown": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        },
+        "text": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        },
+        "reject-text": {
+          "baselineSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "afterSha256Lf": "d9426162e6fd03ae29b13b7666ca2ca3a7ca25b6fbab1270ac8c79c88d3eed5b",
+          "changed": false
+        }
+      }
+    }
+  ]
+}

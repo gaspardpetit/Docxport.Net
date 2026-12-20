@@ -788,9 +788,9 @@ public sealed class DxpStyleResolver : DxpIStyleResolver
                     string.Equals(style.StyleName?.Val?.Value, DxpWordBuiltInStyleId.wdStyleNormal, StringComparison.OrdinalIgnoreCase));
             }
             if (ReadStyleColor(fallback) is { } fallbackColor) return fallbackColor;
-            // Word can repair an unambiguous Normal with no ID.
+            // Word can repair an unambiguous Normal with a missing or empty ID.
             // Other missing-ID identities still require import repair before traversal.
-            var repairMissingId = fallback?.StyleId == null &&
+            var repairMissingId = string.IsNullOrEmpty(fallback?.StyleId?.Value) &&
                 _styles?.Elements<Style>().Count(style => string.Equals(style.StyleName?.Val?.Value,
                     DxpWordBuiltInStyleId.wdStyleNormal, StringComparison.OrdinalIgnoreCase)) == 1 &&
                 _styles?.Elements<Style>().Any(style => string.Equals(style.StyleId?.Value,

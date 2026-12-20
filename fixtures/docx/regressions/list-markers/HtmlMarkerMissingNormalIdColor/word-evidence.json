@@ -5376,8 +5376,8 @@
       "case": "blank-id-guard",
       "source": "fixtures/docx/regressions/list-markers/HtmlMarkerMissingNormalIdColor/source/blank-id-guard.docx",
       "sourceSha256": "57987196efa8bc516f348d82670b7c4e36f1bb76a8e87129936aa85c57f51a4e",
-      "expectedCssColor": null,
-      "wordGuard": true,
+      "expectedCssColor": "#800080",
+      "wordGuard": false,
       "wordCompatibleStyleMark": false,
       "expectedVisibleLabels": [
         "a1b",
@@ -5501,7 +5501,8 @@
             ]
           }
         }
-      }
+      },
+      "evidenceStatus": "Promoted by HtmlMarkerEmptyNormalIdColor; earlier export/browser evidence is historical."
     },
     {
       "source": "fixtures/docx/regressions/list-markers/HtmlMarkerInheritedNormalFallbackColor/source/missing-normal-id-existing-paint.docx",
