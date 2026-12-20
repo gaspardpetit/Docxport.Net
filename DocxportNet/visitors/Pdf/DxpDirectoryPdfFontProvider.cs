@@ -31,13 +31,16 @@ public sealed class DxpDirectoryPdfFontProvider : IDxpPdfFontProvider
                         bool intrinsicBold = style.Contains("Bold", StringComparison.OrdinalIgnoreCase) ||
                             style.Contains("Black", StringComparison.OrdinalIgnoreCase) ||
                             style.Contains("Heavy", StringComparison.OrdinalIgnoreCase);
+                        bool alternativeBold = intrinsicBold &&
+                            !style.Contains("Bold", StringComparison.OrdinalIgnoreCase);
                         bool intrinsicItalic = style.Contains("Italic", StringComparison.OrdinalIgnoreCase) ||
                             style.Contains("Oblique", StringComparison.OrdinalIgnoreCase);
                         bool bold = !namedStyle && intrinsicBold;
                         bool italic = !namedStyle && intrinsicItalic;
                         if (!_families.TryGetValue(family, out var faces))
                             _families[family] = faces = [];
-                        faces.Add(new Face(family, path, index, bold, italic, intrinsicBold, intrinsicItalic));
+                        faces.Add(new Face(family, path, index, bold, italic, intrinsicBold, intrinsicItalic,
+                            alternativeBold));
                     }
                 }
                 catch (IOException) { }
@@ -131,6 +134,7 @@ public sealed class DxpDirectoryPdfFontProvider : IDxpPdfFontProvider
         // styles may be synthesized when the directory has no exact face.
         return faces.Where(f => (!f.Bold || bold) && (!f.Italic || italic))
             .OrderByDescending(f => (f.Bold == bold ? 1 : 0) + (f.Italic == italic ? 1 : 0))
+            .ThenBy(face => face.Bold && face.AlternativeBold)
             .FirstOrDefault();
     }
 
@@ -344,5 +348,5 @@ public sealed class DxpDirectoryPdfFontProvider : IDxpPdfFontProvider
         BinaryPrimitives.ReadUInt32BigEndian(bytes.AsSpan(offset, 4));
 
     private sealed record Face(string Family, string Path, int Index, bool Bold, bool Italic,
-        bool IntrinsicBold, bool IntrinsicItalic);
+        bool IntrinsicBold, bool IntrinsicItalic, bool AlternativeBold);
 }
