@@ -85,6 +85,24 @@ public sealed class PdfFontCatalogTests
         }, regular, bold);
     }
 
+    [Theory]
+    [InlineData("Black", false)]
+    [InlineData("Heavy", false)]
+    [InlineData("Black Italic", true)]
+    [InlineData("Heavy Italic", true)]
+    public void ExactBoldFaceWinsOverAlternativeWeight(string alternativeStyle, bool italic)
+    {
+        byte[] alternative = NameTable((1, "Example"), (2, alternativeStyle));
+        byte[] bold = NameTable((1, "Example"), (2, italic ? "Bold Italic" : "Bold"));
+        WithCatalog(catalog =>
+        {
+            var selected = Assert.IsType<DxpPdfFontFace>(catalog.Resolve("Example", true, italic));
+            Assert.Equal(bold, selected.Data);
+            Assert.False(selected.SimulateBold);
+            Assert.False(selected.SimulateItalic);
+        }, alternative, bold);
+    }
+
     private static void WithCatalog(Action<DxpDirectoryPdfFontProvider> verify, params byte[][] fonts)
     {
         string directory = Path.Combine(Path.GetTempPath(), "docxport-font-names-" + Guid.NewGuid());
