@@ -7,7 +7,8 @@ when no ancestor declares a color. Both ancestor definition orders are captured.
 
 Absent IDs are covered here; empty IDs are additionally covered by
 HtmlMarkerEmptyNormalIdColor. Keep duplicate Normal names, existing Normal IDs
-(case-insensitive), cycles and unresolved references guarded.
+(case-insensitive) and unresolved references guarded. Closed ancestor cycles are
+covered by HtmlMarkerIdRepairClosedCycleColor.
 An unresolved reference can name the ID Word assigns during import and cannot
 be treated as a safe dangling tail. Own declarations and direct/nearer overrides
 retain their earlier priority. Preserve already correct implicit-black output
@@ -46,3 +47,7 @@ ten guarded cases retain prior paint.
 The former blank-ID guard is promoted by HtmlMarkerEmptyNormalIdColor using
 its retained Word capture. Earlier export/browser evidence and the original
 case/guard totals for that source are historical.
+
+The fully resolved cyclic-ancestor cases are promoted by
+HtmlMarkerIdRepairClosedCycleColor using retained Word captures. Earlier export/
+browser evidence and original case/guard totals for those sources are historical.

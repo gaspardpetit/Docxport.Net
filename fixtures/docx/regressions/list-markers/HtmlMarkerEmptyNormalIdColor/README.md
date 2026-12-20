@@ -4,8 +4,8 @@ Word repairs an unambiguous style named Normal with styleId="" like an absent
 ID for the captured complete acyclic ancestor chains. Permit the same existing
 fallback: nearest run/mark color, then document defaults. Keep exactly one Normal
 name, no case-insensitive Normal-ID collision and fully resolved typed/ordinal
-ancestor references. Cycles, unresolved references and ambiguous identities stay
-guarded; own/direct/nearer declarations retain priority. Preserve already correct
+ancestor references. Unresolved references and ambiguous identities stay
+guarded; closed ancestor cycles are covered by HtmlMarkerIdRepairClosedCycleColor; own/direct/nearer declarations retain priority. Preserve already correct
 implicit-black output. Whitespace-only IDs remain outside this change.
 
 42 fresh synthetic DOCX/Word PDF pairs and one reused pair cover ancestor/list
@@ -36,3 +36,7 @@ Final CLI checks: 516 target pairs, 96 rich marker-color-only changes and
 1,584 earlier rich HTML controls and the local-only sequence/hash are unchanged.
 Browser checks match Word in 35 supported cases, including 24 visible fixes;
 eight guarded cases retain prior paint.
+
+The fully resolved cyclic-ancestor cases are promoted by
+HtmlMarkerIdRepairClosedCycleColor using retained Word captures. Earlier export/
+browser evidence and original case/guard totals for those sources are historical.
