@@ -4097,8 +4097,8 @@
       "case": "dangling-control",
       "source": "fixtures/docx/regressions/list-markers/HtmlMarkerImplicitNormalCycleColor/source/dangling-control.docx",
       "sourceSha256": "7f4c4befc1248fcc4773ac0312ab34e77a4ace29b5a80675a85d5a80fb43d5a1",
-      "expectedCssColor": null,
-      "wordGuard": true,
+      "expectedCssColor": "#800080",
+      "wordGuard": false,
       "wordCompatibleStyleMark": false,
       "emptyId": false,
       "expectedVisibleLabels": [
@@ -4223,14 +4223,15 @@
             ]
           }
         }
-      }
+      },
+      "evidenceStatus": "Promoted by HtmlMarkerIdRepairDanglingColor; earlier export/browser evidence is historical."
     },
     {
       "case": "lowercase-reference-guard",
       "source": "fixtures/docx/regressions/list-markers/HtmlMarkerImplicitNormalCycleColor/source/lowercase-reference-guard.docx",
       "sourceSha256": "1a555e43f60da9dc9b78d9604437df0f45a7d9b8e56c0cf68934413f4058943a",
-      "expectedCssColor": null,
-      "wordGuard": true,
+      "expectedCssColor": "#800080",
+      "wordGuard": false,
       "wordCompatibleStyleMark": false,
       "emptyId": false,
       "expectedVisibleLabels": [
@@ -4355,7 +4356,8 @@
             ]
           }
         }
-      }
+      },
+      "evidenceStatus": "Promoted by HtmlMarkerIdRepairDanglingColor; earlier export/browser evidence is historical."
     },
     {
       "case": "intermediate-theme-guard",
@@ -6341,8 +6343,8 @@
       "case": "empty-dangling-control",
       "source": "fixtures/docx/regressions/list-markers/HtmlMarkerImplicitNormalCycleColor/source/empty-dangling-control.docx",
       "sourceSha256": "7088272561ee160142f67628d488410ffd329aa82e4416fd2b07c7d072222a5b",
-      "expectedCssColor": null,
-      "wordGuard": true,
+      "expectedCssColor": "#800080",
+      "wordGuard": false,
       "wordCompatibleStyleMark": false,
       "emptyId": true,
       "expectedVisibleLabels": [
@@ -6467,7 +6469,8 @@
             ]
           }
         }
-      }
+      },
+      "evidenceStatus": "Promoted by HtmlMarkerIdRepairDanglingColor; earlier export/browser evidence is historical."
     },
     {
       "case": "empty-own-auto",

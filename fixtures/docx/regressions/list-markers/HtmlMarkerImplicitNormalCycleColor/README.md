@@ -8,10 +8,10 @@ Own declarations retain priority. No source IDs or references are rewritten.
 
 Keep the existing identity uniqueness/no-ID-collision checks, typed/ordinal lookup
 and repair bounds. Only the exact reserved reference is recognized: lowercase
-normal retains ancestor color in Word and stays on its earlier guard. Other
-unresolved references, dangling tails, ambiguous identities, unsupported modifiers
-and reverse list order keep prior marker paint. Existing resolved cycles and
-already correct black remain intact.
+normal retains ancestor color in Word and is covered by HtmlMarkerIdRepairDanglingColor,
+along with other ordinary dangling references. Ambiguous identities, unsupported
+modifiers and reverse list order keep prior marker paint. Existing resolved
+cycles and already correct black remain intact.
 
 52 fresh synthetic DOCX/Word PDF pairs plus six reused pairs cover direct and
 multi-ancestor implicit cycles, missing/empty IDs, depths/list cycles, RGB/auto/
@@ -40,3 +40,11 @@ Final CLI checks: 696 target pairs, 136 rich marker-color-only changes and
 1,668 earlier rich HTML controls and the local-only sequence/hash are unchanged.
 Browser checks match Word in 51 supported cases, including 34 visible fixes;
 seven guarded cases retain prior paint.
+
+The lowercase-reference case is promoted by HtmlMarkerIdRepairDanglingColor
+using its retained Word PDF; prior export/browser evidence and guard totals
+for that source are historical.
+
+Ordinary dangling tails are promoted by HtmlMarkerIdRepairDanglingColor using
+retained Word captures. Earlier unresolved-reference guard descriptions and
+export/browser evidence for those sources are historical.

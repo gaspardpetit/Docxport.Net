@@ -6,12 +6,11 @@ document-default run color. Discard the accumulated ancestry when repetition is
 detected and use the existing common fallback. This also preserves the earlier
 implicit-black output for repaired IDs. Stable-ID cycle behavior is unchanged.
 
-Keep unique Normal identity, no Normal-ID collision, typed/ordinal lookup and
-all-reference resolution checks. Exact implicit Normal references are covered
-by HtmlMarkerImplicitNormalCycleColor; other unresolved references remain guarded.
-Own/direct/nearer
-declarations retain priority; dangling tails and reverse list-definition order
-retain their earlier guards.
+Keep unique Normal identity, no Normal-ID collision and typed/ordinal lookup.
+Exact implicit Normal references are covered by HtmlMarkerImplicitNormalCycleColor;
+ordinary dangling references are covered by HtmlMarkerIdRepairDanglingColor.
+Own/direct/nearer declarations retain priority; reverse list-definition order
+retains its earlier guard.
 
 47 fresh synthetic DOCX/Word PDF pairs plus four reused pairs cover missing and
 empty IDs, ancestor/list-cycle depths, nearer color/auto, own declarations,
@@ -45,3 +44,7 @@ ten guarded cases retain prior paint.
 The four exact implicit-Normal-reference guards are promoted by
 HtmlMarkerImplicitNormalCycleColor using retained Word captures. Earlier export/
 browser evidence and original case/guard totals for those sources are historical.
+
+Ordinary dangling tails are promoted by HtmlMarkerIdRepairDanglingColor using
+retained Word captures. Earlier unresolved-reference guard descriptions and
+export/browser evidence for those sources are historical.
