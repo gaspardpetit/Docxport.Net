@@ -222,6 +222,7 @@ public sealed class DxpStyleResolver : DxpIStyleResolver
     private readonly string? _themeMajorLatinFont;
     private readonly string? _themeMinorLatinFont;
     private readonly IReadOnlyDictionary<string, string> _themeColors;
+    private readonly HashSet<string> _themeSrgbColorKeys;
     private readonly IReadOnlyDictionary<string, string> _themeColorMapping;
 
     public DxpStyleEffectiveIndentTwips GetIndentation(
@@ -354,7 +355,7 @@ public sealed class DxpStyleResolver : DxpIStyleResolver
         _docDefaultParaProps = docDefaults?.ParagraphPropertiesDefault?.ParagraphPropertiesBaseStyle;
 
         (_themeMajorLatinFont, _themeMinorLatinFont) = TryGetThemeLatinFonts(doc);
-        _themeColors = ReadThemeColors(doc.MainDocumentPart?.ThemePart);
+        _themeColors = ReadThemeColors(doc.MainDocumentPart?.ThemePart, out _themeSrgbColorKeys);
         _themeColorMapping = doc.MainDocumentPart?.DocumentSettingsPart?.Settings?
             .GetFirstChild<ColorSchemeMapping>()?.GetAttributes()
             .ToDictionary(attribute => attribute.LocalName, attribute => attribute.Value,
@@ -397,9 +398,10 @@ public sealed class DxpStyleResolver : DxpIStyleResolver
         }
     }
 
-    private static IReadOnlyDictionary<string, string> ReadThemeColors(ThemePart? part)
+    private static IReadOnlyDictionary<string, string> ReadThemeColors(ThemePart? part, out HashSet<string> srgbColorKeys)
     {
         var colors = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        srgbColorKeys = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         if (part == null) return colors;
         using var stream = part.GetStream(FileMode.Open, FileAccess.Read);
         var document = XDocument.Load(stream);
@@ -413,7 +415,10 @@ public sealed class DxpStyleResolver : DxpIStyleResolver
             if (value?.Length != 6 || !value.All(Uri.IsHexDigit))
                 value = color?.Attribute("lastClr")?.Value;
             if (value?.Length == 6 && value.All(Uri.IsHexDigit))
+            {
                 colors[entry.Name.LocalName] = value;
+                if (color?.Name == drawing + "srgbClr") srgbColorKeys.Add(entry.Name.LocalName);
+            }
         }
         return colors;
     }
@@ -430,17 +435,30 @@ public sealed class DxpStyleResolver : DxpIStyleResolver
         // Word treats FF tint as inactive, allowing a shade to take effect.
         var useTint = tint != null && !string.Equals(tint, "FF", StringComparison.OrdinalIgnoreCase);
         var modifier = useTint ? tint : shade;
-        // Intermediate modifier calculations remain on their existing path.
-        if (modifier != null && modifier != "00" &&
-            !string.Equals(modifier, "FF", StringComparison.OrdinalIgnoreCase)) return null;
+        var intermediate = modifier != null && modifier != "00" &&
+            !string.Equals(modifier, "FF", StringComparison.OrdinalIgnoreCase);
         // Word ignores even near-matching marker RGB caches and maps colors once.
         // A presentation-only view leaves the source and body-run policy intact.
-        var color = ResolveThemeRunColor(new Color { ThemeColor = theme.Value }, mapOnce: true);
+        var color = ResolveThemeRunColor(new Color { ThemeColor = theme.Value }, mapOnce: true, srgbOnly: intermediate);
+        if (intermediate)
+        {
+            // Neutral colors need no HSL conversion. Word truncates the shared
+            // channel after applying the modifier; colored intermediates still
+            // require their separate import/rounding policy.
+            if (color == null || modifier!.Length != 2 ||
+                !byte.TryParse(modifier, NumberStyles.HexNumber, CultureInfo.InvariantCulture, out var amount) ||
+                !uint.TryParse(color.Substring(1), NumberStyles.HexNumber, CultureInfo.InvariantCulture, out var rgb))
+                return null;
+            var channel = (int)(rgb & 255);
+            if (((rgb >> 8) & 255) != channel || (rgb >> 16) != channel) return null;
+            var result = (channel * amount + (useTint ? 255 * (255 - amount) : 0)) / 255;
+            return $"#{result:X2}{result:X2}{result:X2}";
+        }
         if (color == null || modifier != "00") return color;
         return useTint ? "#FFFFFF" : "#000000";
     }
 
-    private string? ResolveThemeRunColor(Color? color, bool mapOnce = false)
+    private string? ResolveThemeRunColor(Color? color, bool mapOnce = false, bool srgbOnly = false)
     {
         if (color?.ThemeColor?.Value is not { } theme) return null;
         var mappedKey = theme switch
@@ -487,6 +505,8 @@ public sealed class DxpStyleResolver : DxpIStyleResolver
             "followedHyperlink" => "folHlink",
             _ => mappedKey
         };
+        // System-color caches need the user's current palette, not just lastClr.
+        if (srgbOnly && !_themeSrgbColorKeys.Contains(schemeKey)) return null;
         if (!_themeColors.TryGetValue(schemeKey, out var rgb)) return null;
         var tint = color.ThemeTint?.Value;
         var shade = color.ThemeShade?.Value;
