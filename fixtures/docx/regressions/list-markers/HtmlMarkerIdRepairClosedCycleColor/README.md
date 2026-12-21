@@ -7,8 +7,9 @@ detected and use the existing common fallback. This also preserves the earlier
 implicit-black output for repaired IDs. Stable-ID cycle behavior is unchanged.
 
 Keep unique Normal identity, no Normal-ID collision, typed/ordinal lookup and
-all-reference resolution checks. A reference to Normal itself is still unresolved
-when Word has yet to assign its missing ID and remains guarded. Own/direct/nearer
+all-reference resolution checks. Exact implicit Normal references are covered
+by HtmlMarkerImplicitNormalCycleColor; other unresolved references remain guarded.
+Own/direct/nearer
 declarations retain priority; dangling tails and reverse list-definition order
 retain their earlier guards.
 
@@ -40,3 +41,7 @@ Final CLI checks: 612 target pairs, 104 rich marker-color-only changes and
 1,623 earlier rich HTML controls and the local-only sequence/hash are unchanged.
 Browser checks match Word in 41 supported cases, including 26 visible fixes;
 ten guarded cases retain prior paint.
+
+The four exact implicit-Normal-reference guards are promoted by
+HtmlMarkerImplicitNormalCycleColor using retained Word captures. Earlier export/
+browser evidence and original case/guard totals for those sources are historical.
