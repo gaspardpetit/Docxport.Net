@@ -4099,8 +4099,8 @@
       "case": "dangling-control",
       "source": "fixtures/docx/regressions/list-markers/HtmlMarkerIdRepairClosedCycleColor/source/dangling-control.docx",
       "sourceSha256": "7417721f52d238509c3134d4d514a9de9dbfd15d17f1d30ae7837c4dcdc394fc",
-      "expectedCssColor": null,
-      "wordGuard": true,
+      "expectedCssColor": "#800080",
+      "wordGuard": false,
       "wordCompatibleStyleMark": false,
       "emptyId": false,
       "expectedVisibleLabels": [
@@ -4225,7 +4225,8 @@
             ]
           }
         }
-      }
+      },
+      "evidenceStatus": "Promoted by HtmlMarkerIdRepairDanglingColor; earlier export/browser evidence is historical."
     },
     {
       "case": "intermediate-theme-guard",
@@ -5949,8 +5950,8 @@
       "case": "empty-dangling-control",
       "source": "fixtures/docx/regressions/list-markers/HtmlMarkerIdRepairClosedCycleColor/source/empty-dangling-control.docx",
       "sourceSha256": "f619e20a35d814a5c874b7e55dba4a67d6050a314b28178548d8cb73051eae27",
-      "expectedCssColor": null,
-      "wordGuard": true,
+      "expectedCssColor": "#800080",
+      "wordGuard": false,
       "wordCompatibleStyleMark": false,
       "emptyId": true,
       "expectedVisibleLabels": [
@@ -6075,7 +6076,8 @@
             ]
           }
         }
-      }
+      },
+      "evidenceStatus": "Promoted by HtmlMarkerIdRepairDanglingColor; earlier export/browser evidence is historical."
     },
     {
       "case": "empty-own-auto",

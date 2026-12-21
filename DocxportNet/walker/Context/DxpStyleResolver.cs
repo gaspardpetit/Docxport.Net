@@ -816,9 +816,9 @@ public sealed class DxpStyleResolver : DxpIStyleResolver
                 if (repairMissingId && !string.IsNullOrEmpty(parentId) && parent == null)
                 {
                     // Word assigns this reserved ID to the unambiguous Normal above.
-                    // Only an exact reference closes that cycle during import.
-                    if (!string.Equals(parentId, DxpWordBuiltInStyleId.wdStyleNormal, StringComparison.Ordinal)) return null;
-                    fallbackChain.Clear();
+                    // Only an exact reference closes that cycle; other missing IDs end ancestry.
+                    if (string.Equals(parentId, DxpWordBuiltInStyleId.wdStyleNormal, StringComparison.Ordinal))
+                        fallbackChain.Clear();
                     break;
                 }
                 style = parent;
