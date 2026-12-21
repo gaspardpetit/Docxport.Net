@@ -137,7 +137,7 @@ internal sealed class DocOpenTypeAdvances
             }
         }
         if (tables.TryGetValue("GPOS", out var positioning) && positioning.Length >= 10)
-            _gposPairLookups = ReadPairLookups(positioning.Offset);
+            _gposPairLookups = ReadPairLookups(positioning.Offset, positioning.Length);
     }
 
     public bool TryMeasure(string text, double fontSizePoints, out double widthPoints,
@@ -245,7 +245,7 @@ internal sealed class DocOpenTypeAdvances
     }
 
 
-    private int[][] ReadPairLookups(int positioning)
+    private int[][] ReadPairLookups(int positioning, int positioningLength)
     {
         var scripts = positioning + U16(positioning + 4);
         var features = positioning + U16(positioning + 6);
@@ -281,11 +281,31 @@ internal sealed class DocOpenTypeAdvances
         {
             if (index >= U16(lookups)) continue;
             var lookup = lookups + U16(lookups + 2 + index * 2);
-            if (U16(lookup) != 2) continue;
-            var subtables = new int[U16(lookup + 4)];
-            for (var item = 0; item < subtables.Length; item++)
-                subtables[item] = lookup + U16(lookup + 6 + item * 2);
-            result.Add(subtables);
+            var lookupType = U16(lookup);
+            if (lookupType is not (2 or 9)) continue;
+            var subtables = new List<int>();
+            for (var item = 0; item < U16(lookup + 4); item++)
+            {
+                var subtable = lookup + U16(lookup + 6 + item * 2);
+                if (lookupType == 9)
+                {
+                    if (subtable < positioning || subtable > positioning + positioningLength - 8 ||
+                        U16(subtable) != 1 || U16(subtable + 2) != 2)
+                        continue;
+                    var extensionOffset = U32(subtable + 4);
+                    if (extensionOffset < 8 ||
+                        extensionOffset > positioning + positioningLength - subtable - 10)
+                        continue;
+                    subtable += (int)extensionOffset;
+                    var format = U16(subtable);
+                    if (format is not (1 or 2) ||
+                        format == 2 && subtable > positioning + positioningLength - 16)
+                        continue;
+                }
+                subtables.Add(subtable);
+            }
+            if (subtables.Count > 0)
+                result.Add(subtables.ToArray());
         }
         return result.ToArray();
     }
