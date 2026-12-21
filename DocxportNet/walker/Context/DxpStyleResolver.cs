@@ -412,12 +412,15 @@ public sealed class DxpStyleResolver : DxpIStyleResolver
         {
             var color = entry.Elements().FirstOrDefault();
             var value = color?.Attribute("val")?.Value;
+            var explicitSrgb = color?.Name == drawing + "srgbClr" &&
+                value?.Length == 6 && value.All(Uri.IsHexDigit);
             if (value?.Length != 6 || !value.All(Uri.IsHexDigit))
                 value = color?.Attribute("lastClr")?.Value;
             if (value?.Length == 6 && value.All(Uri.IsHexDigit))
             {
                 colors[entry.Name.LocalName] = value;
-                if (color?.Name == drawing + "srgbClr") srgbColorKeys.Add(entry.Name.LocalName);
+                if (explicitSrgb) srgbColorKeys.Add(entry.Name.LocalName);
+                else srgbColorKeys.Remove(entry.Name.LocalName);
             }
         }
         return colors;
@@ -446,7 +449,7 @@ public sealed class DxpStyleResolver : DxpIStyleResolver
             // channel after applying the modifier; colored intermediates still
             // require their separate import/rounding policy.
             if (color == null || modifier!.Length != 2 ||
-                !byte.TryParse(modifier, NumberStyles.HexNumber, CultureInfo.InvariantCulture, out var amount) ||
+                !byte.TryParse(modifier, NumberStyles.AllowHexSpecifier, CultureInfo.InvariantCulture, out var amount) ||
                 !uint.TryParse(color.Substring(1), NumberStyles.HexNumber, CultureInfo.InvariantCulture, out var rgb))
                 return null;
             var channel = (int)(rgb & 255);
