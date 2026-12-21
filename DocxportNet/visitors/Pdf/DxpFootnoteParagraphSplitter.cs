@@ -29,7 +29,8 @@ internal static class DxpFootnoteParagraphSplitter
             .OrderByDescending(marker => marker.Length).ToArray();
         if (markers.Length == 0) return false;
         var sourceWords = Regex.Matches(content, @"\S+").Select(match => match.Value).ToArray();
-        var normalizedRendered = renderedWords.Where(word => !markers.Contains(word)).ToArray();
+        var normalizedRendered = renderedWords.Where(word =>
+            !IsRenderedMarkerOnlyWord(word, markers, sourceWords)).ToArray();
         var normalizedSource = new string[sourceWords.Length];
         var renderedIndex = 0;
         for (var index = 0; index < sourceWords.Length; index++)
@@ -52,7 +53,7 @@ internal static class DxpFootnoteParagraphSplitter
         }
         if (!normalizedSource.Where(word => word.Length > 0).SequenceEqual(normalizedRendered)) return false;
         var fittingContentWords = renderedWords.Take(fittingRenderedWords)
-            .Count(word => !markers.Contains(word));
+            .Count(word => !IsRenderedMarkerOnlyWord(word, markers, sourceWords));
         if (fittingContentWords <= 0 || fittingContentWords >= normalizedRendered.Length) return false;
         var contentWords = 0;
         for (var index = 0; index < normalizedSource.Length; index++)
@@ -76,11 +77,12 @@ internal static class DxpFootnoteParagraphSplitter
             .OrderByDescending(marker => marker.Length).ToArray();
         var sourceWords = Regex.Matches(content, @"\S+").Select(match => match.Value).ToArray();
         if (renderedWords.Any(word => word.Length is > 0 and <= 2 &&
-                word.All(char.IsDigit) && !markers.Contains(word) &&
+                word.All(char.IsDigit) && !IsRenderedMarkerOnlyWord(word, markers, sourceWords) &&
                 sourceWords.Any(source => source.Length > word.Length &&
                     source.EndsWith(word, StringComparison.Ordinal))))
             return false;
-        var renderedText = string.Concat(renderedWords.Where(word => !markers.Contains(word)));
+        var renderedText = string.Concat(renderedWords.Where(word =>
+            !IsRenderedMarkerOnlyWord(word, markers, sourceWords)));
         var sourceEnds = new int[sourceWords.Length];
         var sourceOffset = 0;
         for (var index = 0; index < sourceWords.Length; index++)
@@ -102,9 +104,32 @@ internal static class DxpFootnoteParagraphSplitter
         }
         if (sourceOffset != renderedText.Length) return false;
         var fittingOffset = renderedWords.Take(fittingRenderedWords)
-            .Where(word => !markers.Contains(word)).Sum(word => word.Length);
+            .Where(word => !IsRenderedMarkerOnlyWord(word, markers, sourceWords)).Sum(word => word.Length);
         fittingSourceWords = Array.IndexOf(sourceEnds, fittingOffset) + 1;
         return fittingSourceWords > 0 && fittingSourceWords < sourceWords.Length;
+    }
+
+    private static bool IsRenderedMarkerOnlyWord(string word, string[] markers, string[] sourceWords)
+    {
+        if (markers.Contains(word)) return true;
+        if (word.Length < 2 || !word.All(char.IsDigit) ||
+            sourceWords.Contains(word, StringComparer.Ordinal)) return false;
+        var used = new bool[markers.Length];
+        return CanConsume(0, 0);
+
+        bool CanConsume(int offset, int count)
+        {
+            if (offset == word.Length) return count >= 2;
+            for (var index = 0; index < markers.Length; index++)
+            {
+                if (used[index] || !word.AsSpan(offset).StartsWith(markers[index],
+                        StringComparison.Ordinal)) continue;
+                used[index] = true;
+                if (CanConsume(offset + markers[index].Length, count + 1)) return true;
+                used[index] = false;
+            }
+            return false;
+        }
     }
 
     private static bool TryMapExactRenderedSplit(string content, IReadOnlyList<string> renderedWords,
