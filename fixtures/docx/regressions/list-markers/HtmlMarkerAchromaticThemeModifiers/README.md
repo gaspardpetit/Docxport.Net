@@ -34,3 +34,10 @@ plain-Markdown sequence are checked separately.
 The general HSL rule is documented in Microsoft's [Word implementation notes](https://learn.microsoft.com/en-us/openspecs/office_standards/ms-oi29500/8229a077-7fc8-4fba-96cc-c77b6a4fc768).
 The neutral-channel truncation and system-color boundary here follow the retained
 Word captures.
+
+Final comparisons: 696 target pairs, 176 rich color changes (including required
+independent strike spans) and 520 unchanged. All 1,780 prior rich HTML controls
+and the local-only plain-Markdown sequence/hash are unchanged. Final binaries
+reproduce all 2,476 target/control outputs. Browser PDFs match Word in 48 supported
+cases, fixing 38 visible mismatches; ten guards preserve prior paint. Six malformed
+modifier tests retain the unsupported path, independently of valid Word fixtures.
