@@ -1,0 +1,118 @@
+using DocxportNet.Visitors.Pdf;
+
+namespace DocxportNet.Tests;
+
+public sealed class PdfFootnoteSplitMappingTests
+{
+    [Fact]
+    public void MapsJoinedReferencesWithoutRemovingBodyDigits()
+    {
+        const string source = "The 2022 record has a neutral paragraph that continues on the next page";
+        string[] rendered = ["123", "The", "2022", "record", "has", "a", "neutral",
+            "paragraph", "that", "continues", "on", "the", "next", "page"];
+
+        Assert.True(DxpFootnoteParagraphSplitter.TryMapRenderedSplit(source, rendered, 8,
+            out var boundary, ["1", "2", "3"]));
+        Assert.Equal(7, boundary);
+        var paragraph = new MigraDoc.DocumentObjectModel.Document().AddSection().AddParagraph(source);
+        Assert.True(DxpFootnoteParagraphSplitter.TrySplit(paragraph, boundary, out var continuation));
+        Assert.True(DxpFootnoteParagraphSplitter.TryGetText(paragraph, out var first));
+        Assert.True(DxpFootnoteParagraphSplitter.TryGetText(continuation!, out var second));
+        Assert.Equal(source, first + second);
+        Assert.False(DxpFootnoteParagraphSplitter.TryMapRenderedSplit(source, rendered, 8,
+            out _, ["1", "2", "4"]));
+    }
+
+    [Theory]
+    [InlineData("The following references.123 paragraph continues onto another page", 6, 5)]
+    [InlineData("The following references. 123The record continues onto another page", 7, 6)]
+    public void MapsMarkerSequencesAttachedToEitherEndOfAWord(string source, int fitting, int expected)
+    {
+        string[] rendered = source.Contains("record", StringComparison.Ordinal)
+            ? ["123", "The", "following", "references.", "The", "record", "continues", "onto", "another", "page"]
+            : ["123", "The", "following", "references.", "paragraph", "continues", "onto", "another", "page"];
+
+        Assert.True(DxpFootnoteParagraphSplitter.TryMapRenderedSplit(source, rendered, fitting,
+            out var boundary, ["1", "2", "3"]));
+        Assert.Equal(expected, boundary);
+    }
+
+    [Fact]
+    public void PreservesAJoinedNumberThatAlsoOccursInBodyText()
+    {
+        const string source = "The 123 record has neutral text that continues later";
+        string[] rendered = ["12", "The", "123", "record", "has", "neutral", "text", "that", "continues", "later"];
+
+        Assert.True(DxpFootnoteParagraphSplitter.TryMapRenderedSplit(source, rendered, 4,
+            out var boundary, ["1", "2", "3"]));
+        Assert.Equal(3, boundary);
+    }
+
+    [Fact]
+    public void KeepsOrdinaryYearsBesideSeparateReferences()
+    {
+        const string source = "Report 2022 supports repair19 and safety20 next section";
+        string[] rendered = ["Report", "2022", "supports", "repair", "19", "and",
+            "safety", "20", "next", "section"];
+
+        Assert.True(DxpFootnoteParagraphSplitter.TryMapRenderedSplit(source, rendered, 6,
+            out var boundary, ["19", "20", "21", "22"]));
+        Assert.Equal(5, boundary);
+    }
+
+    [Fact]
+    public void PrefersTheWholeReferenceOverItsSuffix()
+    {
+        const string source = "One bill,11 follows after two bills. 1 Continue here";
+        string[] rendered = ["One", "11", "bill,", "follows", "after", "two", "bills.",
+            "1", "Continue", "here"];
+
+        Assert.True(DxpFootnoteParagraphSplitter.TryMapRenderedSplit(source, rendered, 6,
+            out var boundary, ["1", "11"]));
+        Assert.Equal(5, boundary);
+    }
+
+    [Fact]
+    public void MapsReorderedReferencesAndSplitWords()
+    {
+        const string source = "Repair19 anti-competitive practices continue20 after approval.";
+        string[] rendered = ["19", "Repair", "anti-", "competitive", "practices",
+            "20", "continue", "after", "approval."];
+
+        Assert.True(DxpFootnoteParagraphSplitter.TryMapRenderedSplit(source, rendered, 7,
+            out var boundary, ["19", "20"]));
+        Assert.Equal(4, boundary);
+        Assert.False(DxpFootnoteParagraphSplitter.TryMapRenderedSplit(source, rendered, 3,
+            out _, ["19", "20"]));
+    }
+
+    [Fact]
+    public void DoesNotInventRepeatedReferencesFromOneKnownMarker()
+    {
+        const string source = "One two three";
+        string[] rendered = ["11", "One", "two", "three"];
+
+        Assert.False(DxpFootnoteParagraphSplitter.TryMapRenderedSplit(source, rendered, 3,
+            out _, ["1"]));
+        Assert.True(DxpFootnoteParagraphSplitter.TryMapRenderedSplit(source, rendered, 3,
+            out var boundary, ["11"]));
+        Assert.Equal(2, boundary);
+    }
+
+    [Theory]
+    [InlineData(0)]
+    [InlineData(-1)]
+    [InlineData(20)]
+    public void RejectsInvalidSplitBoundaries(int fitting)
+    {
+        Assert.False(DxpFootnoteParagraphSplitter.TryMapRenderedSplit("First second third",
+            ["123", "First", "second", "third"], fitting, out _, ["1", "2", "3"]));
+    }
+
+    [Fact]
+    public void JoinedReferencesRequireKnownMarkers()
+    {
+        Assert.False(DxpFootnoteParagraphSplitter.TryMapRenderedSplit("First second third",
+            ["123", "First", "second", "third"], 2, out _));
+    }
+}
