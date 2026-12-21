@@ -813,8 +813,14 @@ public sealed class DxpStyleResolver : DxpIStyleResolver
                 fallbackChain.Add(style);
                 var parentId = style.BasedOn?.Val?.Value;
                 var parent = Find(parentId);
-                // An unresolved reference may name the ID Word assigns during repair.
-                if (repairMissingId && !string.IsNullOrEmpty(parentId) && parent == null) return null;
+                if (repairMissingId && !string.IsNullOrEmpty(parentId) && parent == null)
+                {
+                    // Word assigns this reserved ID to the unambiguous Normal above.
+                    // Only an exact reference closes that cycle during import.
+                    if (!string.Equals(parentId, DxpWordBuiltInStyleId.wdStyleNormal, StringComparison.Ordinal)) return null;
+                    fallbackChain.Clear();
+                    break;
+                }
                 style = parent;
             }
             Color? inheritedColor = null;

@@ -665,8 +665,8 @@
       "case": "normal-self",
       "source": "fixtures/docx/regressions/list-markers/HtmlMarkerIdRepairClosedCycleColor/source/normal-self.docx",
       "sourceSha256": "824843c07cb8c2c9d852d5fb5724db812faef714cb9da52ce45c14a3df4f8d77",
-      "expectedCssColor": null,
-      "wordGuard": true,
+      "expectedCssColor": "#C07828",
+      "wordGuard": false,
       "wordCompatibleStyleMark": false,
       "emptyId": false,
       "expectedVisibleLabels": [
@@ -791,14 +791,15 @@
             ]
           }
         }
-      }
+      },
+      "evidenceStatus": "Promoted by HtmlMarkerImplicitNormalCycleColor; earlier export/browser evidence is historical."
     },
     {
       "case": "normal-cycle",
       "source": "fixtures/docx/regressions/list-markers/HtmlMarkerIdRepairClosedCycleColor/source/normal-cycle.docx",
       "sourceSha256": "1368d6c28ea50069935c0d61f0c379ea9c9d3e8655b84030924690a9d3b011f3",
-      "expectedCssColor": null,
-      "wordGuard": true,
+      "expectedCssColor": "#C07828",
+      "wordGuard": false,
       "wordCompatibleStyleMark": false,
       "emptyId": false,
       "expectedVisibleLabels": [
@@ -923,7 +924,8 @@
             ]
           }
         }
-      }
+      },
+      "evidenceStatus": "Promoted by HtmlMarkerImplicitNormalCycleColor; earlier export/browser evidence is historical."
     },
     {
       "case": "red",
@@ -5681,8 +5683,8 @@
       "case": "empty-normal-self",
       "source": "fixtures/docx/regressions/list-markers/HtmlMarkerIdRepairClosedCycleColor/source/empty-normal-self.docx",
       "sourceSha256": "fda7f7e6d814b9a410c46f947a1aaa372c4779c20376a1c947c72b998df1a004",
-      "expectedCssColor": null,
-      "wordGuard": true,
+      "expectedCssColor": "#C07828",
+      "wordGuard": false,
       "wordCompatibleStyleMark": false,
       "emptyId": true,
       "expectedVisibleLabels": [
@@ -5807,14 +5809,15 @@
             ]
           }
         }
-      }
+      },
+      "evidenceStatus": "Promoted by HtmlMarkerImplicitNormalCycleColor; earlier export/browser evidence is historical."
     },
     {
       "case": "empty-normal-cycle",
       "source": "fixtures/docx/regressions/list-markers/HtmlMarkerIdRepairClosedCycleColor/source/empty-normal-cycle.docx",
       "sourceSha256": "f33c526237bacc20e4556258c4a3a3cfe1794d7dcf1f8d58c3046dd8fdda604d",
-      "expectedCssColor": null,
-      "wordGuard": true,
+      "expectedCssColor": "#C07828",
+      "wordGuard": false,
       "wordCompatibleStyleMark": false,
       "emptyId": true,
       "expectedVisibleLabels": [
@@ -5939,7 +5942,8 @@
             ]
           }
         }
-      }
+      },
+      "evidenceStatus": "Promoted by HtmlMarkerImplicitNormalCycleColor; earlier export/browser evidence is historical."
     },
     {
       "case": "empty-dangling-control",
