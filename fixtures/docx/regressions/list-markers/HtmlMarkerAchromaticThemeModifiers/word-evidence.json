@@ -1,0 +1,1803 @@
+{
+  "scope": "Neutral marker theme tint/shade; colored intermediate modifiers remain guarded.",
+  "cases": [
+    {
+      "case": "glyph-000000-tint-80",
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/glyph-000000-tint-80.docx",
+      "sourceSha256": "fe73b4870906a741933143f44e94a1bc77690248237d367026ea72502b665121",
+      "path": "glyph",
+      "baseRgb": "000000",
+      "themeTint": "80",
+      "themeShade": null,
+      "variant": null,
+      "expectedCssColor": "#7F7F7F",
+      "wordGuard": false,
+      "expectedVisibleLabels": [
+        "a1b",
+        "a2b",
+        "a3b"
+      ],
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/glyph-000000-tint-80.pdf",
+      "wordPdfSha256": "dac32814b959abd6681c768ffeacde258d835955da7f3997941f978b10215830",
+      "wordGlyphRgb": "7F7F7F",
+      "wordStrikeRgb": [
+        "7F7F7F",
+        "7F7F7F",
+        "7F7F7F"
+      ],
+      "wordUnderlineRgb": [
+        "FF0000",
+        "FF0000",
+        "FF0000"
+      ],
+      "wordVersion": "16.0"
+    },
+    {
+      "case": "glyph-000000-shade-BF",
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/glyph-000000-shade-BF.docx",
+      "sourceSha256": "4320bf41a8dd64b095a3b34b9494009ae36b6550dccc6f526c0156826b88fde2",
+      "path": "glyph",
+      "baseRgb": "000000",
+      "themeTint": null,
+      "themeShade": "BF",
+      "variant": null,
+      "expectedCssColor": "#000000",
+      "wordGuard": false,
+      "expectedVisibleLabels": [
+        "a1b",
+        "a2b",
+        "a3b"
+      ],
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/glyph-000000-shade-BF.pdf",
+      "wordPdfSha256": "53674bc30fad2bd5e0350fbf8d14c008dbcce439f515843c36d4f9ae9bfd8fe0",
+      "wordGlyphRgb": "000000",
+      "wordStrikeRgb": [
+        "000000",
+        "000000",
+        "000000"
+      ],
+      "wordUnderlineRgb": [
+        "FF0000",
+        "FF0000",
+        "FF0000"
+      ],
+      "wordVersion": "16.0"
+    },
+    {
+      "case": "glyph-010101-tint-80",
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/glyph-010101-tint-80.docx",
+      "sourceSha256": "6628029774811ce7298989b97fb38b97df337a6eba02ca135d070eee43318828",
+      "path": "glyph",
+      "baseRgb": "010101",
+      "themeTint": "80",
+      "themeShade": null,
+      "variant": null,
+      "expectedCssColor": "#7F7F7F",
+      "wordGuard": false,
+      "expectedVisibleLabels": [
+        "a1b",
+        "a2b",
+        "a3b"
+      ],
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/glyph-010101-tint-80.pdf",
+      "wordPdfSha256": "e4aeb9a78e54924f11d897aff02b1936f6711ae92eea8765f7f275c18465de8e",
+      "wordGlyphRgb": "7F7F7F",
+      "wordStrikeRgb": [
+        "7F7F7F",
+        "7F7F7F",
+        "7F7F7F"
+      ],
+      "wordUnderlineRgb": [
+        "FF0000",
+        "FF0000",
+        "FF0000"
+      ],
+      "wordVersion": "16.0"
+    },
+    {
+      "case": "glyph-010101-shade-BF",
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/glyph-010101-shade-BF.docx",
+      "sourceSha256": "4fc324d46e059ef291942d99e8ffa7fc42442e5252f791d86975148dd457f80e",
+      "path": "glyph",
+      "baseRgb": "010101",
+      "themeTint": null,
+      "themeShade": "BF",
+      "variant": null,
+      "expectedCssColor": "#000000",
+      "wordGuard": false,
+      "expectedVisibleLabels": [
+        "a1b",
+        "a2b",
+        "a3b"
+      ],
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/glyph-010101-shade-BF.pdf",
+      "wordPdfSha256": "1bb5b6132cc51a6191f45cad84471744d4c0697264188ec55f5bcd8dea5df047",
+      "wordGlyphRgb": "000000",
+      "wordStrikeRgb": [
+        "000000",
+        "000000",
+        "000000"
+      ],
+      "wordUnderlineRgb": [
+        "FF0000",
+        "FF0000",
+        "FF0000"
+      ],
+      "wordVersion": "16.0"
+    },
+    {
+      "case": "glyph-7F7F7F-tint-80",
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/glyph-7F7F7F-tint-80.docx",
+      "sourceSha256": "ea2364f6cea99d513601b4783a0ba17f57bf41f4047d4e966fa3fcd0dd12ed48",
+      "path": "glyph",
+      "baseRgb": "7F7F7F",
+      "themeTint": "80",
+      "themeShade": null,
+      "variant": null,
+      "expectedCssColor": "#BEBEBE",
+      "wordGuard": false,
+      "expectedVisibleLabels": [
+        "a1b",
+        "a2b",
+        "a3b"
+      ],
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/glyph-7F7F7F-tint-80.pdf",
+      "wordPdfSha256": "d90affc930b1a7aef7660329a5f34e2446dc431c27b40b084af8dcf8e7b4a81b",
+      "wordGlyphRgb": "BEBEBE",
+      "wordStrikeRgb": [
+        "BEBEBE",
+        "BEBEBE",
+        "BEBEBE"
+      ],
+      "wordUnderlineRgb": [
+        "FF0000",
+        "FF0000",
+        "FF0000"
+      ],
+      "wordVersion": "16.0"
+    },
+    {
+      "case": "glyph-7F7F7F-shade-BF",
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/glyph-7F7F7F-shade-BF.docx",
+      "sourceSha256": "e24146bb34d52ba1583450bd7a3cb708df359204495b8063ea4b73d985ae04a1",
+      "path": "glyph",
+      "baseRgb": "7F7F7F",
+      "themeTint": null,
+      "themeShade": "BF",
+      "variant": null,
+      "expectedCssColor": "#5F5F5F",
+      "wordGuard": false,
+      "expectedVisibleLabels": [
+        "a1b",
+        "a2b",
+        "a3b"
+      ],
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/glyph-7F7F7F-shade-BF.pdf",
+      "wordPdfSha256": "335f6ed988d2a3328bd72c23e9d4c62597db653496dcb065d3c369132a53892b",
+      "wordGlyphRgb": "5F5F5F",
+      "wordStrikeRgb": [
+        "5F5F5F",
+        "5F5F5F",
+        "5F5F5F"
+      ],
+      "wordUnderlineRgb": [
+        "FF0000",
+        "FF0000",
+        "FF0000"
+      ],
+      "wordVersion": "16.0"
+    },
+    {
+      "case": "glyph-808080-tint-80",
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/glyph-808080-tint-80.docx",
+      "sourceSha256": "ddec4fa8fdc6b62b08be223774192c9c63dbea5f9394dea95f95e4aaee14d16d",
+      "path": "glyph",
+      "baseRgb": "808080",
+      "themeTint": "80",
+      "themeShade": null,
+      "variant": null,
+      "expectedCssColor": "#BFBFBF",
+      "wordGuard": false,
+      "expectedVisibleLabels": [
+        "a1b",
+        "a2b",
+        "a3b"
+      ],
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/glyph-808080-tint-80.pdf",
+      "wordPdfSha256": "8dc8d98bfdad776b3ddc1f262d323e5b129fcffaa9e0629ea401a2f95f107698",
+      "wordGlyphRgb": "BFBFBF",
+      "wordStrikeRgb": [
+        "BFBFBF",
+        "BFBFBF",
+        "BFBFBF"
+      ],
+      "wordUnderlineRgb": [
+        "FF0000",
+        "FF0000",
+        "FF0000"
+      ],
+      "wordVersion": "16.0"
+    },
+    {
+      "case": "glyph-808080-shade-BF",
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/glyph-808080-shade-BF.docx",
+      "sourceSha256": "5d431574f90faf59e96e8b56fd2288a93a580cdf5c2a64076f9b1d352a6d53f9",
+      "path": "glyph",
+      "baseRgb": "808080",
+      "themeTint": null,
+      "themeShade": "BF",
+      "variant": null,
+      "expectedCssColor": "#5F5F5F",
+      "wordGuard": false,
+      "expectedVisibleLabels": [
+        "a1b",
+        "a2b",
+        "a3b"
+      ],
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/glyph-808080-shade-BF.pdf",
+      "wordPdfSha256": "4d722602053611568e7e68ae8ed8f3825a6e4e315ffa333250d640eb6b96510b",
+      "wordGlyphRgb": "5F5F5F",
+      "wordStrikeRgb": [
+        "5F5F5F",
+        "5F5F5F",
+        "5F5F5F"
+      ],
+      "wordUnderlineRgb": [
+        "FF0000",
+        "FF0000",
+        "FF0000"
+      ],
+      "wordVersion": "16.0"
+    },
+    {
+      "case": "glyph-FEFEFE-tint-80",
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/glyph-FEFEFE-tint-80.docx",
+      "sourceSha256": "b7831cfc012c0e81f213249ae8065da5c614645193b1eedad83a9624af771175",
+      "path": "glyph",
+      "baseRgb": "FEFEFE",
+      "themeTint": "80",
+      "themeShade": null,
+      "variant": null,
+      "expectedCssColor": "#FEFEFE",
+      "wordGuard": false,
+      "expectedVisibleLabels": [
+        "a1b",
+        "a2b",
+        "a3b"
+      ],
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/glyph-FEFEFE-tint-80.pdf",
+      "wordPdfSha256": "df9db484724ef55e10d15b0886fd3223e458561aad7ea23d7a0a7e7b78046763",
+      "wordGlyphRgb": "FEFEFE",
+      "wordStrikeRgb": [
+        "FEFEFE",
+        "FEFEFE",
+        "FEFEFE"
+      ],
+      "wordUnderlineRgb": [
+        "FF0000",
+        "FF0000",
+        "FF0000"
+      ],
+      "wordVersion": "16.0"
+    },
+    {
+      "case": "glyph-FEFEFE-shade-BF",
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/glyph-FEFEFE-shade-BF.docx",
+      "sourceSha256": "97a52e613a710ae8005bec9d84a6c436c3089650da75f6a0f0a5cad443bbd18e",
+      "path": "glyph",
+      "baseRgb": "FEFEFE",
+      "themeTint": null,
+      "themeShade": "BF",
+      "variant": null,
+      "expectedCssColor": "#BEBEBE",
+      "wordGuard": false,
+      "expectedVisibleLabels": [
+        "a1b",
+        "a2b",
+        "a3b"
+      ],
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/glyph-FEFEFE-shade-BF.pdf",
+      "wordPdfSha256": "253e4abd0dc6778e8507ff2044a321607188cf86ba7f432eb7ece4b5e7effc77",
+      "wordGlyphRgb": "BEBEBE",
+      "wordStrikeRgb": [
+        "BEBEBE",
+        "BEBEBE",
+        "BEBEBE"
+      ],
+      "wordUnderlineRgb": [
+        "FF0000",
+        "FF0000",
+        "FF0000"
+      ],
+      "wordVersion": "16.0"
+    },
+    {
+      "case": "glyph-FFFFFF-tint-80",
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/glyph-FFFFFF-tint-80.docx",
+      "sourceSha256": "09bae0c8d3dccecf1b34a97dc45ad213e657dcb91f0edda42a1eeabab9099a5d",
+      "path": "glyph",
+      "baseRgb": "FFFFFF",
+      "themeTint": "80",
+      "themeShade": null,
+      "variant": null,
+      "expectedCssColor": "#FFFFFF",
+      "wordGuard": false,
+      "expectedVisibleLabels": [
+        "a1b",
+        "a2b",
+        "a3b"
+      ],
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/glyph-FFFFFF-tint-80.pdf",
+      "wordPdfSha256": "96ca8177561eefb435f44b11bda6b98e0656bb8facba075d7112bd08e4bd439b",
+      "wordGlyphRgb": "FFFFFF",
+      "wordStrikeRgb": [
+        "FFFFFF",
+        "FFFFFF",
+        "FFFFFF"
+      ],
+      "wordUnderlineRgb": [
+        "FF0000",
+        "FF0000",
+        "FF0000"
+      ],
+      "wordVersion": "16.0"
+    },
+    {
+      "case": "glyph-FFFFFF-shade-BF",
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/glyph-FFFFFF-shade-BF.docx",
+      "sourceSha256": "94d1a477f9f245412327c2221bbb2ed09b59902b7dc37196ce8fc3e02ec54973",
+      "path": "glyph",
+      "baseRgb": "FFFFFF",
+      "themeTint": null,
+      "themeShade": "BF",
+      "variant": null,
+      "expectedCssColor": "#BFBFBF",
+      "wordGuard": false,
+      "expectedVisibleLabels": [
+        "a1b",
+        "a2b",
+        "a3b"
+      ],
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/glyph-FFFFFF-shade-BF.pdf",
+      "wordPdfSha256": "c23c5ad0a038b52c0baaec811b928bad6d2206d9636e67a07069cf71ddc65529",
+      "wordGlyphRgb": "BFBFBF",
+      "wordStrikeRgb": [
+        "BFBFBF",
+        "BFBFBF",
+        "BFBFBF"
+      ],
+      "wordUnderlineRgb": [
+        "FF0000",
+        "FF0000",
+        "FF0000"
+      ],
+      "wordVersion": "16.0"
+    },
+    {
+      "case": "glyph-boundary-tint-01",
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/glyph-boundary-tint-01.docx",
+      "sourceSha256": "382db360ab66e23e5e72c847c9425584461f526dbcad527e27f4e9cc0ab4bca7",
+      "path": "glyph",
+      "baseRgb": "808080",
+      "themeTint": "01",
+      "themeShade": null,
+      "variant": null,
+      "expectedCssColor": "#FEFEFE",
+      "wordGuard": false,
+      "expectedVisibleLabels": [
+        "a1b",
+        "a2b",
+        "a3b"
+      ],
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/glyph-boundary-tint-01.pdf",
+      "wordPdfSha256": "c7f3b5cad613603101a0e9b6c50e36d3257c6bfe44fad50b3220625b6f8bfc1e",
+      "wordGlyphRgb": "FEFEFE",
+      "wordStrikeRgb": [
+        "FEFEFE",
+        "FEFEFE",
+        "FEFEFE"
+      ],
+      "wordUnderlineRgb": [
+        "FF0000",
+        "FF0000",
+        "FF0000"
+      ],
+      "wordVersion": "16.0"
+    },
+    {
+      "case": "glyph-boundary-tint-FE",
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/glyph-boundary-tint-FE.docx",
+      "sourceSha256": "295d736302a82bff8ea42b1a643e3280b4c71f2493b9dad2fe73a4a9b40ef59c",
+      "path": "glyph",
+      "baseRgb": "808080",
+      "themeTint": "FE",
+      "themeShade": null,
+      "variant": null,
+      "expectedCssColor": "#808080",
+      "wordGuard": false,
+      "expectedVisibleLabels": [
+        "a1b",
+        "a2b",
+        "a3b"
+      ],
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/glyph-boundary-tint-FE.pdf",
+      "wordPdfSha256": "113331b87cb1c35afb5cd835bbc1290b55e0a3661f8d660d19e07428b36b121f",
+      "wordGlyphRgb": "808080",
+      "wordStrikeRgb": [
+        "808080",
+        "808080",
+        "808080"
+      ],
+      "wordUnderlineRgb": [
+        "FF0000",
+        "FF0000",
+        "FF0000"
+      ],
+      "wordVersion": "16.0"
+    },
+    {
+      "case": "glyph-boundary-shade-01",
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/glyph-boundary-shade-01.docx",
+      "sourceSha256": "e143f040c7903dc42ff0ef8f620bcd4deb2affdae05a6cfbd1d7821f2c2d0a47",
+      "path": "glyph",
+      "baseRgb": "808080",
+      "themeTint": null,
+      "themeShade": "01",
+      "variant": null,
+      "expectedCssColor": "#000000",
+      "wordGuard": false,
+      "expectedVisibleLabels": [
+        "a1b",
+        "a2b",
+        "a3b"
+      ],
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/glyph-boundary-shade-01.pdf",
+      "wordPdfSha256": "7d31a7b785a4ba41c0f7cb2f0c7c62b4c8f58a51de3c2998731398220be9c58d",
+      "wordGlyphRgb": "000000",
+      "wordStrikeRgb": [
+        "000000",
+        "000000",
+        "000000"
+      ],
+      "wordUnderlineRgb": [
+        "FF0000",
+        "FF0000",
+        "FF0000"
+      ],
+      "wordVersion": "16.0"
+    },
+    {
+      "case": "glyph-boundary-shade-FE",
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/glyph-boundary-shade-FE.docx",
+      "sourceSha256": "28223533a8e54ce5a0031babb21a5f4c60a3e875dc1078c8b307610972737d89",
+      "path": "glyph",
+      "baseRgb": "808080",
+      "themeTint": null,
+      "themeShade": "FE",
+      "variant": null,
+      "expectedCssColor": "#7F7F7F",
+      "wordGuard": false,
+      "expectedVisibleLabels": [
+        "a1b",
+        "a2b",
+        "a3b"
+      ],
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/glyph-boundary-shade-FE.pdf",
+      "wordPdfSha256": "c57ca3bfa2ba2e19139fcba2286033b1d02c03ec9cd7ebb930084f7f9d85e1ef",
+      "wordGlyphRgb": "7F7F7F",
+      "wordStrikeRgb": [
+        "7F7F7F",
+        "7F7F7F",
+        "7F7F7F"
+      ],
+      "wordUnderlineRgb": [
+        "FF0000",
+        "FF0000",
+        "FF0000"
+      ],
+      "wordVersion": "16.0"
+    },
+    {
+      "case": "glyph-both-80-00",
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/glyph-both-80-00.docx",
+      "sourceSha256": "38c717515b699c7f43ac7493660bf4af5c1538701c213e4ddf8691ec94e481f9",
+      "path": "glyph",
+      "baseRgb": "808080",
+      "themeTint": "80",
+      "themeShade": "00",
+      "variant": null,
+      "expectedCssColor": "#BFBFBF",
+      "wordGuard": false,
+      "expectedVisibleLabels": [
+        "a1b",
+        "a2b",
+        "a3b"
+      ],
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/glyph-both-80-00.pdf",
+      "wordPdfSha256": "98ff2b65bed6652b6238ce585cb8352c148963d8563136240d2b8042dc56ecc7",
+      "wordGlyphRgb": "BFBFBF",
+      "wordStrikeRgb": [
+        "BFBFBF",
+        "BFBFBF",
+        "BFBFBF"
+      ],
+      "wordUnderlineRgb": [
+        "FF0000",
+        "FF0000",
+        "FF0000"
+      ],
+      "wordVersion": "16.0"
+    },
+    {
+      "case": "glyph-both-FF-80",
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/glyph-both-FF-80.docx",
+      "sourceSha256": "4a18bac622513d2bf2ab3ffaad627e75738e21b5feb1a380cc9dabd5fb47ebcd",
+      "path": "glyph",
+      "baseRgb": "808080",
+      "themeTint": "FF",
+      "themeShade": "80",
+      "variant": null,
+      "expectedCssColor": "#404040",
+      "wordGuard": false,
+      "expectedVisibleLabels": [
+        "a1b",
+        "a2b",
+        "a3b"
+      ],
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/glyph-both-FF-80.pdf",
+      "wordPdfSha256": "8f4b7a11a044a010d8855df57c900b80027612f2648c28d7e855873408a63d46",
+      "wordGlyphRgb": "404040",
+      "wordStrikeRgb": [
+        "404040",
+        "404040",
+        "404040"
+      ],
+      "wordUnderlineRgb": [
+        "FF0000",
+        "FF0000",
+        "FF0000"
+      ],
+      "wordVersion": "16.0"
+    },
+    {
+      "case": "glyph-both-00-80",
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/glyph-both-00-80.docx",
+      "sourceSha256": "81e933dc8b9c72a55cda2fedb2133e5760db3e8258b7ab7de447f95a18227614",
+      "path": "glyph",
+      "baseRgb": "808080",
+      "themeTint": "00",
+      "themeShade": "80",
+      "variant": null,
+      "expectedCssColor": "#FFFFFF",
+      "wordGuard": false,
+      "expectedVisibleLabels": [
+        "a1b",
+        "a2b",
+        "a3b"
+      ],
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/glyph-both-00-80.pdf",
+      "wordPdfSha256": "3ab68d97bc8cad8d6eafe750d060b8e4e0b615ce5e0f7b1f9018481a27461e5e",
+      "wordGlyphRgb": "FFFFFF",
+      "wordStrikeRgb": [
+        "FFFFFF",
+        "FFFFFF",
+        "FFFFFF"
+      ],
+      "wordUnderlineRgb": [
+        "FF0000",
+        "FF0000",
+        "FF0000"
+      ],
+      "wordVersion": "16.0"
+    },
+    {
+      "case": "glyph-both-FF-FF",
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/glyph-both-FF-FF.docx",
+      "sourceSha256": "4e62e71e4228079106935e40816397a449ae45a475b548cdac008707f01be61f",
+      "path": "glyph",
+      "baseRgb": "808080",
+      "themeTint": "FF",
+      "themeShade": "FF",
+      "variant": null,
+      "expectedCssColor": "#808080",
+      "wordGuard": false,
+      "expectedVisibleLabels": [
+        "a1b",
+        "a2b",
+        "a3b"
+      ],
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/glyph-both-FF-FF.pdf",
+      "wordPdfSha256": "0d8c93bcf24230f7b8097cf4aedc035d66e23a95128372a199651bbe35f5102b",
+      "wordGlyphRgb": "808080",
+      "wordStrikeRgb": [
+        "808080",
+        "808080",
+        "808080"
+      ],
+      "wordUnderlineRgb": [
+        "FF0000",
+        "FF0000",
+        "FF0000"
+      ],
+      "wordVersion": "16.0"
+    },
+    {
+      "case": "glyph-map-chain",
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/glyph-map-chain.docx",
+      "sourceSha256": "3c8552e85a1308bf5b6887d082c72a4e76766dc1fc27c1ce4704602fc626e6fd",
+      "path": "glyph",
+      "baseRgb": "808080",
+      "themeTint": "99",
+      "themeShade": null,
+      "variant": "map-chain",
+      "expectedCssColor": "#B2B2B2",
+      "wordGuard": false,
+      "expectedVisibleLabels": [
+        "a1b",
+        "a2b",
+        "a3b"
+      ],
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/glyph-map-chain.pdf",
+      "wordPdfSha256": "33ee801e69ec0267f395bdf371ffaec3130ac25b63e6a1edfaa33e9ef89bda92",
+      "wordGlyphRgb": "B2B2B2",
+      "wordStrikeRgb": [
+        "B2B2B2",
+        "B2B2B2",
+        "B2B2B2"
+      ],
+      "wordUnderlineRgb": [
+        "FF0000",
+        "FF0000",
+        "FF0000"
+      ],
+      "wordVersion": "16.0"
+    },
+    {
+      "case": "glyph-map-cycle",
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/glyph-map-cycle.docx",
+      "sourceSha256": "1d64b5b954afabca159d0732b5bfc51b5f7430e4c763f04cd206dc5d9979082b",
+      "path": "glyph",
+      "baseRgb": "808080",
+      "themeTint": "99",
+      "themeShade": null,
+      "variant": "map-cycle",
+      "expectedCssColor": "#B2B2B2",
+      "wordGuard": false,
+      "expectedVisibleLabels": [
+        "a1b",
+        "a2b",
+        "a3b"
+      ],
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/glyph-map-cycle.pdf",
+      "wordPdfSha256": "3abc1172ca17fd241251fc252a4b832e3a0df2191535b545559c81653b8f7e07",
+      "wordGlyphRgb": "B2B2B2",
+      "wordStrikeRgb": [
+        "B2B2B2",
+        "B2B2B2",
+        "B2B2B2"
+      ],
+      "wordUnderlineRgb": [
+        "FF0000",
+        "FF0000",
+        "FF0000"
+      ],
+      "wordVersion": "16.0"
+    },
+    {
+      "case": "glyph-system",
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/glyph-system.docx",
+      "sourceSha256": "daf033c2d45cf66d5760d48190dd23cfa4bce65c36769eeb1a2fd2900753720e",
+      "path": "glyph",
+      "baseRgb": "808080",
+      "themeTint": "99",
+      "themeShade": null,
+      "variant": "system",
+      "expectedCssColor": null,
+      "wordGuard": true,
+      "expectedVisibleLabels": [
+        "a1b",
+        "a2b",
+        "a3b"
+      ],
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/glyph-system.pdf",
+      "wordPdfSha256": "01a40a226d82ab23d1455c2d21e970af90cc90631eec43c7f514467821fa079a",
+      "wordGlyphRgb": "666666",
+      "wordStrikeRgb": [
+        "666666",
+        "666666",
+        "666666"
+      ],
+      "wordUnderlineRgb": [
+        "FF0000",
+        "FF0000",
+        "FF0000"
+      ],
+      "wordVersion": "16.0"
+    },
+    {
+      "case": "glyph-cache-near",
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/glyph-cache-near.docx",
+      "sourceSha256": "55ae651a4ea5533b9f85b225e962dc130183a284f58190af9b98ed962dd88206",
+      "path": "glyph",
+      "baseRgb": "808080",
+      "themeTint": "99",
+      "themeShade": null,
+      "variant": "cache-near",
+      "expectedCssColor": "#B2B2B2",
+      "wordGuard": false,
+      "expectedVisibleLabels": [
+        "a1b",
+        "a2b",
+        "a3b"
+      ],
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/glyph-cache-near.pdf",
+      "wordPdfSha256": "366cb0aa00dcae03f965288524595f0773057874bcdeb6d85bc9cfef43e94326",
+      "wordGlyphRgb": "B2B2B2",
+      "wordStrikeRgb": [
+        "B2B2B2",
+        "B2B2B2",
+        "B2B2B2"
+      ],
+      "wordUnderlineRgb": [
+        "FF0000",
+        "FF0000",
+        "FF0000"
+      ],
+      "wordVersion": "16.0"
+    },
+    {
+      "case": "glyph-guard-808081-tint",
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/glyph-guard-808081-tint.docx",
+      "sourceSha256": "e4cedc1c70470e13c4545eced82edc44f3559ce43192dba3ee1fc4ea482774e5",
+      "path": "glyph",
+      "baseRgb": "808081",
+      "themeTint": "80",
+      "themeShade": null,
+      "variant": null,
+      "expectedCssColor": null,
+      "wordGuard": true,
+      "expectedVisibleLabels": [
+        "a1b",
+        "a2b",
+        "a3b"
+      ],
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/glyph-guard-808081-tint.pdf",
+      "wordPdfSha256": "2ed5e00be498aaa45a78a2af5c939f6fdba189c1c1d0b353bb31dff5a094000b",
+      "wordGlyphRgb": "BFBFBF",
+      "wordStrikeRgb": [
+        "BFBFBF",
+        "BFBFBF",
+        "BFBFBF"
+      ],
+      "wordUnderlineRgb": [
+        "FF0000",
+        "FF0000",
+        "FF0000"
+      ],
+      "wordVersion": "16.0"
+    },
+    {
+      "case": "glyph-guard-808081-shade",
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/glyph-guard-808081-shade.docx",
+      "sourceSha256": "c1ec9e04143caf01c569fc11ee0914e3e621c2dc2ec9499956e3c7c5e681cffe",
+      "path": "glyph",
+      "baseRgb": "808081",
+      "themeTint": null,
+      "themeShade": "BF",
+      "variant": null,
+      "expectedCssColor": null,
+      "wordGuard": true,
+      "expectedVisibleLabels": [
+        "a1b",
+        "a2b",
+        "a3b"
+      ],
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/glyph-guard-808081-shade.pdf",
+      "wordPdfSha256": "3ac4df136db8f5bf23688684692457e850e37127aca5003ad8a5c7a4f015420c",
+      "wordGlyphRgb": "5F5F60",
+      "wordStrikeRgb": [
+        "5F5F60",
+        "5F5F60",
+        "5F5F60"
+      ],
+      "wordUnderlineRgb": [
+        "FF0000",
+        "FF0000",
+        "FF0000"
+      ],
+      "wordVersion": "16.0"
+    },
+    {
+      "case": "glyph-guard-4F81BD-tint",
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/glyph-guard-4F81BD-tint.docx",
+      "sourceSha256": "a086d4b0ee183e8b69c1156c81b9d7e6f2fae1f4c46229b541679b97a443b2f8",
+      "path": "glyph",
+      "baseRgb": "4F81BD",
+      "themeTint": "80",
+      "themeShade": null,
+      "variant": null,
+      "expectedCssColor": null,
+      "wordGuard": true,
+      "expectedVisibleLabels": [
+        "a1b",
+        "a2b",
+        "a3b"
+      ],
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/glyph-guard-4F81BD-tint.pdf",
+      "wordPdfSha256": "3a655f72461c47f83e31db6ca555994abfdf2d4a0560dc38eb0a3e4fbe76fb1a",
+      "wordGlyphRgb": "A6BFDD",
+      "wordStrikeRgb": [
+        "A6BFDD",
+        "A6BFDD",
+        "A6BFDD"
+      ],
+      "wordUnderlineRgb": [
+        "FF0000",
+        "FF0000",
+        "FF0000"
+      ],
+      "wordVersion": "16.0"
+    },
+    {
+      "case": "glyph-guard-4F81BD-shade",
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/glyph-guard-4F81BD-shade.docx",
+      "sourceSha256": "d4f86a0fe8931bca39802dffd534d806e867099492ff29906ba0674636b739be",
+      "path": "glyph",
+      "baseRgb": "4F81BD",
+      "themeTint": null,
+      "themeShade": "BF",
+      "variant": null,
+      "expectedCssColor": null,
+      "wordGuard": true,
+      "expectedVisibleLabels": [
+        "a1b",
+        "a2b",
+        "a3b"
+      ],
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/glyph-guard-4F81BD-shade.pdf",
+      "wordPdfSha256": "85a4b35d3ba565e306bbf3af9ecaf92209b6c9d96698a335a43136505a4e96e2",
+      "wordGlyphRgb": "365F91",
+      "wordStrikeRgb": [
+        "365F91",
+        "365F91",
+        "365F91"
+      ],
+      "wordUnderlineRgb": [
+        "FF0000",
+        "FF0000",
+        "FF0000"
+      ],
+      "wordVersion": "16.0"
+    },
+    {
+      "case": "underline-000000-tint-80",
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/underline-000000-tint-80.docx",
+      "sourceSha256": "d7dfe9f0c5e3b26a55a39ae0d38175c09db465765e925fec5dc215d57e6dcd68",
+      "path": "underline",
+      "baseRgb": "000000",
+      "themeTint": "80",
+      "themeShade": null,
+      "variant": null,
+      "expectedCssColor": "#7F7F7F",
+      "wordGuard": false,
+      "expectedVisibleLabels": [
+        "a1b",
+        "a2b",
+        "a3b"
+      ],
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/underline-000000-tint-80.pdf",
+      "wordPdfSha256": "f7c34772034e9cd7e6bf0325fd360d98a424b5db207ea9b3748c247d24b5c7ae",
+      "wordGlyphRgb": "000000",
+      "wordStrikeRgb": [
+        "000000",
+        "000000",
+        "000000"
+      ],
+      "wordUnderlineRgb": [
+        "7F7F7F",
+        "7F7F7F",
+        "7F7F7F"
+      ],
+      "wordVersion": "16.0"
+    },
+    {
+      "case": "underline-000000-shade-BF",
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/underline-000000-shade-BF.docx",
+      "sourceSha256": "a0f0a132b43c359078d671c4fa80243eff32b14cb57715877198966d2394af39",
+      "path": "underline",
+      "baseRgb": "000000",
+      "themeTint": null,
+      "themeShade": "BF",
+      "variant": null,
+      "expectedCssColor": "#000000",
+      "wordGuard": false,
+      "expectedVisibleLabels": [
+        "a1b",
+        "a2b",
+        "a3b"
+      ],
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/underline-000000-shade-BF.pdf",
+      "wordPdfSha256": "e201dd0f417752ee80c959bad00bbfd6651d3de2e10c2873c1ffc37c04630ec0",
+      "wordGlyphRgb": "000000",
+      "wordStrikeRgb": [
+        "000000",
+        "000000",
+        "000000"
+      ],
+      "wordUnderlineRgb": [
+        "000000",
+        "000000",
+        "000000"
+      ],
+      "wordVersion": "16.0"
+    },
+    {
+      "case": "underline-010101-tint-80",
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/underline-010101-tint-80.docx",
+      "sourceSha256": "937c3772a4f22437ddce1408a34ea9e0be78561a685af70d3df1112cc3ecdab0",
+      "path": "underline",
+      "baseRgb": "010101",
+      "themeTint": "80",
+      "themeShade": null,
+      "variant": null,
+      "expectedCssColor": "#7F7F7F",
+      "wordGuard": false,
+      "expectedVisibleLabels": [
+        "a1b",
+        "a2b",
+        "a3b"
+      ],
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/underline-010101-tint-80.pdf",
+      "wordPdfSha256": "ac975968cc923b0939951d5550dff3f30f23b7e4e568c49c9eac48c42486c40b",
+      "wordGlyphRgb": "000000",
+      "wordStrikeRgb": [
+        "000000",
+        "000000",
+        "000000"
+      ],
+      "wordUnderlineRgb": [
+        "7F7F7F",
+        "7F7F7F",
+        "7F7F7F"
+      ],
+      "wordVersion": "16.0"
+    },
+    {
+      "case": "underline-010101-shade-BF",
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/underline-010101-shade-BF.docx",
+      "sourceSha256": "d8ac4de5a54da6150210542025a21e7d40ac6685189faeb1e261c0a8262733c8",
+      "path": "underline",
+      "baseRgb": "010101",
+      "themeTint": null,
+      "themeShade": "BF",
+      "variant": null,
+      "expectedCssColor": "#000000",
+      "wordGuard": false,
+      "expectedVisibleLabels": [
+        "a1b",
+        "a2b",
+        "a3b"
+      ],
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/underline-010101-shade-BF.pdf",
+      "wordPdfSha256": "314c0147c710e478a11959fccaccce45a03983ff2ee184d4c7ca5bd6a5d28a76",
+      "wordGlyphRgb": "000000",
+      "wordStrikeRgb": [
+        "000000",
+        "000000",
+        "000000"
+      ],
+      "wordUnderlineRgb": [
+        "000000",
+        "000000",
+        "000000"
+      ],
+      "wordVersion": "16.0"
+    },
+    {
+      "case": "underline-7F7F7F-tint-80",
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/underline-7F7F7F-tint-80.docx",
+      "sourceSha256": "4b7744ed0ddd6cac99a917a5ad4f8cd90a185c4ce7df35903de805f787fbbb43",
+      "path": "underline",
+      "baseRgb": "7F7F7F",
+      "themeTint": "80",
+      "themeShade": null,
+      "variant": null,
+      "expectedCssColor": "#BEBEBE",
+      "wordGuard": false,
+      "expectedVisibleLabels": [
+        "a1b",
+        "a2b",
+        "a3b"
+      ],
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/underline-7F7F7F-tint-80.pdf",
+      "wordPdfSha256": "d6a4b4ff92e3724bec56959e1e29fa6cb090402817042f24582594d47a72e74b",
+      "wordGlyphRgb": "000000",
+      "wordStrikeRgb": [
+        "000000",
+        "000000",
+        "000000"
+      ],
+      "wordUnderlineRgb": [
+        "BEBEBE",
+        "BEBEBE",
+        "BEBEBE"
+      ],
+      "wordVersion": "16.0"
+    },
+    {
+      "case": "underline-7F7F7F-shade-BF",
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/underline-7F7F7F-shade-BF.docx",
+      "sourceSha256": "1439123e5b4a40241963e081eb3aa00df9e297e7c555bbd2a44b030e31af2c1e",
+      "path": "underline",
+      "baseRgb": "7F7F7F",
+      "themeTint": null,
+      "themeShade": "BF",
+      "variant": null,
+      "expectedCssColor": "#5F5F5F",
+      "wordGuard": false,
+      "expectedVisibleLabels": [
+        "a1b",
+        "a2b",
+        "a3b"
+      ],
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/underline-7F7F7F-shade-BF.pdf",
+      "wordPdfSha256": "3800ff18834e61a0714d0438ce0c35ad6f2864fac2f7a86449529eadc9625d2b",
+      "wordGlyphRgb": "000000",
+      "wordStrikeRgb": [
+        "000000",
+        "000000",
+        "000000"
+      ],
+      "wordUnderlineRgb": [
+        "5F5F5F",
+        "5F5F5F",
+        "5F5F5F"
+      ],
+      "wordVersion": "16.0"
+    },
+    {
+      "case": "underline-808080-tint-80",
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/underline-808080-tint-80.docx",
+      "sourceSha256": "9b22e3a6336c48c8fe44f4a62e0859c50620fe97067877ec7f3e69cfb1906846",
+      "path": "underline",
+      "baseRgb": "808080",
+      "themeTint": "80",
+      "themeShade": null,
+      "variant": null,
+      "expectedCssColor": "#BFBFBF",
+      "wordGuard": false,
+      "expectedVisibleLabels": [
+        "a1b",
+        "a2b",
+        "a3b"
+      ],
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/underline-808080-tint-80.pdf",
+      "wordPdfSha256": "8aee2eb5706d335e006204df7ab173b77cebf78e4010f6d65dbb8795243cfe6f",
+      "wordGlyphRgb": "000000",
+      "wordStrikeRgb": [
+        "000000",
+        "000000",
+        "000000"
+      ],
+      "wordUnderlineRgb": [
+        "BFBFBF",
+        "BFBFBF",
+        "BFBFBF"
+      ],
+      "wordVersion": "16.0"
+    },
+    {
+      "case": "underline-808080-shade-BF",
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/underline-808080-shade-BF.docx",
+      "sourceSha256": "4b257eac511e5ba66c4235d35e883c557a029d3666ac861673bb9389201de8f0",
+      "path": "underline",
+      "baseRgb": "808080",
+      "themeTint": null,
+      "themeShade": "BF",
+      "variant": null,
+      "expectedCssColor": "#5F5F5F",
+      "wordGuard": false,
+      "expectedVisibleLabels": [
+        "a1b",
+        "a2b",
+        "a3b"
+      ],
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/underline-808080-shade-BF.pdf",
+      "wordPdfSha256": "5e733f2462af99b3cfe9ac4a6e8bbdc10d1374fa6bc7680f5e69a56f9fbfdb36",
+      "wordGlyphRgb": "000000",
+      "wordStrikeRgb": [
+        "000000",
+        "000000",
+        "000000"
+      ],
+      "wordUnderlineRgb": [
+        "5F5F5F",
+        "5F5F5F",
+        "5F5F5F"
+      ],
+      "wordVersion": "16.0"
+    },
+    {
+      "case": "underline-FEFEFE-tint-80",
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/underline-FEFEFE-tint-80.docx",
+      "sourceSha256": "fc361ac8dd1263fb3eab331d7b50cbf000cc5389bd9c192275358037c6940603",
+      "path": "underline",
+      "baseRgb": "FEFEFE",
+      "themeTint": "80",
+      "themeShade": null,
+      "variant": null,
+      "expectedCssColor": "#FEFEFE",
+      "wordGuard": false,
+      "expectedVisibleLabels": [
+        "a1b",
+        "a2b",
+        "a3b"
+      ],
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/underline-FEFEFE-tint-80.pdf",
+      "wordPdfSha256": "6f3b9812884d048b7c82caaea939b43015eefa2a869288900f84d2e2206105a4",
+      "wordGlyphRgb": "000000",
+      "wordStrikeRgb": [
+        "000000",
+        "000000",
+        "000000"
+      ],
+      "wordUnderlineRgb": [
+        "FEFEFE",
+        "FEFEFE",
+        "FEFEFE"
+      ],
+      "wordVersion": "16.0"
+    },
+    {
+      "case": "underline-FEFEFE-shade-BF",
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/underline-FEFEFE-shade-BF.docx",
+      "sourceSha256": "449d7ce0c067546764e8ae69311af56c4d97e390e4d32669fcfaedb67c7a9ed1",
+      "path": "underline",
+      "baseRgb": "FEFEFE",
+      "themeTint": null,
+      "themeShade": "BF",
+      "variant": null,
+      "expectedCssColor": "#BEBEBE",
+      "wordGuard": false,
+      "expectedVisibleLabels": [
+        "a1b",
+        "a2b",
+        "a3b"
+      ],
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/underline-FEFEFE-shade-BF.pdf",
+      "wordPdfSha256": "e10a7bcdbe7ca46fb97cc279c762ec3b0793d740db56c2779552035ca557af50",
+      "wordGlyphRgb": "000000",
+      "wordStrikeRgb": [
+        "000000",
+        "000000",
+        "000000"
+      ],
+      "wordUnderlineRgb": [
+        "BEBEBE",
+        "BEBEBE",
+        "BEBEBE"
+      ],
+      "wordVersion": "16.0"
+    },
+    {
+      "case": "underline-FFFFFF-tint-80",
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/underline-FFFFFF-tint-80.docx",
+      "sourceSha256": "128353acb5a19aaaa34e6e0b46c23c8160f225b7b0502b57ae330a82a0dbee0b",
+      "path": "underline",
+      "baseRgb": "FFFFFF",
+      "themeTint": "80",
+      "themeShade": null,
+      "variant": null,
+      "expectedCssColor": "#FFFFFF",
+      "wordGuard": false,
+      "expectedVisibleLabels": [
+        "a1b",
+        "a2b",
+        "a3b"
+      ],
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/underline-FFFFFF-tint-80.pdf",
+      "wordPdfSha256": "c6476567d90163e3c20f80ae1cd53c7105a388cb752c1da433c37073a9c5f525",
+      "wordGlyphRgb": "000000",
+      "wordStrikeRgb": [
+        "000000",
+        "000000",
+        "000000"
+      ],
+      "wordUnderlineRgb": [
+        "FFFFFF",
+        "FFFFFF",
+        "FFFFFF"
+      ],
+      "wordVersion": "16.0"
+    },
+    {
+      "case": "underline-FFFFFF-shade-BF",
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/underline-FFFFFF-shade-BF.docx",
+      "sourceSha256": "6241e7a97c762fba38273aa7e0fbea60a0f77be073bf2f080177de086c965f0f",
+      "path": "underline",
+      "baseRgb": "FFFFFF",
+      "themeTint": null,
+      "themeShade": "BF",
+      "variant": null,
+      "expectedCssColor": "#BFBFBF",
+      "wordGuard": false,
+      "expectedVisibleLabels": [
+        "a1b",
+        "a2b",
+        "a3b"
+      ],
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/underline-FFFFFF-shade-BF.pdf",
+      "wordPdfSha256": "53119fbf844c12d8402880741aaf7321d1a8b25b59adf3285f2b9de9090cb7ba",
+      "wordGlyphRgb": "000000",
+      "wordStrikeRgb": [
+        "000000",
+        "000000",
+        "000000"
+      ],
+      "wordUnderlineRgb": [
+        "BFBFBF",
+        "BFBFBF",
+        "BFBFBF"
+      ],
+      "wordVersion": "16.0"
+    },
+    {
+      "case": "underline-boundary-tint-01",
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/underline-boundary-tint-01.docx",
+      "sourceSha256": "e0f663e6eadc4e49841da21780b5e5c30728d6ef9dd49f1d164010f87c0fe222",
+      "path": "underline",
+      "baseRgb": "808080",
+      "themeTint": "01",
+      "themeShade": null,
+      "variant": null,
+      "expectedCssColor": "#FEFEFE",
+      "wordGuard": false,
+      "expectedVisibleLabels": [
+        "a1b",
+        "a2b",
+        "a3b"
+      ],
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/underline-boundary-tint-01.pdf",
+      "wordPdfSha256": "1d359f0ba05226ac5427d56188f1f751810149662cdc4d6ab5dc361a4494373f",
+      "wordGlyphRgb": "000000",
+      "wordStrikeRgb": [
+        "000000",
+        "000000",
+        "000000"
+      ],
+      "wordUnderlineRgb": [
+        "FEFEFE",
+        "FEFEFE",
+        "FEFEFE"
+      ],
+      "wordVersion": "16.0"
+    },
+    {
+      "case": "underline-boundary-tint-FE",
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/underline-boundary-tint-FE.docx",
+      "sourceSha256": "7f72debabedd01425d6f96cc23765a49374130a71293d18df79c6dbb3a42c4f5",
+      "path": "underline",
+      "baseRgb": "808080",
+      "themeTint": "FE",
+      "themeShade": null,
+      "variant": null,
+      "expectedCssColor": "#808080",
+      "wordGuard": false,
+      "expectedVisibleLabels": [
+        "a1b",
+        "a2b",
+        "a3b"
+      ],
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/underline-boundary-tint-FE.pdf",
+      "wordPdfSha256": "e5b2a516fd8bc5973fc1a1dfe0d7220d96f7f9aa6f11cd972829ece1f1d463b8",
+      "wordGlyphRgb": "000000",
+      "wordStrikeRgb": [
+        "000000",
+        "000000",
+        "000000"
+      ],
+      "wordUnderlineRgb": [
+        "808080",
+        "808080",
+        "808080"
+      ],
+      "wordVersion": "16.0"
+    },
+    {
+      "case": "underline-boundary-shade-01",
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/underline-boundary-shade-01.docx",
+      "sourceSha256": "2b993b1e92fe6a7ccb9c3c410356fb18b396ade37ea003653b1b8923d7b8a48a",
+      "path": "underline",
+      "baseRgb": "808080",
+      "themeTint": null,
+      "themeShade": "01",
+      "variant": null,
+      "expectedCssColor": "#000000",
+      "wordGuard": false,
+      "expectedVisibleLabels": [
+        "a1b",
+        "a2b",
+        "a3b"
+      ],
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/underline-boundary-shade-01.pdf",
+      "wordPdfSha256": "1472afe17abdab0ac3af9c50255a94b4e607f0b00453b7cc7ff18d97b22632bd",
+      "wordGlyphRgb": "000000",
+      "wordStrikeRgb": [
+        "000000",
+        "000000",
+        "000000"
+      ],
+      "wordUnderlineRgb": [
+        "000000",
+        "000000",
+        "000000"
+      ],
+      "wordVersion": "16.0"
+    },
+    {
+      "case": "underline-boundary-shade-FE",
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/underline-boundary-shade-FE.docx",
+      "sourceSha256": "3a70c5ad3a8dc871ea7016909b1c38a4d1e94971dd9210c74b4fcdf237fc8dd8",
+      "path": "underline",
+      "baseRgb": "808080",
+      "themeTint": null,
+      "themeShade": "FE",
+      "variant": null,
+      "expectedCssColor": "#7F7F7F",
+      "wordGuard": false,
+      "expectedVisibleLabels": [
+        "a1b",
+        "a2b",
+        "a3b"
+      ],
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/underline-boundary-shade-FE.pdf",
+      "wordPdfSha256": "feff1b1b64885fd9f422cce70b9d0af87aeb412d012815584c87d68eb696ad23",
+      "wordGlyphRgb": "000000",
+      "wordStrikeRgb": [
+        "000000",
+        "000000",
+        "000000"
+      ],
+      "wordUnderlineRgb": [
+        "7F7F7F",
+        "7F7F7F",
+        "7F7F7F"
+      ],
+      "wordVersion": "16.0"
+    },
+    {
+      "case": "underline-both-80-00",
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/underline-both-80-00.docx",
+      "sourceSha256": "a23ef22ac00138eb49c11e45380ac364146c5fed093c27626505c6b136b0280d",
+      "path": "underline",
+      "baseRgb": "808080",
+      "themeTint": "80",
+      "themeShade": "00",
+      "variant": null,
+      "expectedCssColor": "#BFBFBF",
+      "wordGuard": false,
+      "expectedVisibleLabels": [
+        "a1b",
+        "a2b",
+        "a3b"
+      ],
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/underline-both-80-00.pdf",
+      "wordPdfSha256": "5b3c302d247e47dab9943373ed3fe3b60841f3baed9dfa75be76a4783c4eff04",
+      "wordGlyphRgb": "000000",
+      "wordStrikeRgb": [
+        "000000",
+        "000000",
+        "000000"
+      ],
+      "wordUnderlineRgb": [
+        "BFBFBF",
+        "BFBFBF",
+        "BFBFBF"
+      ],
+      "wordVersion": "16.0"
+    },
+    {
+      "case": "underline-both-FF-80",
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/underline-both-FF-80.docx",
+      "sourceSha256": "08b8261306b4544c544c016d5a2885959f528d49473aae125bc82ba4384ae06b",
+      "path": "underline",
+      "baseRgb": "808080",
+      "themeTint": "FF",
+      "themeShade": "80",
+      "variant": null,
+      "expectedCssColor": "#404040",
+      "wordGuard": false,
+      "expectedVisibleLabels": [
+        "a1b",
+        "a2b",
+        "a3b"
+      ],
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/underline-both-FF-80.pdf",
+      "wordPdfSha256": "424f2b9ea0af50490fd262854ac69166c182f1782e6efadea0138fffad0e4ca2",
+      "wordGlyphRgb": "000000",
+      "wordStrikeRgb": [
+        "000000",
+        "000000",
+        "000000"
+      ],
+      "wordUnderlineRgb": [
+        "404040",
+        "404040",
+        "404040"
+      ],
+      "wordVersion": "16.0"
+    },
+    {
+      "case": "underline-both-00-80",
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/underline-both-00-80.docx",
+      "sourceSha256": "ed1a5fd365d66a2e6ec41944cd947cc10972db5bf8d883d56dceaf479ffb7335",
+      "path": "underline",
+      "baseRgb": "808080",
+      "themeTint": "00",
+      "themeShade": "80",
+      "variant": null,
+      "expectedCssColor": "#FFFFFF",
+      "wordGuard": false,
+      "expectedVisibleLabels": [
+        "a1b",
+        "a2b",
+        "a3b"
+      ],
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/underline-both-00-80.pdf",
+      "wordPdfSha256": "29b55dc58edeef875ae4bdb61863a955de4122554b0ae87e4ec9035a0a0a9607",
+      "wordGlyphRgb": "000000",
+      "wordStrikeRgb": [
+        "000000",
+        "000000",
+        "000000"
+      ],
+      "wordUnderlineRgb": [
+        "FFFFFF",
+        "FFFFFF",
+        "FFFFFF"
+      ],
+      "wordVersion": "16.0"
+    },
+    {
+      "case": "underline-both-FF-FF",
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/underline-both-FF-FF.docx",
+      "sourceSha256": "8badd95a0a5eccc9c35e4c895c3b9beb97b591dc3540225152201cef3dddaa5a",
+      "path": "underline",
+      "baseRgb": "808080",
+      "themeTint": "FF",
+      "themeShade": "FF",
+      "variant": null,
+      "expectedCssColor": "#808080",
+      "wordGuard": false,
+      "expectedVisibleLabels": [
+        "a1b",
+        "a2b",
+        "a3b"
+      ],
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/underline-both-FF-FF.pdf",
+      "wordPdfSha256": "104bc8b12561c502ca18fddfd0f6ae93636b67c31e37dc0330ef4f374186f66b",
+      "wordGlyphRgb": "000000",
+      "wordStrikeRgb": [
+        "000000",
+        "000000",
+        "000000"
+      ],
+      "wordUnderlineRgb": [
+        "808080",
+        "808080",
+        "808080"
+      ],
+      "wordVersion": "16.0"
+    },
+    {
+      "case": "underline-map-chain",
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/underline-map-chain.docx",
+      "sourceSha256": "d6940a3f26914791910a78c7d162fcdc9d5dbcc8e038aae259802dc9083235da",
+      "path": "underline",
+      "baseRgb": "808080",
+      "themeTint": "99",
+      "themeShade": null,
+      "variant": "map-chain",
+      "expectedCssColor": "#B2B2B2",
+      "wordGuard": false,
+      "expectedVisibleLabels": [
+        "a1b",
+        "a2b",
+        "a3b"
+      ],
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/underline-map-chain.pdf",
+      "wordPdfSha256": "e60264d3abae0e5e0541798745a1696d821b6cd536528dc574b0308fa4f41cdc",
+      "wordGlyphRgb": "000000",
+      "wordStrikeRgb": [
+        "000000",
+        "000000",
+        "000000"
+      ],
+      "wordUnderlineRgb": [
+        "B2B2B2",
+        "B2B2B2",
+        "B2B2B2"
+      ],
+      "wordVersion": "16.0"
+    },
+    {
+      "case": "underline-map-cycle",
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/underline-map-cycle.docx",
+      "sourceSha256": "3a6c5f5b2787ca6b05342144b4f34baa8e78ac9cdc770155bfcc521ead6241fb",
+      "path": "underline",
+      "baseRgb": "808080",
+      "themeTint": "99",
+      "themeShade": null,
+      "variant": "map-cycle",
+      "expectedCssColor": "#B2B2B2",
+      "wordGuard": false,
+      "expectedVisibleLabels": [
+        "a1b",
+        "a2b",
+        "a3b"
+      ],
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/underline-map-cycle.pdf",
+      "wordPdfSha256": "9db999eb121a9e377e82c0f20dd68350d8f8de7c1917670ca3951bc78830a26f",
+      "wordGlyphRgb": "000000",
+      "wordStrikeRgb": [
+        "000000",
+        "000000",
+        "000000"
+      ],
+      "wordUnderlineRgb": [
+        "B2B2B2",
+        "B2B2B2",
+        "B2B2B2"
+      ],
+      "wordVersion": "16.0"
+    },
+    {
+      "case": "underline-system",
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/underline-system.docx",
+      "sourceSha256": "ca30271f0f429bbd54765215266caf1c8c10be9d8e508935891e42d2eec86573",
+      "path": "underline",
+      "baseRgb": "808080",
+      "themeTint": "99",
+      "themeShade": null,
+      "variant": "system",
+      "expectedCssColor": null,
+      "wordGuard": true,
+      "expectedVisibleLabels": [
+        "a1b",
+        "a2b",
+        "a3b"
+      ],
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/underline-system.pdf",
+      "wordPdfSha256": "bce21b62af9d85d257321311206744769bfdee01b137bcbe91dfbacb742200cd",
+      "wordGlyphRgb": "000000",
+      "wordStrikeRgb": [
+        "000000",
+        "000000",
+        "000000"
+      ],
+      "wordUnderlineRgb": [
+        "666666",
+        "666666",
+        "666666"
+      ],
+      "wordVersion": "16.0"
+    },
+    {
+      "case": "underline-cache-near",
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/underline-cache-near.docx",
+      "sourceSha256": "474d7b2bd051b6e9c38630c7444d74b0daca783ddafcbfbbd5e9c971e4c390a0",
+      "path": "underline",
+      "baseRgb": "808080",
+      "themeTint": "99",
+      "themeShade": null,
+      "variant": "cache-near",
+      "expectedCssColor": "#B2B2B2",
+      "wordGuard": false,
+      "expectedVisibleLabels": [
+        "a1b",
+        "a2b",
+        "a3b"
+      ],
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/underline-cache-near.pdf",
+      "wordPdfSha256": "c919acfa068e67e55bc200589132c06ed94f564f31ec78e28bd5b4a2036feb06",
+      "wordGlyphRgb": "000000",
+      "wordStrikeRgb": [
+        "000000",
+        "000000",
+        "000000"
+      ],
+      "wordUnderlineRgb": [
+        "B2B2B2",
+        "B2B2B2",
+        "B2B2B2"
+      ],
+      "wordVersion": "16.0"
+    },
+    {
+      "case": "underline-guard-808081-tint",
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/underline-guard-808081-tint.docx",
+      "sourceSha256": "dde234f9e96d1745289859aee09e863500cdd01fd32544ee01f860db0869fce3",
+      "path": "underline",
+      "baseRgb": "808081",
+      "themeTint": "80",
+      "themeShade": null,
+      "variant": null,
+      "expectedCssColor": null,
+      "wordGuard": true,
+      "expectedVisibleLabels": [
+        "a1b",
+        "a2b",
+        "a3b"
+      ],
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/underline-guard-808081-tint.pdf",
+      "wordPdfSha256": "312bd7f3004575699ba713b1ba76a92e9effdfc151c1cb5dfb1f5aa9349729ee",
+      "wordGlyphRgb": "000000",
+      "wordStrikeRgb": [
+        "000000",
+        "000000",
+        "000000"
+      ],
+      "wordUnderlineRgb": [
+        "BFBFBF",
+        "BFBFBF",
+        "BFBFBF"
+      ],
+      "wordVersion": "16.0"
+    },
+    {
+      "case": "underline-guard-808081-shade",
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/underline-guard-808081-shade.docx",
+      "sourceSha256": "417a5e7236f32e48fda8e555b31e275c135d1d1a85a42a45f32f86c1a57502d0",
+      "path": "underline",
+      "baseRgb": "808081",
+      "themeTint": null,
+      "themeShade": "BF",
+      "variant": null,
+      "expectedCssColor": null,
+      "wordGuard": true,
+      "expectedVisibleLabels": [
+        "a1b",
+        "a2b",
+        "a3b"
+      ],
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/underline-guard-808081-shade.pdf",
+      "wordPdfSha256": "3e9f1a3c8c79145edc48d1548b166739fa80ff10db0644c42663ef0093167785",
+      "wordGlyphRgb": "000000",
+      "wordStrikeRgb": [
+        "000000",
+        "000000",
+        "000000"
+      ],
+      "wordUnderlineRgb": [
+        "5F5F60",
+        "5F5F60",
+        "5F5F60"
+      ],
+      "wordVersion": "16.0"
+    },
+    {
+      "case": "underline-guard-4F81BD-tint",
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/underline-guard-4F81BD-tint.docx",
+      "sourceSha256": "491872f2b0c480ee7d0da09fc3c982fb54fa95fa2704f9c4c29a41950f4a3f99",
+      "path": "underline",
+      "baseRgb": "4F81BD",
+      "themeTint": "80",
+      "themeShade": null,
+      "variant": null,
+      "expectedCssColor": null,
+      "wordGuard": true,
+      "expectedVisibleLabels": [
+        "a1b",
+        "a2b",
+        "a3b"
+      ],
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/underline-guard-4F81BD-tint.pdf",
+      "wordPdfSha256": "42ead9590eb18beb907119572992fac0fd89da8b7a14eb3bf58bb5c05e5962f9",
+      "wordGlyphRgb": "000000",
+      "wordStrikeRgb": [
+        "000000",
+        "000000",
+        "000000"
+      ],
+      "wordUnderlineRgb": [
+        "A6BFDD",
+        "A6BFDD",
+        "A6BFDD"
+      ],
+      "wordVersion": "16.0"
+    },
+    {
+      "case": "underline-guard-4F81BD-shade",
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/underline-guard-4F81BD-shade.docx",
+      "sourceSha256": "b8366fa5e7049ce376c35dfb0a3bd90c86bd1209a953363a19ac67127a5e6641",
+      "path": "underline",
+      "baseRgb": "4F81BD",
+      "themeTint": null,
+      "themeShade": "BF",
+      "variant": null,
+      "expectedCssColor": null,
+      "wordGuard": true,
+      "expectedVisibleLabels": [
+        "a1b",
+        "a2b",
+        "a3b"
+      ],
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/underline-guard-4F81BD-shade.pdf",
+      "wordPdfSha256": "c3c136be99d82483289adc9d210e3ee297ba51997b4be77b6b2adaf0b9c742b4",
+      "wordGlyphRgb": "000000",
+      "wordStrikeRgb": [
+        "000000",
+        "000000",
+        "000000"
+      ],
+      "wordUnderlineRgb": [
+        "365F91",
+        "365F91",
+        "365F91"
+      ],
+      "wordVersion": "16.0"
+    },
+    {
+      "case": "glyph-style",
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/glyph-style.docx",
+      "sourceSha256": "5cf0bbb5523b623f46d34838f5092e5cd56247747ee26b7cb6b00739cd80e617",
+      "path": "glyph",
+      "baseRgb": "808080",
+      "themeTint": "99",
+      "themeShade": null,
+      "variant": "style",
+      "expectedCssColor": "#B2B2B2",
+      "wordGuard": false,
+      "expectedVisibleLabels": [
+        "a1b",
+        "a2b",
+        "a3b"
+      ],
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/glyph-style.pdf",
+      "wordPdfSha256": "e8b1d52f30b451556f4bcf1c79d565406836c4c4c9c77cb7083905fe7b2485bb",
+      "wordGlyphRgb": "B2B2B2",
+      "wordStrikeRgb": [
+        "B2B2B2",
+        "B2B2B2",
+        "B2B2B2"
+      ],
+      "wordUnderlineRgb": [
+        "FF0000",
+        "FF0000",
+        "FF0000"
+      ],
+      "wordVersion": "16.0"
+    },
+    {
+      "case": "glyph-defaults",
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/glyph-defaults.docx",
+      "sourceSha256": "29e43e696064438b23a34e02992593cb18963df98cb7ca4a37abb2a74aead0aa",
+      "path": "glyph",
+      "baseRgb": "808080",
+      "themeTint": "99",
+      "themeShade": null,
+      "variant": "defaults",
+      "expectedCssColor": "#B2B2B2",
+      "wordGuard": false,
+      "expectedVisibleLabels": [
+        "a1b",
+        "a2b",
+        "a3b"
+      ],
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/glyph-defaults.pdf",
+      "wordPdfSha256": "9b53bd3cac0c8e60cb45030aa0afb3957acc936aff4b64f7bc9263ba488a76d8",
+      "wordGlyphRgb": "B2B2B2",
+      "wordStrikeRgb": [
+        "B2B2B2",
+        "B2B2B2",
+        "B2B2B2"
+      ],
+      "wordUnderlineRgb": [
+        "FF0000",
+        "FF0000",
+        "FF0000"
+      ],
+      "wordVersion": "16.0"
+    }
+  ]
+}
