@@ -46,3 +46,8 @@ cases, fixing 21 visible mismatches; both guards preserve earlier paint.
 
 All 1,117 prior rich HTML controls remain unchanged, as does the local-only
 plain Markdown sequence/hash. No private input or content is submitted.
+
+Primary/secondary hue modifier cases promoted in HtmlMarkerPrimaryThemeModifiers
+now match their retained Word captures. Source/PDF bytes are unchanged. Earlier
+CLI/browser output and guard totals here are historical for those cases. Other
+mixed-hue/system-color intermediates retain their prior scope.

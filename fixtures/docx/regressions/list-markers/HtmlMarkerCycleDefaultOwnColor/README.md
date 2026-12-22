@@ -68,3 +68,8 @@ other repair boundaries remain unchanged.
 Document-default tail expectations promoted by HtmlMarkerNormalDocDefaultTailColor.
 Retained Word captures remain authoritative; earlier export/browser evidence
 for those promoted cases is historical.
+
+Primary/secondary hue modifier cases promoted in HtmlMarkerPrimaryThemeModifiers
+now match their retained Word captures. Source/PDF bytes are unchanged. Earlier
+CLI/browser output and guard totals here are historical for those cases. Other
+mixed-hue/system-color intermediates retain their prior scope.

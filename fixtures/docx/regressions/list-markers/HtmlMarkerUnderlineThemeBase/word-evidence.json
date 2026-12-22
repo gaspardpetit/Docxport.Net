@@ -31873,7 +31873,7 @@
       "case": "decimal-single-tint-guard",
       "underlineStyle": "single",
       "modifierGuard": true,
-      "expectedCssColor": null,
+      "expectedCssColor": "#7FFF7F",
       "expectedWordColor": "7FFF7F",
       "expectedStrikeLines": 1,
       "expectedVisibleLabels": [
@@ -32145,13 +32145,14 @@
           ],
           "matchesWordUnderlineHue": false
         }
-      }
+      },
+      "evidenceStatus": "Primary/secondary hue modifier now matches retained Word capture; prior CLI/browser output and guard totals are historical. See HtmlMarkerPrimaryThemeModifiers."
     },
     {
       "case": "decimal-single-shade-guard",
       "underlineStyle": "single",
       "modifierGuard": true,
-      "expectedCssColor": null,
+      "expectedCssColor": "#008000",
       "expectedWordColor": "008000",
       "expectedStrikeLines": 1,
       "expectedVisibleLabels": [
@@ -32423,7 +32424,8 @@
           ],
           "matchesWordUnderlineHue": false
         }
-      }
+      },
+      "evidenceStatus": "Primary/secondary hue modifier now matches retained Word capture; prior CLI/browser output and guard totals are historical. See HtmlMarkerPrimaryThemeModifiers."
     },
     {
       "case": "decimal-single-map-chain",

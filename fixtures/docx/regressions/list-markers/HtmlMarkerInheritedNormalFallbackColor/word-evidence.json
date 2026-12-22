@@ -2363,8 +2363,8 @@
       "case": "theme-intermediate-guard",
       "source": "fixtures/docx/regressions/list-markers/HtmlMarkerInheritedNormalFallbackColor/source/theme-intermediate-guard.docx",
       "sourceSha256": "941e08de19e58c7a056bbd478b98c0d9bb4fe51b612a2640cf187b789f3bf99d",
-      "expectedCssColor": null,
-      "wordGuard": true,
+      "expectedCssColor": "#7FFF7F",
+      "wordGuard": false,
       "wordCompatibleStyleMark": false,
       "expectedVisibleLabels": [
         "a1b",
@@ -2488,7 +2488,8 @@
             ]
           }
         }
-      }
+      },
+      "evidenceStatus": "Primary/secondary hue modifier now matches retained Word capture; prior CLI/browser output and guard totals are historical. See HtmlMarkerPrimaryThemeModifiers."
     },
     {
       "case": "flag-off",

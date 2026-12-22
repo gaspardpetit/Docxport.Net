@@ -4363,8 +4363,8 @@
       "case": "intermediate-theme-guard",
       "source": "fixtures/docx/regressions/list-markers/HtmlMarkerImplicitNormalCycleColor/source/intermediate-theme-guard.docx",
       "sourceSha256": "4aaac7061e2cccf70f8ab12892df7d17a70f126b15ac33e8d14a38ac9b5f4165",
-      "expectedCssColor": null,
-      "wordGuard": true,
+      "expectedCssColor": "#7FFF7F",
+      "wordGuard": false,
       "wordCompatibleStyleMark": false,
       "emptyId": false,
       "expectedVisibleLabels": [
@@ -4489,7 +4489,8 @@
             ]
           }
         }
-      }
+      },
+      "evidenceStatus": "Primary/secondary hue modifier now matches retained Word capture; prior CLI/browser output and guard totals are historical. See HtmlMarkerPrimaryThemeModifiers."
     },
     {
       "case": "normal-id-collision-guard",

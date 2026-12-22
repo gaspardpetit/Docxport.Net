@@ -45,3 +45,8 @@ The later HtmlMarkerSplitColor group supersedes shared-paint history guards
 for shared paragraphs whose marker identities and direct numbering snapshots
 match. Its supplemental manifest reuses the original Word PDFs by hash and
 records new per-view split comparisons. Historical captures above are retained.
+
+Primary/secondary hue modifier cases promoted in HtmlMarkerPrimaryThemeModifiers
+now match their retained Word captures. Source/PDF bytes are unchanged. Earlier
+CLI/browser output and guard totals here are historical for those cases. Other
+mixed-hue/system-color intermediates retain their prior scope.
