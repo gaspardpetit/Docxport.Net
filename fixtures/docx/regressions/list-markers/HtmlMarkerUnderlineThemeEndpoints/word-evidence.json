@@ -6,7 +6,7 @@
       "modifier": "tint",
       "amount": "80",
       "baseColor": "00FF00",
-      "expectedCssColor": null,
+      "expectedCssColor": "#7FFF7F",
       "expectedWordColor": "7FFF7F",
       "expectedStrikeLines": 1,
       "expectedVisibleLabels": [
@@ -312,7 +312,8 @@
           ],
           "matchesWordUnderlineHue": false
         }
-      }
+      },
+      "evidenceStatus": "Primary/secondary hue modifier now matches retained Word capture; prior CLI/browser output and guard totals are historical. See HtmlMarkerPrimaryThemeModifiers."
     },
     {
       "case": "decimal-single-single-shade",
@@ -320,7 +321,7 @@
       "modifier": "shade",
       "amount": "80",
       "baseColor": "00FF00",
-      "expectedCssColor": null,
+      "expectedCssColor": "#008000",
       "expectedWordColor": "008000",
       "expectedStrikeLines": 1,
       "expectedVisibleLabels": [
@@ -626,7 +627,8 @@
           ],
           "matchesWordUnderlineHue": false
         }
-      }
+      },
+      "evidenceStatus": "Primary/secondary hue modifier now matches retained Word capture; prior CLI/browser output and guard totals are historical. See HtmlMarkerPrimaryThemeModifiers."
     },
     {
       "case": "decimal-single-tint-00",
@@ -1576,7 +1578,7 @@
       "modifier": "tint",
       "amount": "80",
       "baseColor": "00FF00",
-      "expectedCssColor": null,
+      "expectedCssColor": "#7FFF7F",
       "expectedWordColor": "7FFF7F",
       "expectedStrikeLines": 1,
       "expectedVisibleLabels": [
@@ -1882,7 +1884,8 @@
           ],
           "matchesWordUnderlineHue": false
         }
-      }
+      },
+      "evidenceStatus": "Primary/secondary hue modifier now matches retained Word capture; prior CLI/browser output and guard totals are historical. See HtmlMarkerPrimaryThemeModifiers."
     },
     {
       "case": "decimal-single-shade-00",
@@ -2832,7 +2835,7 @@
       "modifier": "shade",
       "amount": "80",
       "baseColor": "00FF00",
-      "expectedCssColor": null,
+      "expectedCssColor": "#BFFFBF",
       "expectedWordColor": "BFFFBF",
       "expectedStrikeLines": 1,
       "expectedVisibleLabels": [
@@ -3138,7 +3141,8 @@
           ],
           "matchesWordUnderlineHue": false
         }
-      }
+      },
+      "evidenceStatus": "Primary/secondary hue modifier now matches retained Word capture; prior CLI/browser output and guard totals are historical. See HtmlMarkerPrimaryThemeModifiers."
     },
     {
       "case": "decimal-single-tint-123456-FF",

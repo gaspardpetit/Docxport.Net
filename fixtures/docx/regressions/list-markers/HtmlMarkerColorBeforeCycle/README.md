@@ -61,3 +61,8 @@ guard using retained Word evidence: the marker uses unbased Normal's own red,
 not the deeper purple. Current comparisons are in the new group; counts and
 export/browser records above remain historical. Alternate cycle orders and
 general default/cycle repair remain outside that follow-up.
+
+Primary/secondary hue modifier cases promoted in HtmlMarkerPrimaryThemeModifiers
+now match their retained Word captures. Source/PDF bytes are unchanged. Earlier
+CLI/browser output and guard totals here are historical for those cases. Other
+mixed-hue/system-color intermediates retain their prior scope.

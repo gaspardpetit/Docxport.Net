@@ -29535,9 +29535,9 @@
     {
       "case": "mark-intermediate-guard",
       "underlineStyle": "single",
-      "themeGuard": true,
+      "themeGuard": false,
       "expectColorChange": false,
-      "expectedCssColor": null,
+      "expectedCssColor": "#7FFF7F",
       "expectedWordGlyphColor": "7FFF7F",
       "expectedWordBodyColor": "000000",
       "expectedWordUnderlineColor": "FF0000",
@@ -29815,7 +29815,8 @@
           "matchesWordGlyphColor": false,
           "matchesWordUnderlineHue": true
         }
-      }
+      },
+      "evidenceStatus": "Primary/secondary hue modifier now matches retained Word capture; prior CLI/browser output and guard totals are historical. See HtmlMarkerPrimaryThemeModifiers."
     },
     {
       "case": "mark-blue-body-red",
@@ -31530,9 +31531,9 @@
     {
       "case": "precedence-level-modifier",
       "underlineStyle": "single",
-      "themeGuard": true,
+      "themeGuard": false,
       "expectColorChange": false,
-      "expectedCssColor": null,
+      "expectedCssColor": "#7FFF7F",
       "expectedWordGlyphColor": "7FFF7F",
       "expectedWordBodyColor": "000000",
       "expectedWordUnderlineColor": "FF0000",
@@ -31810,7 +31811,8 @@
           "matchesWordGlyphColor": false,
           "matchesWordUnderlineHue": true
         }
-      }
+      },
+      "evidenceStatus": "Primary/secondary hue modifier now matches retained Word capture; prior CLI/browser output and guard totals are historical. See HtmlMarkerPrimaryThemeModifiers."
     },
     {
       "case": "precedence-level-blue",

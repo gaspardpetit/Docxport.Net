@@ -61,3 +61,8 @@ for those promoted cases is historical.
 Normal-interior expectations promoted by HtmlMarkerNormalCyclicDefaultColor.
 Retained Word captures remain authoritative; earlier export/browser evidence
 for that case is historical.
+
+Primary/secondary hue modifier cases promoted in HtmlMarkerPrimaryThemeModifiers
+now match their retained Word captures. Source/PDF bytes are unchanged. Earlier
+CLI/browser output and guard totals here are historical for those cases. Other
+mixed-hue/system-color intermediates retain their prior scope.

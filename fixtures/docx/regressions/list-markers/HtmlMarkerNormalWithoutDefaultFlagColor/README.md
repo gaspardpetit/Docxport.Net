@@ -61,3 +61,8 @@ using retained Word evidence: named Normal inherits purple from its acyclic
 ancestry. Current comparisons are in the new group; counts and export/browser
 records above remain historical. Cyclic ancestry and identity-conflict paint
 remain guarded.
+
+Primary/secondary hue modifier cases promoted in HtmlMarkerPrimaryThemeModifiers
+now match their retained Word captures. Source/PDF bytes are unchanged. Earlier
+CLI/browser output and guard totals here are historical for those cases. Other
+mixed-hue/system-color intermediates retain their prior scope.

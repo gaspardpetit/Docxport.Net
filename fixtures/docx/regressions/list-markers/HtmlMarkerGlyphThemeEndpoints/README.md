@@ -33,3 +33,8 @@ paint is visible. They compare glyph and strike RGB with Word and retain the
 independent red underline and nine known intermediate guards. Exact geometry
 and whole-page layout are outside scope. The separate local PDF/layout work is
 untouched.
+
+Primary/secondary hue modifier cases promoted in HtmlMarkerPrimaryThemeModifiers
+now match their retained Word captures. Source/PDF bytes are unchanged. Earlier
+CLI/browser output and guard totals here are historical for those cases. Other
+mixed-hue/system-color intermediates retain their prior scope.

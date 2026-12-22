@@ -48,3 +48,8 @@ The later HtmlMarkerSelectedMarkCycleColor follow-up also handles the selected
 style's own mark declaration before a cyclic chain, after its own run color.
 The original captures and counts above remain historical; inherited cycle
 colors and intermediate modifiers are still guarded.
+
+Primary/secondary hue modifier cases promoted in HtmlMarkerPrimaryThemeModifiers
+now match their retained Word captures. Source/PDF bytes are unchanged. Earlier
+CLI/browser output and guard totals here are historical for those cases. Other
+mixed-hue/system-color intermediates retain their prior scope.

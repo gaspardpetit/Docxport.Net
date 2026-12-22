@@ -58,3 +58,8 @@ every other marker declaration. No private input or content is submitted.
 Inherited named-Normal identity-conflict expectations promoted by
 HtmlMarkerNormalConflictInheritedColor using retained Word captures. Earlier
 export/browser evidence for the promoted source is historical.
+
+Primary/secondary hue modifier cases promoted in HtmlMarkerPrimaryThemeModifiers
+now match their retained Word captures. Source/PDF bytes are unchanged. Earlier
+CLI/browser output and guard totals here are historical for those cases. Other
+mixed-hue/system-color intermediates retain their prior scope.

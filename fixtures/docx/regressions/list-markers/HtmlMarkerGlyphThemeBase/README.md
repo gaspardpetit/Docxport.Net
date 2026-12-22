@@ -35,3 +35,8 @@ Browser components use Arial 12pt. They compare glyph/strike RGB with Word,
 retain independent underline hue including raster-painted wavy lines, and
 preserve known modifier guards. Exact geometry and whole-page layout are outside
 scope. The separate local PDF/layout work is untouched.
+
+Primary/secondary hue modifier cases promoted in HtmlMarkerPrimaryThemeModifiers
+now match their retained Word captures. Source/PDF bytes are unchanged. Earlier
+CLI/browser output and guard totals here are historical for those cases. Other
+mixed-hue/system-color intermediates retain their prior scope.

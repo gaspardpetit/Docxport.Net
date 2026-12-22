@@ -3,10 +3,10 @@
     {
       "case": "decimal-single-single-tint",
       "underlineStyle": "single",
-      "themeGuard": true,
+      "themeGuard": false,
       "themeTint": "80",
       "themeShade": null,
-      "expectedCssColor": null,
+      "expectedCssColor": "#7FFF7F",
       "expectedWordGlyphColor": "7FFF7F",
       "expectedWordUnderlineColor": "FF0000",
       "expectedStrikeLines": 1,
@@ -281,15 +281,16 @@
           "matchesWordGlyphColor": false,
           "matchesWordUnderlineHue": true
         }
-      }
+      },
+      "evidenceStatus": "Primary/secondary hue modifier now matches retained Word capture; prior CLI/browser output and guard totals are historical. See HtmlMarkerPrimaryThemeModifiers."
     },
     {
       "case": "decimal-single-single-shade",
       "underlineStyle": "single",
-      "themeGuard": true,
+      "themeGuard": false,
       "themeTint": null,
       "themeShade": "80",
-      "expectedCssColor": null,
+      "expectedCssColor": "#008000",
       "expectedWordGlyphColor": "008000",
       "expectedWordUnderlineColor": "FF0000",
       "expectedStrikeLines": 1,
@@ -564,7 +565,8 @@
           "matchesWordGlyphColor": false,
           "matchesWordUnderlineHue": true
         }
-      }
+      },
+      "evidenceStatus": "Primary/secondary hue modifier now matches retained Word capture; prior CLI/browser output and guard totals are historical. See HtmlMarkerPrimaryThemeModifiers."
     },
     {
       "case": "decimal-single-tint-00",
@@ -1418,10 +1420,10 @@
     {
       "case": "decimal-single-both-tint",
       "underlineStyle": "single",
-      "themeGuard": true,
+      "themeGuard": false,
       "themeTint": "80",
       "themeShade": "40",
-      "expectedCssColor": null,
+      "expectedCssColor": "#7FFF7F",
       "expectedWordGlyphColor": "7FFF7F",
       "expectedWordUnderlineColor": "FF0000",
       "expectedStrikeLines": 1,
@@ -1696,7 +1698,8 @@
           "matchesWordGlyphColor": false,
           "matchesWordUnderlineHue": true
         }
-      }
+      },
+      "evidenceStatus": "Primary/secondary hue modifier now matches retained Word capture; prior CLI/browser output and guard totals are historical. See HtmlMarkerPrimaryThemeModifiers."
     },
     {
       "case": "decimal-single-shade-00",
@@ -2550,10 +2553,10 @@
     {
       "case": "decimal-single-both-shade",
       "underlineStyle": "single",
-      "themeGuard": true,
+      "themeGuard": false,
       "themeTint": "40",
       "themeShade": "80",
-      "expectedCssColor": null,
+      "expectedCssColor": "#BFFFBF",
       "expectedWordGlyphColor": "BFFFBF",
       "expectedWordUnderlineColor": "FF0000",
       "expectedStrikeLines": 1,
@@ -2828,7 +2831,8 @@
           "matchesWordGlyphColor": false,
           "matchesWordUnderlineHue": true
         }
-      }
+      },
+      "evidenceStatus": "Primary/secondary hue modifier now matches retained Word capture; prior CLI/browser output and guard totals are historical. See HtmlMarkerPrimaryThemeModifiers."
     },
     {
       "case": "decimal-single-tint-123456-FF",
@@ -7361,10 +7365,10 @@
     {
       "case": "decimal-single-both-FF-80",
       "underlineStyle": "single",
-      "themeGuard": true,
+      "themeGuard": false,
       "themeTint": "FF",
       "themeShade": "80",
-      "expectedCssColor": null,
+      "expectedCssColor": "#008000",
       "expectedWordGlyphColor": "008000",
       "expectedWordUnderlineColor": "FF0000",
       "expectedStrikeLines": 1,
@@ -7639,15 +7643,16 @@
           "matchesWordGlyphColor": false,
           "matchesWordUnderlineHue": true
         }
-      }
+      },
+      "evidenceStatus": "Primary/secondary hue modifier now matches retained Word capture; prior CLI/browser output and guard totals are historical. See HtmlMarkerPrimaryThemeModifiers."
     },
     {
       "case": "decimal-single-both-80-FF",
       "underlineStyle": "single",
-      "themeGuard": true,
+      "themeGuard": false,
       "themeTint": "80",
       "themeShade": "FF",
-      "expectedCssColor": null,
+      "expectedCssColor": "#7FFF7F",
       "expectedWordGlyphColor": "7FFF7F",
       "expectedWordUnderlineColor": "FF0000",
       "expectedStrikeLines": 1,
@@ -7922,7 +7927,8 @@
           "matchesWordGlyphColor": false,
           "matchesWordUnderlineHue": true
         }
-      }
+      },
+      "evidenceStatus": "Primary/secondary hue modifier now matches retained Word capture; prior CLI/browser output and guard totals are historical. See HtmlMarkerPrimaryThemeModifiers."
     },
     {
       "case": "decimal-single-both-00-80",
@@ -8210,10 +8216,10 @@
     {
       "case": "decimal-single-both-80-00",
       "underlineStyle": "single",
-      "themeGuard": true,
+      "themeGuard": false,
       "themeTint": "80",
       "themeShade": "00",
-      "expectedCssColor": null,
+      "expectedCssColor": "#7FFF7F",
       "expectedWordGlyphColor": "7FFF7F",
       "expectedWordUnderlineColor": "FF0000",
       "expectedStrikeLines": 1,
@@ -8488,7 +8494,8 @@
           "matchesWordGlyphColor": false,
           "matchesWordUnderlineHue": true
         }
-      }
+      },
+      "evidenceStatus": "Primary/secondary hue modifier now matches retained Word capture; prior CLI/browser output and guard totals are historical. See HtmlMarkerPrimaryThemeModifiers."
     }
   ],
   "reusedHtmlControls": [
