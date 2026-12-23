@@ -1504,12 +1504,11 @@ body.dxp-root {
     {
         var currentStyle = _config.EmitTableBorders ? table.ComputedStyle.ToCss() : null;
         var width = t.TableProperties?.TableWidth;
-        var tableWidthTwips = 0;
-        var fixedGrid = _config.RichTables && HasFixedGrid(t, model) &&
-            int.TryParse(width?.Width?.Value, NumberStyles.Integer, CultureInfo.InvariantCulture,
-                out tableWidthTwips);
+        var fixedGrid = _config.RichTables && HasFixedGrid(t, model);
         var tableStyle = new StringBuilder(currentStyle);
-        if (fixedGrid)
+        if (fixedGrid && width?.Type?.Value == TableWidthUnitValues.Dxa &&
+            int.TryParse(width.Width?.Value, NumberStyles.Integer, CultureInfo.InvariantCulture,
+                out var tableWidthTwips) && tableWidthTwips > 0)
         {
             tableStyle.Append("width:").Append((tableWidthTwips / 20.0)
                 .ToString("0.###", CultureInfo.InvariantCulture))
@@ -1576,12 +1575,9 @@ body.dxp-root {
     }
 
     private static bool HasFixedGrid(Table table, DxpTableModel? model) =>
-        table.TableProperties?.TableWidth?.Type?.Value == TableWidthUnitValues.Dxa &&
         table.TableProperties?.TableLayout?.Type?.Value == TableLayoutValues.Fixed &&
         model?.GridColTwips.Count > 0 &&
-        model.GridColTwips.All(column => column is > 0) &&
-        int.TryParse(table.TableProperties.TableWidth.Width?.Value,
-            NumberStyles.Integer, CultureInfo.InvariantCulture, out var width) && width > 0;
+        model.GridColTwips.All(column => column is > 0);
 
     private static void AppendCellPadding(StringBuilder css, OpenXmlElement? direct,
         OpenXmlElement? tableDefault)
