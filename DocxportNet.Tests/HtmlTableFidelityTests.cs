@@ -8,6 +8,34 @@ namespace DocxportNet.Tests;
 
 public sealed class HtmlTableFidelityTests
 {
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void RichHtmlPreservesFixedGridWithAutoOrExplicitTableWidth(bool autoWidth)
+    {
+        using var stream = new MemoryStream();
+        using (var doc = WordprocessingDocument.Create(stream, WordprocessingDocumentType.Document))
+        {
+            var width = autoWidth
+                ? new TableWidth { Type = TableWidthUnitValues.Auto, Width = "0" }
+                : new TableWidth { Type = TableWidthUnitValues.Dxa, Width = "9360" };
+            doc.AddMainDocumentPart().Document = new Document(new Body(new Table(
+                new TableProperties(width, new TableLayout { Type = TableLayoutValues.Fixed }),
+                new TableGrid(new GridColumn { Width = "1234" }, new GridColumn { Width = "8126" }),
+                new TableRow(Cell("Subject:"), Cell("Example application")))));
+        }
+
+        var html = DxpExport.ExportToString(stream.ToArray(),
+            new DxpHtmlVisitor(DxpHtmlVisitorConfig.CreateRichConfig()));
+        Assert.Contains("<colgroup>", html);
+        Assert.Contains("<col style=\"width:61.7pt\">", html);
+        Assert.Contains("<col style=\"width:406.3pt\">", html);
+        if (autoWidth)
+            Assert.DoesNotMatch(@"<table\b[^>]*\bwidth:", html);
+        else
+            Assert.Contains("width:468pt;table-layout:fixed;", html);
+    }
+
     [Fact]
     public void RichHtmlUsesExplicitRunSizeAndFixedTableGridWithoutDefaultCellSpacing()
     {
