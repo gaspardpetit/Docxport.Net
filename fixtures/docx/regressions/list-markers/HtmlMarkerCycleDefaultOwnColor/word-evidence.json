@@ -3808,8 +3808,8 @@
       "case": "reverse-style-order",
       "source": "fixtures/docx/regressions/list-markers/HtmlMarkerCycleDefaultOwnColor/source/reverse-style-order.docx",
       "sourceSha256": "161da65655129d3f16691cddceef750d2074442e7fb883f9ce7fc304a735442f",
-      "expectedCssColor": null,
-      "wordGuard": true,
+      "expectedCssColor": "#800080",
+      "wordGuard": false,
       "wordCompatibleStyleMark": false,
       "expectedVisibleLabels": [
         "a1b",
@@ -3933,7 +3933,8 @@
             ]
           }
         }
-      }
+      },
+      "evidenceStatus": "Backward-defined ordinary cycle color now matches retained Word capture; prior CLI/browser output and guard totals are historical. See HtmlMarkerCycleDefinitionOrderColor."
     },
     {
       "case": "default-alias",
@@ -4464,8 +4465,8 @@
       "case": "interior-first-guard",
       "source": "fixtures/docx/regressions/list-markers/HtmlMarkerCycleDefaultOwnColor/source/interior-first-guard.docx",
       "sourceSha256": "9a385e594931bdd432bcf06017ea9fc75ee813290e1425455c16cd0abfd8145d",
-      "expectedCssColor": null,
-      "wordGuard": true,
+      "expectedCssColor": "#800080",
+      "wordGuard": false,
       "wordCompatibleStyleMark": false,
       "expectedVisibleLabels": [
         "a1b",
@@ -4589,7 +4590,8 @@
             ]
           }
         }
-      }
+      },
+      "evidenceStatus": "Backward-defined ordinary cycle color now matches retained Word capture; prior CLI/browser output and guard totals are historical. See HtmlMarkerCycleDefinitionOrderColor."
     },
     {
       "case": "prefix-last",

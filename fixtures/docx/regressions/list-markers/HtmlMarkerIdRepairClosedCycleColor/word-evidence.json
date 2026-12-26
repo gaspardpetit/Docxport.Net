@@ -3967,8 +3967,8 @@
       "case": "reverse-guard",
       "source": "fixtures/docx/regressions/list-markers/HtmlMarkerIdRepairClosedCycleColor/source/reverse-guard.docx",
       "sourceSha256": "95262f235457b019ea1e06d97135e1901efc0842334d86177e89dddfa104f4bf",
-      "expectedCssColor": null,
-      "wordGuard": true,
+      "expectedCssColor": "#008080",
+      "wordGuard": false,
       "wordCompatibleStyleMark": false,
       "emptyId": false,
       "expectedVisibleLabels": [
@@ -4093,7 +4093,8 @@
             ]
           }
         }
-      }
+      },
+      "evidenceStatus": "Backward-defined ordinary cycle color now matches retained Word capture; prior CLI/browser output and guard totals are historical. See HtmlMarkerCycleDefinitionOrderColor."
     },
     {
       "case": "dangling-control",

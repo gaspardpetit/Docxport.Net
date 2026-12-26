@@ -4199,8 +4199,8 @@
       "case": "reverse-order-guard",
       "source": "fixtures/docx/regressions/list-markers/HtmlMarkerBasedNormalOwnColor/source/reverse-order-guard.docx",
       "sourceSha256": "bf77db4803ff6bfdd6d47cd338e6ae2713954b3052f7596d28271fae8c42ff4d",
-      "expectedCssColor": null,
-      "wordGuard": true,
+      "expectedCssColor": "#800080",
+      "wordGuard": false,
       "wordCompatibleStyleMark": false,
       "expectedVisibleLabels": [
         "a1b",
@@ -4324,7 +4324,8 @@
             ]
           }
         }
-      }
+      },
+      "evidenceStatus": "Backward-defined ordinary cycle color now matches retained Word capture; prior CLI/browser output and guard totals are historical. See HtmlMarkerCycleDefinitionOrderColor."
     },
     {
       "case": "missing-default-base",

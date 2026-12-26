@@ -796,11 +796,35 @@ public sealed class DxpStyleResolver : DxpIStyleResolver
         {
             var entry = chain[cycleStart.Value];
             if (ReadStyleColor(entry) is { } entryColor) return entryColor;
-            // Only the captured entry-first repair uses this Normal fallback.
-            // Other definition orders can retain colors from deeper cycle members.
-            var firstCycleStyle = _styles?.Elements<Style>().FirstOrDefault(candidate =>
-                chain.Skip(cycleStart.Value).Any(member => ReferenceEquals(member, candidate)));
-            if (!ReferenceEquals(firstCycleStyle, entry)) return null;
+            var cycleMembers = chain.Skip(cycleStart.Value).ToArray();
+            var cycleDefinitions = _styles?.Elements<Style>().Where(candidate =>
+                cycleMembers.Any(member => ReferenceEquals(member, candidate))).ToList() ?? new List<Style>();
+            if (!ReferenceEquals(cycleDefinitions.FirstOrDefault(), entry))
+            {
+                // Normal/default and ambiguous IDs require separate import repair.
+                if (cycleMembers.Any(member =>
+                {
+                    var id = member.StyleId?.Value;
+                    return string.IsNullOrWhiteSpace(id) || id != id!.Trim() ||
+                        (member.Default is { } flag && flag.InnerText is not ("0" or "false" or "off")) ||
+                        string.Equals(id, DxpWordBuiltInStyleId.wdStyleNormal, StringComparison.OrdinalIgnoreCase) ||
+                        string.Equals(member.StyleName?.Val?.Value, DxpWordBuiltInStyleId.wdStyleNormal, StringComparison.OrdinalIgnoreCase) ||
+                        _styles?.Elements<Style>().Count(candidate => string.Equals(candidate.StyleId?.Value,
+                            id, StringComparison.OrdinalIgnoreCase)) != 1;
+                })) return null;
+                // Word retains ordinary cyclic ancestry along links to earlier
+                // definitions. A forward link bounds the readable prefix.
+                var previousIndex = cycleDefinitions.FindIndex(candidate => ReferenceEquals(candidate, entry));
+                foreach (var ancestor in cycleMembers.Skip(1))
+                {
+                    var index = cycleDefinitions.FindIndex(candidate => ReferenceEquals(candidate, ancestor));
+                    if (index < 0 || index >= previousIndex) break;
+                    if (ReadStyleColor(ancestor) is { } color) return color;
+                    previousIndex = index;
+                }
+                return null;
+            }
+            // Keep the existing entry-first Normal fallback policy.
             var fallback = _styles?.Elements<Style>().FirstOrDefault(style =>
                 (style.Type == null || style.Type.Value == StyleValues.Paragraph) && style.Default?.Value == true);
             if (fallback != null &&
