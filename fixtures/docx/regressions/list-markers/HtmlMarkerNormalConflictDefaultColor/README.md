@@ -38,3 +38,8 @@ six guarded cases retain prior paint.
 Cyclic-Normal identity-conflict expectations promoted by
 HtmlMarkerNormalConflictCycleColor using retained Word captures. Earlier
 export/browser evidence for those sources is historical.
+
+Backward-defined ordinary cycle cases promoted in HtmlMarkerCycleDefinitionOrderColor
+now match their retained Word captures. Source/PDF bytes are unchanged. Earlier
+CLI/browser output and guard totals here are historical for those cases. Other
+identity, definition-order and selected-in-cycle repair paths retain prior scope.

@@ -38,3 +38,8 @@ two import-repair guards retain prior paint.
 Cyclic-Normal expectations promoted by HtmlMarkerNormalCyclicDefaultColor.
 Retained Word captures remain authoritative; earlier export/browser evidence
 for those cases is historical.
+
+Backward-defined ordinary cycle cases promoted in HtmlMarkerCycleDefinitionOrderColor
+now match their retained Word captures. Source/PDF bytes are unchanged. Earlier
+CLI/browser output and guard totals here are historical for those cases. Other
+identity, definition-order and selected-in-cycle repair paths retain prior scope.

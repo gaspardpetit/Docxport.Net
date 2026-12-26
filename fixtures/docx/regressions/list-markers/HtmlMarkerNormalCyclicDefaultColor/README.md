@@ -34,3 +34,8 @@ Final CLI checks: 432 target pairs, 100 rich marker-color-only changes and
 1,405 earlier rich HTML controls and the local-only sequence/hash are unchanged.
 Browser checks match Word in 35 supported cases, including 23 visible fixes;
 one reverse-order guard retains prior paint.
+
+Backward-defined ordinary cycle cases promoted in HtmlMarkerCycleDefinitionOrderColor
+now match their retained Word captures. Source/PDF bytes are unchanged. Earlier
+CLI/browser output and guard totals here are historical for those cases. Other
+identity, definition-order and selected-in-cycle repair paths retain prior scope.
