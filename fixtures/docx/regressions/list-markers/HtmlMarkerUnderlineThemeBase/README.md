@@ -32,3 +32,8 @@ Browser checks compare underline hue with Word, verify black glyphs and continuo
 black strike strokes, and include raster-painted wavy lines. Components use
 Arial 12pt; exact geometry and whole-page layout are not claimed. PDF layout
 and glyph color are outside this change.
+
+Primary/secondary hue modifier cases promoted in HtmlMarkerPrimaryThemeModifiers
+now match their retained Word captures. Source/PDF bytes are unchanged. Earlier
+CLI/browser output and guard totals here are historical for those cases. Other
+mixed-hue/system-color intermediates retain their prior scope.

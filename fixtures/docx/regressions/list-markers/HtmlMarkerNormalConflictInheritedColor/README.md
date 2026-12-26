@@ -49,3 +49,8 @@ export/browser evidence for that source is historical.
 Cyclic-Normal identity-conflict expectations promoted by
 HtmlMarkerNormalConflictCycleColor using retained Word captures. Earlier
 export/browser evidence for those sources is historical.
+
+Primary/secondary hue modifier cases promoted in HtmlMarkerPrimaryThemeModifiers
+now match their retained Word captures. Source/PDF bytes are unchanged. Earlier
+CLI/browser output and guard totals here are historical for those cases. Other
+mixed-hue/system-color intermediates retain their prior scope.

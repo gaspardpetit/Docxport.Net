@@ -446,16 +446,33 @@ public sealed class DxpStyleResolver : DxpIStyleResolver
         if (intermediate)
         {
             // Neutral colors need no HSL conversion. Word truncates the shared
-            // channel after applying the modifier; colored intermediates still
-            // require their separate import/rounding policy.
+            // channel after applying the modifier.
             if (color == null || modifier!.Length != 2 ||
                 !byte.TryParse(modifier, NumberStyles.AllowHexSpecifier, CultureInfo.InvariantCulture, out var amount) ||
                 !uint.TryParse(color.Substring(1), NumberStyles.HexNumber, CultureInfo.InvariantCulture, out var rgb))
                 return null;
             var channel = (int)(rgb & 255);
-            if (((rgb >> 8) & 255) != channel || (rgb >> 16) != channel) return null;
-            var result = (channel * amount + (useTint ? 255 * (255 - amount) : 0)) / 255;
-            return $"#{result:X2}{result:X2}{result:X2}";
+            var green = (int)((rgb >> 8) & 255);
+            var red = (int)(rgb >> 16);
+            if (red == channel && green == channel)
+            {
+                var result = (channel * amount + (useTint ? 255 * (255 - amount) : 0)) / 255;
+                return $"#{result:X2}{result:X2}{result:X2}";
+            }
+            // Fully saturated primary/secondary hues have only two channel
+            // values, with min=0 or max=255. Modify doubled luminance exactly;
+            // no hue/saturation conversion or floating-point rounding is needed.
+            var minimum = Math.Min(red, Math.Min(green, channel));
+            var maximum = Math.Max(red, Math.Max(green, channel));
+            if ((minimum != 0 && maximum != 255) ||
+                (red != minimum && red != maximum) ||
+                (green != minimum && green != maximum) ||
+                (channel != minimum && channel != maximum)) return null;
+            var doubledLuminance = (minimum + maximum) * amount + (useTint ? 510 * (255 - amount) : 0);
+            var low = Math.Max(0, doubledLuminance - 255 * 255) / 255;
+            var high = Math.Min(255 * 255, doubledLuminance) / 255;
+            int Channel(int value) => value == maximum ? high : low;
+            return $"#{Channel(red):X2}{Channel(green):X2}{Channel(channel):X2}";
         }
         if (color == null || modifier != "00") return color;
         return useTint ? "#FFFFFF" : "#000000";

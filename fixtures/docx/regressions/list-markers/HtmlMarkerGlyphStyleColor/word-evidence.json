@@ -33347,11 +33347,11 @@
     {
       "case": "precedence-level-modifier",
       "underlineStyle": "single",
-      "themeGuard": true,
+      "themeGuard": false,
       "wordCompatibleStyleMark": false,
       "expectColorChange": false,
       "expectedBeforeCssColor": null,
-      "expectedCssColor": null,
+      "expectedCssColor": "#7FFF7F",
       "expectedWordGlyphColor": "7FFF7F",
       "expectedWordBodyColor": "0000FF",
       "expectedWordUnderlineColor": "FF0000",
@@ -33628,7 +33628,8 @@
           "matchesWordGlyphColor": false,
           "matchesWordUnderlineHue": true
         }
-      }
+      },
+      "evidenceStatus": "Primary/secondary hue modifier now matches retained Word capture; prior CLI/browser output and guard totals are historical. See HtmlMarkerPrimaryThemeModifiers."
     },
     {
       "case": "precedence-history-absent",

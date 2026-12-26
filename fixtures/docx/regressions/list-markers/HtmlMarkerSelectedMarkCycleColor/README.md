@@ -45,3 +45,8 @@ Final comparisons:408 target CLI pairs,92 rich marker-color-only changes and
 local-only sequence/hash remain unchanged.31 supported browser cases match
 Word, correcting19 visible mismatches;3 unsupported guards preserve prior paint.
 Rich marker HTML is identical across all four revision modes for each source.
+
+Primary/secondary hue modifier cases promoted in HtmlMarkerPrimaryThemeModifiers
+now match their retained Word captures. Source/PDF bytes are unchanged. Earlier
+CLI/browser output and guard totals here are historical for those cases. Other
+mixed-hue/system-color intermediates retain their prior scope.

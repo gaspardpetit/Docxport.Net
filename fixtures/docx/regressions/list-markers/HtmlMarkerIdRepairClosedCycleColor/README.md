@@ -48,3 +48,8 @@ browser evidence and original case/guard totals for those sources are historical
 Ordinary dangling tails are promoted by HtmlMarkerIdRepairDanglingColor using
 retained Word captures. Earlier unresolved-reference guard descriptions and
 export/browser evidence for those sources are historical.
+
+Primary/secondary hue modifier cases promoted in HtmlMarkerPrimaryThemeModifiers
+now match their retained Word captures. Source/PDF bytes are unchanged. Earlier
+CLI/browser output and guard totals here are historical for those cases. Other
+mixed-hue/system-color intermediates retain their prior scope.

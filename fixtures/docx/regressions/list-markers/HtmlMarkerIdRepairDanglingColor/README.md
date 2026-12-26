@@ -41,3 +41,8 @@ Final CLI checks: 792 target pairs, 196 rich marker-color-only changes and
 1,714 earlier rich HTML controls and the local-only sequence/hash are unchanged.
 Browser checks match Word in 62 supported cases, including 49 visible fixes;
 four guarded cases retain prior paint.
+
+Primary/secondary hue modifier cases promoted in HtmlMarkerPrimaryThemeModifiers
+now match their retained Word captures. Source/PDF bytes are unchanged. Earlier
+CLI/browser output and guard totals here are historical for those cases. Other
+mixed-hue/system-color intermediates retain their prior scope.
