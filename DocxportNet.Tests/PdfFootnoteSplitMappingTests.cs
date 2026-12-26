@@ -76,6 +76,33 @@ public sealed class PdfFootnoteSplitMappingTests
         Assert.Equal(source, first + second);
     }
 
+    [Theory]
+    [InlineData("123", "1")]
+    [InlineData("132", "1")]
+    [InlineData("213", "1")]
+    [InlineData("231", "1")]
+    [InlineData("312", "1")]
+    [InlineData("321", "1")]
+    [InlineData("123", "11")]
+    public void PreservesBodyNumbersWithAttachedReferenceSuffixes(string number, string reference)
+    {
+        string source = $"The {number}{reference} record2 continues3 later" +
+            (reference == "11" ? "1 tail" : "");
+        string[] rendered = reference == "11"
+            ? [reference, "The", number, "2", "record", "3", "continues", "later", "1", "tail"]
+            : [reference, "The", number, "2", "record", "3", "continues", "later"];
+        string[] markers = reference == "11" ? ["1", "2", "3", "11"] : ["1", "2", "3"];
+
+        Assert.True(DxpFootnoteParagraphSplitter.TryMapRenderedSplit(source, rendered, 5,
+            out var boundary, markers));
+        Assert.Equal(3, boundary);
+        var paragraph = new MigraDoc.DocumentObjectModel.Document().AddSection().AddParagraph(source);
+        Assert.True(DxpFootnoteParagraphSplitter.TrySplit(paragraph, boundary, out var continuation));
+        Assert.True(DxpFootnoteParagraphSplitter.TryGetText(paragraph, out var first));
+        Assert.True(DxpFootnoteParagraphSplitter.TryGetText(continuation!, out var second));
+        Assert.Equal(source, first + second);
+    }
+
     [Fact]
     public void KeepsOrdinaryYearsBesideSeparateReferences()
     {
