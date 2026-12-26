@@ -20,8 +20,18 @@ internal static class DxpFootnoteParagraphSplitter
     {
         if (TryMapExactRenderedSplit(content, renderedWords, fittingRenderedWords,
                 out fittingSourceWords)) return true;
+        return TryMapMarkerAlignedSplit(content, renderedWords, fittingRenderedWords,
+                   out fittingSourceWords, footnoteMarkers, allowJoinedMarkers: false) ||
+               TryMapMarkerAlignedSplit(content, renderedWords, fittingRenderedWords,
+                   out fittingSourceWords, footnoteMarkers, allowJoinedMarkers: true);
+    }
+
+    private static bool TryMapMarkerAlignedSplit(string content, IReadOnlyList<string> renderedWords,
+        int fittingRenderedWords, out int fittingSourceWords,
+        IReadOnlyCollection<string>? footnoteMarkers, bool allowJoinedMarkers)
+    {
         if (TryMapCharacterAlignedSplit(content, renderedWords, fittingRenderedWords,
-                out fittingSourceWords, footnoteMarkers)) return true;
+                out fittingSourceWords, footnoteMarkers, allowJoinedMarkers)) return true;
         fittingSourceWords = 0;
         if (footnoteMarkers == null || footnoteMarkers.Count == 0 ||
             fittingRenderedWords <= 0 || fittingRenderedWords > renderedWords.Count) return false;
@@ -29,8 +39,9 @@ internal static class DxpFootnoteParagraphSplitter
             .OrderByDescending(marker => marker.Length).ToArray();
         if (markers.Length == 0) return false;
         var sourceWords = Regex.Matches(content, @"\S+").Select(match => match.Value).ToArray();
-        var sourceNumbers = Regex.Matches(content, @"\d+").Select(match => match.Value)
-            .ToHashSet(StringComparer.Ordinal);
+        var sourceNumbers = allowJoinedMarkers
+            ? Regex.Matches(content, @"\d+").Select(match => match.Value).ToHashSet(StringComparer.Ordinal)
+            : null;
         var normalizedRendered = renderedWords.Where(word =>
             !IsRenderedMarkerOnlyWord(word, markers, sourceNumbers)).ToArray();
         var normalizedSource = new string[sourceWords.Length];
@@ -70,7 +81,7 @@ internal static class DxpFootnoteParagraphSplitter
 
     private static bool TryMapCharacterAlignedSplit(string content,
         IReadOnlyList<string> renderedWords, int fittingRenderedWords,
-        out int fittingSourceWords, IReadOnlyCollection<string>? footnoteMarkers)
+        out int fittingSourceWords, IReadOnlyCollection<string>? footnoteMarkers, bool allowJoinedMarkers)
     {
         fittingSourceWords = 0;
         if (footnoteMarkers == null || footnoteMarkers.Count == 0 ||
@@ -78,8 +89,9 @@ internal static class DxpFootnoteParagraphSplitter
         var markers = footnoteMarkers.Where(marker => marker.Length > 0).Distinct()
             .OrderByDescending(marker => marker.Length).ToArray();
         var sourceWords = Regex.Matches(content, @"\S+").Select(match => match.Value).ToArray();
-        var sourceNumbers = Regex.Matches(content, @"\d+").Select(match => match.Value)
-            .ToHashSet(StringComparer.Ordinal);
+        var sourceNumbers = allowJoinedMarkers
+            ? Regex.Matches(content, @"\d+").Select(match => match.Value).ToHashSet(StringComparer.Ordinal)
+            : null;
         if (renderedWords.Any(word => word.Length is > 0 and <= 2 &&
                 word.All(char.IsDigit) && !IsRenderedMarkerOnlyWord(word, markers, sourceNumbers) &&
                 sourceWords.Any(source => source.Length > word.Length &&
@@ -113,10 +125,10 @@ internal static class DxpFootnoteParagraphSplitter
         return fittingSourceWords > 0 && fittingSourceWords < sourceWords.Length;
     }
 
-    private static bool IsRenderedMarkerOnlyWord(string word, string[] markers, HashSet<string> sourceNumbers)
+    private static bool IsRenderedMarkerOnlyWord(string word, string[] markers, HashSet<string>? sourceNumbers)
     {
         if (markers.Contains(word)) return true;
-        if (word.Length < 2 || !word.All(char.IsDigit) ||
+        if (sourceNumbers == null || word.Length < 2 || !word.All(char.IsDigit) ||
             sourceNumbers.Contains(word)) return false;
         var used = new bool[markers.Length];
         return CanConsume(0, 0);
