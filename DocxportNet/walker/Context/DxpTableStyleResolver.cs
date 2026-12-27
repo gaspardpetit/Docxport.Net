@@ -599,14 +599,7 @@ internal sealed class DxpTableStyleResolver
 
             // Vertical alignment (w:vAlign)
             var vAlignEl = (OpenXmlElement?)cellPropertiesElement.GetFirstChild<TableCellVerticalAlignment>() ?? FindFirstChildByLocalName(cellPropertiesElement, "vAlign");
-            string? v = null;
-            if (vAlignEl is TableCellVerticalAlignment typed)
-            {
-                if (typed.Val != null)
-                    v = typed.Val.Value.ToString();
-            }
-            else if (vAlignEl != null)
-                v = GetAttributeValue(vAlignEl, "val");
+            var v = vAlignEl == null ? null : GetAttributeValue(vAlignEl, "val");
 
             if (vAlignEl != null && v != null)
             {
