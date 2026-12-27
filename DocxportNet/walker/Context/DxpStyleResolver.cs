@@ -822,9 +822,20 @@ public sealed class DxpStyleResolver : DxpIStyleResolver
                     if (ReadStyleColor(ancestor) is { } color) return color;
                     previousIndex = index;
                 }
-                return null;
+                // A colorless repaired prefix can inherit Normal's fallback.
+                // Keep identity/default-flag import ambiguities on their old path.
+                var definitions = _styles?.Elements<Style>().ToArray() ?? Array.Empty<Style>();
+                var normals = definitions.Where(style => string.Equals(style.StyleName?.Val?.Value,
+                    DxpWordBuiltInStyleId.wdStyleNormal, StringComparison.OrdinalIgnoreCase)).ToArray();
+                if (normals.Length != 1 ||
+                    (normals[0].Type is { } normalType && normalType.InnerText != "paragraph") ||
+                    definitions.Any(style => !ReferenceEquals(style, normals[0]) && string.Equals(
+                        style.StyleId?.Value, DxpWordBuiltInStyleId.wdStyleNormal, StringComparison.OrdinalIgnoreCase)) ||
+                    definitions.Any(style => (style.Type == null || style.Type.InnerText == "paragraph") &&
+                        style.Default is { } flag && flag.InnerText is not ("0" or "false" or "off" or "1" or "true" or "on")))
+                    return null;
             }
-            // Keep the existing entry-first Normal fallback policy.
+            // Share the existing Normal fallback policy with a colorless prefix.
             var fallback = _styles?.Elements<Style>().FirstOrDefault(style =>
                 (style.Type == null || style.Type.Value == StyleValues.Paragraph) && style.Default?.Value == true);
             if (fallback != null &&
