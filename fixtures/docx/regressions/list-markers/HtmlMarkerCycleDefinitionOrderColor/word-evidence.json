@@ -3268,8 +3268,8 @@
       "case": "permutation-3-4",
       "source": "fixtures/docx/regressions/list-markers/HtmlMarkerCycleDefinitionOrderColor/source/permutation-3-4.docx",
       "sourceSha256": "4dcbddb25d78ca1c76041beeec4eb6b782d21948c92ffc0c8d8712ef295204bd",
-      "expectedCssColor": null,
-      "wordGuard": true,
+      "expectedCssColor": "#C08040",
+      "wordGuard": false,
       "path": "glyph",
       "cycleStyleIds": [
         "Loop0",
@@ -3404,7 +3404,8 @@
             ]
           }
         }
-      }
+      },
+      "evidenceStatus": "Colorless ordinary cycle fallback now matches retained Word capture; prior CLI/browser output and guard totals are historical. See HtmlMarkerColorlessCycleFallback."
     },
     {
       "case": "permutation-3-5",
@@ -3840,8 +3841,8 @@
       "case": "permutation-4-2",
       "source": "fixtures/docx/regressions/list-markers/HtmlMarkerCycleDefinitionOrderColor/source/permutation-4-2.docx",
       "sourceSha256": "8878bc4c7fe9d8ab106427385d8831dcc1f2c9a5f96952fb778f67da03c52ba8",
-      "expectedCssColor": null,
-      "wordGuard": true,
+      "expectedCssColor": "#C08040",
+      "wordGuard": false,
       "path": "glyph",
       "cycleStyleIds": [
         "Loop0",
@@ -3978,7 +3979,8 @@
             ]
           }
         }
-      }
+      },
+      "evidenceStatus": "Colorless ordinary cycle fallback now matches retained Word capture; prior CLI/browser output and guard totals are historical. See HtmlMarkerColorlessCycleFallback."
     },
     {
       "case": "permutation-4-3",
@@ -4128,8 +4130,8 @@
       "case": "permutation-4-4",
       "source": "fixtures/docx/regressions/list-markers/HtmlMarkerCycleDefinitionOrderColor/source/permutation-4-4.docx",
       "sourceSha256": "f59ffd7bd8d315ee4284cb2361f8f4e08b36eb54969cf4b05be77618473c30d0",
-      "expectedCssColor": null,
-      "wordGuard": true,
+      "expectedCssColor": "#C08040",
+      "wordGuard": false,
       "path": "glyph",
       "cycleStyleIds": [
         "Loop0",
@@ -4266,7 +4268,8 @@
             ]
           }
         }
-      }
+      },
+      "evidenceStatus": "Colorless ordinary cycle fallback now matches retained Word capture; prior CLI/browser output and guard totals are historical. See HtmlMarkerColorlessCycleFallback."
     },
     {
       "case": "permutation-4-5",
@@ -4416,8 +4419,8 @@
       "case": "beyond-forward-edge-0",
       "source": "fixtures/docx/regressions/list-markers/HtmlMarkerCycleDefinitionOrderColor/source/beyond-forward-edge-0.docx",
       "sourceSha256": "bed1e6a3256576e0943bcbdc7c91fc48562154ef255637abc264ebf9f0f25c82",
-      "expectedCssColor": null,
-      "wordGuard": true,
+      "expectedCssColor": "#C08040",
+      "wordGuard": false,
       "path": "glyph",
       "cycleStyleIds": [
         "Loop0",
@@ -4554,14 +4557,15 @@
             ]
           }
         }
-      }
+      },
+      "evidenceStatus": "Colorless ordinary cycle fallback now matches retained Word capture; prior CLI/browser output and guard totals are historical. See HtmlMarkerColorlessCycleFallback."
     },
     {
       "case": "beyond-forward-edge-1",
       "source": "fixtures/docx/regressions/list-markers/HtmlMarkerCycleDefinitionOrderColor/source/beyond-forward-edge-1.docx",
       "sourceSha256": "d3693d883919443bda2e41aa92565f0aaa4a04733e5d4d12e12210681228ac18",
-      "expectedCssColor": null,
-      "wordGuard": true,
+      "expectedCssColor": "#C08040",
+      "wordGuard": false,
       "path": "glyph",
       "cycleStyleIds": [
         "Loop0",
@@ -4698,7 +4702,8 @@
             ]
           }
         }
-      }
+      },
+      "evidenceStatus": "Colorless ordinary cycle fallback now matches retained Word capture; prior CLI/browser output and guard totals are historical. See HtmlMarkerColorlessCycleFallback."
     },
     {
       "case": "untyped-parent",
@@ -7098,8 +7103,8 @@
       "case": "no-cycle-color-2",
       "source": "fixtures/docx/regressions/list-markers/HtmlMarkerCycleDefinitionOrderColor/source/no-cycle-color-2.docx",
       "sourceSha256": "4bd054346feaddfe2b0235212a550d41ccffe812e1a830b404196f5074c31b17",
-      "expectedCssColor": null,
-      "wordGuard": true,
+      "expectedCssColor": "#C08040",
+      "wordGuard": false,
       "path": "glyph",
       "cycleStyleIds": [
         "Loop0",
@@ -7232,14 +7237,15 @@
             ]
           }
         }
-      }
+      },
+      "evidenceStatus": "Colorless ordinary cycle fallback now matches retained Word capture; prior CLI/browser output and guard totals are historical. See HtmlMarkerColorlessCycleFallback."
     },
     {
       "case": "no-cycle-color-3",
       "source": "fixtures/docx/regressions/list-markers/HtmlMarkerCycleDefinitionOrderColor/source/no-cycle-color-3.docx",
       "sourceSha256": "09168f6047cd3e3ee2fdf427e9b4cc14bddcc648892d877cd964ffcbd4c03b92",
-      "expectedCssColor": null,
-      "wordGuard": true,
+      "expectedCssColor": "#C08040",
+      "wordGuard": false,
       "path": "glyph",
       "cycleStyleIds": [
         "Loop0",
@@ -7374,7 +7380,8 @@
             ]
           }
         }
-      }
+      },
+      "evidenceStatus": "Colorless ordinary cycle fallback now matches retained Word capture; prior CLI/browser output and guard totals are historical. See HtmlMarkerColorlessCycleFallback."
     }
   ],
   "promotedCases": [
