@@ -1008,8 +1008,8 @@
       "case": "CycleDefaultOwnColor-custom-default",
       "source": "fixtures/docx/regressions/list-markers/HtmlMarkerColorlessCycleFallback/source/CycleDefaultOwnColor-custom-default.docx",
       "sourceSha256": "b0878c1ed42f948f930a890af1d6b37b7aa408151964ff020b7a67f5274a7b9e",
-      "expectedCssColor": null,
-      "wordGuard": true,
+      "expectedCssColor": "#C08040",
+      "wordGuard": false,
       "path": "glyph",
       "cycleStyleIds": [
         "Loop0",
@@ -1145,7 +1145,8 @@
             ]
           }
         }
-      }
+      },
+      "evidenceStatus": "Absent Normal document-default fallback now matches retained Word capture; prior CLI/browser output and guard totals are historical. See HtmlMarkerAbsentNormalCycleDefaults."
     },
     {
       "case": "InheritedNormalFallbackColor-parents1-cycle2",

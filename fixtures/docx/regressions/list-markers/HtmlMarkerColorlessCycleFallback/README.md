@@ -42,3 +42,8 @@ Final checks: 672 target CLI pairs, 176 exact foreground changes and 496 unchang
 All 1,943 earlier rich HTML controls and the local-only plain-Markdown sequence/
 hash are unchanged. Full non-local suite: 15,291 passed, one existing skip
 (5 m 26 s). .NET Standard 2.0: 46 existing warnings and no errors.
+
+Absent Normal cases promoted in HtmlMarkerAbsentNormalCycleDefaults
+now match their retained Word captures. Source/PDF bytes are unchanged. Earlier
+CLI/browser output and guard totals here are historical for those cases. Other
+identity, definition-order and selected-in-cycle repair paths retain prior scope.
