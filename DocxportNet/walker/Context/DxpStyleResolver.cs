@@ -825,14 +825,29 @@ public sealed class DxpStyleResolver : DxpIStyleResolver
                 // A colorless repaired prefix can inherit Normal's fallback.
                 // Keep identity/default-flag import ambiguities on their old path.
                 var definitions = _styles?.Elements<Style>().ToArray() ?? Array.Empty<Style>();
+                if (definitions.Any(style => (style.Type == null || style.Type.InnerText == "paragraph") &&
+                    style.Default is { } flag && flag.InnerText is not ("0" or "false" or "off" or "1" or "true" or "on")))
+                    return null;
                 var normals = definitions.Where(style => string.Equals(style.StyleName?.Val?.Value,
                     DxpWordBuiltInStyleId.wdStyleNormal, StringComparison.OrdinalIgnoreCase)).ToArray();
+                if (normals.Length == 0)
+                {
+                    // Word supplies an implicit Normal from document defaults,
+                    // rather than the unrelated default style's own declarations.
+                    // Padded names and reserved-ID collisions still need import repair.
+                    var reservedIds = definitions.Where(style => string.Equals(style.StyleId?.Value,
+                        DxpWordBuiltInStyleId.wdStyleNormal, StringComparison.OrdinalIgnoreCase)).ToArray();
+                    if (definitions.Any(style => string.Equals(style.StyleName?.Val?.Value?.Trim(),
+                            DxpWordBuiltInStyleId.wdStyleNormal, StringComparison.OrdinalIgnoreCase)) ||
+                        reservedIds.Length > 1 ||
+                        (reservedIds.Length == 1 && reservedIds[0].Type is { } reservedType && reservedType.InnerText != "paragraph"))
+                        return null;
+                    return Read(_docDefaultRunProps);
+                }
                 if (normals.Length != 1 ||
                     (normals[0].Type is { } normalType && normalType.InnerText != "paragraph") ||
                     definitions.Any(style => !ReferenceEquals(style, normals[0]) && string.Equals(
-                        style.StyleId?.Value, DxpWordBuiltInStyleId.wdStyleNormal, StringComparison.OrdinalIgnoreCase)) ||
-                    definitions.Any(style => (style.Type == null || style.Type.InnerText == "paragraph") &&
-                        style.Default is { } flag && flag.InnerText is not ("0" or "false" or "off" or "1" or "true" or "on")))
+                        style.StyleId?.Value, DxpWordBuiltInStyleId.wdStyleNormal, StringComparison.OrdinalIgnoreCase)))
                     return null;
             }
             // Share the existing Normal fallback policy with a colorless prefix.
