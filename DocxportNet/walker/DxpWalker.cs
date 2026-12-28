@@ -878,7 +878,8 @@ public class DxpWalker
 
     private void WalkTableRow(TableRow tr, DxpDocumentContext d, DxpIVisitor v, DxpTableContext tableContext, DxpTableModel model, int rowIndex)
     {
-        bool isHeader = tr.TableRowProperties?.GetFirstChild<TableHeader>() != null;
+        bool isHeader = DxpTableStyleResolver.IsHeaderRow(tableContext.ResolvedStyle,
+            rowIndex, tr.TableRowProperties);
         var rowContext = new DxpTableRowContext(tableContext, rowIndex, isHeader, tr.TableRowProperties);
 
         using (v.VisitTableRowBegin(tr, rowContext, d))

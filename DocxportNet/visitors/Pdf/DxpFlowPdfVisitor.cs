@@ -9795,7 +9795,8 @@ public sealed class DxpFlowPdfVisitor : DxpVisitor, DxpIFieldEvalProvider, IDxpA
             paragraph.PreviousSibling() is DocumentFormat.OpenXml.Wordprocessing.Table previousTable &&
             previousTable.TableProperties?.TableStyle == null &&
             previousTable.Elements<TableRow>().Any(row =>
-                row.TableRowProperties?.GetFirstChild<TableHeader>() != null &&
+                row.TableRowProperties?.GetFirstChild<TableHeader>() is { } header &&
+                AttributeValue(header, "val") is not ("0" or "false" or "off") &&
                 row.TableRowProperties.GetFirstChild<TableRowHeight>()?.HeightType?.Value == HeightRuleValues.Exact) &&
             !paragraph.Descendants<DocumentFormat.OpenXml.Wordprocessing.Text>().Any())
             _headerHasTrailingUnstyledTableParagraph = true;
@@ -15698,12 +15699,6 @@ public sealed class DxpFlowPdfVisitor : DxpVisitor, DxpIFieldEvalProvider, IDxpA
                     ? 2 + 6
                     : 5 + 6);
         }
-        if (_sectionHasFooterTable && _container is Section bodySection &&
-            table.Elements<TableRow>().Count() >= 20 &&
-            table.Elements<TableRow>().FirstOrDefault()?.TableRowProperties?.GetFirstChild<TableHeader>() != null &&
-            _repeatingTableFooterClearanceApplied.Add(bodySection))
-            bodySection.PageSetup.BottomMargin = Unit.FromPoint(bodySection.PageSetup.BottomMargin.Point +
-                RepeatingTableFooterClearancePoints);
         if (_inHeader && _container is Cell)
             _nestedHeaderRowCount += table.Elements<TableRow>().Count();
         var previous = _table;
@@ -16368,6 +16363,12 @@ public sealed class DxpFlowPdfVisitor : DxpVisitor, DxpIFieldEvalProvider, IDxpA
 
     public override IDisposable VisitTableRowBegin(TableRow row, DxpITableRowContext rowContext, DxpIDocumentContext context)
     {
+        if (rowContext.Index == 0 && rowContext.IsHeader && _sectionHasFooterTable &&
+            _container is Section bodySection &&
+            rowContext.Table.Table.Elements<TableRow>().Count() >= 20 &&
+            _repeatingTableFooterClearanceApplied.Add(bodySection))
+            bodySection.PageSetup.BottomMargin = Unit.FromPoint(bodySection.PageSetup.BottomMargin.Point +
+                RepeatingTableFooterClearancePoints);
         var previous = _row;
         var previousLeftMargin = _rowLeftMarginPoints;
         var previousRightMargin = _rowRightMarginPoints;
