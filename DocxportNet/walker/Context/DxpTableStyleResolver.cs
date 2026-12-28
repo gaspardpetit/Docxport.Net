@@ -45,6 +45,26 @@ internal sealed class DxpTableStyleResolver
             baseTableStyle, baseCell, rightToLeft);
     }
 
+    public static bool IsHeaderRow(DxpResolvedTableStyle resolved, int rowIndex,
+        TableRowProperties? directProperties)
+    {
+        if (directProperties != null && ReadOnOff(directProperties, "tblHeader") is { } direct)
+            return direct;
+        if (rowIndex != 0 || !resolved.Look.FirstRow)
+            return false;
+
+        bool? inherited = null;
+        foreach (var style in resolved.StyleChain)
+            foreach (var conditional in style.Elements<TableStyleProperties>())
+            {
+                if (GetAttributeValue(conditional, "type") != "firstRow" ||
+                    FindFirstChildByLocalName(conditional, "trPr") is not { } properties)
+                    continue;
+                inherited = ReadOnOff(properties, "tblHeader") ?? inherited;
+            }
+        return inherited ?? false;
+    }
+
     public static DxpComputedTableCellStyle ComputeCellStyle(DxpResolvedTableStyle resolved, TableCellProperties? cellProperties, int rowIndex, int colIndex, int rowSpan, int colSpan)
     {
         var tableStyle = resolved.ComputedTableStyle;
