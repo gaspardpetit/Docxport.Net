@@ -1,3 +1,5 @@
+param([string]$ProbeFilter = '*')
+
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.IO.Compression
 
@@ -5,6 +7,7 @@ $probeDirectory = Join-Path $PSScriptRoot '../fixtures/docx/probes'
 $utf8 = [System.Text.UTF8Encoding]::new($false)
 
 function Write-Probe($name, $documentXml, $extraParts) {
+    if ($name -notlike $ProbeFilter) { return }
     $path = Join-Path $probeDirectory $name
     $stream = [System.IO.File]::Create($path)
     try {
@@ -54,3 +57,5 @@ Write-Probe 'shared-altchunk-table-cell-text.docx' ($prefix + '<w:tbl><w:tr><w:t
 }
 
 Write-Probe 'shared-line-number-continuous-sections.docx' ($prefix + '<w:p><w:pPr><w:sectPr><w:lnNumType w:countBy="1"/></w:sectPr></w:pPr><w:r><w:t>First section</w:t></w:r></w:p><w:p><w:r><w:t>Second section</w:t></w:r></w:p><w:sectPr><w:lnNumType w:countBy="1" w:restart="continuous"/></w:sectPr></w:body></w:document>') @{}
+
+Write-Probe 'shared-text-space-boundaries.docx' ($prefix + '<w:p><w:r><w:t xml:space="preserve">Preserved source words keep  two and    four spaces </w:t></w:r><w:r><w:rPr><w:b/></w:rPr><w:t xml:space="preserve">  across styled runs</w:t></w:r><w:r><w:t xml:space="preserve"> for a neutral exporter comparison paragraph.</w:t></w:r></w:p><w:p><w:r><w:t>  DefaultEdges  </w:t></w:r><w:r><w:t xml:space="preserve">   Three spaces follow the first word while unpreserved edge padding is ignored for this neutral paragraph.</w:t></w:r></w:p><w:p><w:r><w:t xml:space="preserve">Distinct separators include a nonbreaking&#xA0;space and a narrow&#x202F;space plus an explicit</w:t><w:tab/><w:t xml:space="preserve">tab before these final neutral words.</w:t></w:r></w:p>' + $suffix) @{}
