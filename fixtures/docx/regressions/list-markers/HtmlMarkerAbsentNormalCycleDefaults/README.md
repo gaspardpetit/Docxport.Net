@@ -18,3 +18,8 @@ hash are unchanged. Full non-local suite: 15,365 passed, one existing skip
 The full-suite and CLI comparisons use baseline c2fa7b9b. Rebased onto main
 4004ea37 (independent table vertical-alignment fix) before submission; all 2,667
 marker and table-alignment tests pass after rebase.
+
+Character Normal-ID cases promoted in HtmlMarkerCharacterNormalCycleDefaults
+now match their retained Word captures. Source/PDF bytes are unchanged. Earlier
+CLI/browser output and guard totals here are historical for those cases. Other
+identity, definition-order and selected-in-cycle repair paths retain prior scope.
