@@ -8752,8 +8752,8 @@
       "case": "character-id",
       "source": "fixtures/docx/regressions/list-markers/HtmlMarkerAbsentNormalCycleDefaults/source/character-id.docx",
       "sourceSha256": "61901c6972bd625459b14777c4e6b0c1d12f17f0eae843f6c427bee42e1d8be9",
-      "expectedCssColor": null,
-      "wordGuard": true,
+      "expectedCssColor": "#C08040",
+      "wordGuard": false,
       "path": "glyph",
       "cycleStyleIds": [
         "Loop0",
@@ -8887,7 +8887,8 @@
             ]
           }
         }
-      }
+      },
+      "evidenceStatus": "Character Normal-ID document-default fallback now matches retained Word capture; prior CLI/browser output and guard totals are historical. See HtmlMarkerCharacterNormalCycleDefaults."
     },
     {
       "case": "theme-tint",
