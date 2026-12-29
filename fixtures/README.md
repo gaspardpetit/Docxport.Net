@@ -50,3 +50,8 @@ All-caps styled runs check that source text transformations preserve the same sp
 The Word reference is
 `../truth/pdf-word/features/StyledRepeatedSpaces.pdf`. Regenerate the DOCX
 with `tools/doc-docx/Generate-StyledRepeatedSpaceProbe.py`.
+
+`docx/probes/shared-text-space-boundaries.docx` separates preserved repeated
+spaces, default `xml:space` edge trimming, nonbreaking spaces, and explicit tabs
+across runs. It is a source probe for all exporters. Regenerate only this input
+with `scripts/generate-shared-export-probes.ps1 -ProbeFilter shared-text-space-boundaries.docx`.

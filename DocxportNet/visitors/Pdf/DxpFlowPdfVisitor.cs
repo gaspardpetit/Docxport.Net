@@ -12386,8 +12386,7 @@ public sealed class DxpFlowPdfVisitor : DxpVisitor, DxpIFieldEvalProvider, IDxpA
             }
             return;
         }
-        var content = text.Space?.Value == SpaceProcessingModeValues.Preserve
-            ? text.Text : text.Text.Trim(' ', '\t', '\r', '\n');
+        var content = DxpPdfSourceSpaceRestorer.SignificantText(text);
         if (text.Space?.Value != SpaceProcessingModeValues.Preserve &&
             text.Text.EndsWith(' ') &&
             ReferenceEquals(text, sourceRun?.Descendants<DocumentFormat.OpenXml.Wordprocessing.Text>()

@@ -23,7 +23,7 @@ internal static class DxpPdfSourceSpaceRestorer
         var paragraphs = source.MainDocumentPart?.Document.Body?.Elements<Paragraph>()
             .Select(paragraph => string.Concat(paragraph.Descendants()
                 .Where(element => element is Text or NoBreakHyphen)
-                .Select(element => element is Text text ? text.Text : "-")))
+                .Select(element => element is Text text ? SignificantText(text) : "-")))
             .ToArray() ?? [];
         var starts = paragraphs.GroupBy(paragraph => string.Join("\0", Words(paragraph).Take(3)))
             .ToDictionary(group => group.Key, group => group.Count());
@@ -84,7 +84,7 @@ internal static class DxpPdfSourceSpaceRestorer
         insertionCount = 0;
         cursor = startPosition;
         var position = source.IndexOf(anchor, startPosition, StringComparison.Ordinal);
-        if (position < 0 || !string.IsNullOrWhiteSpace(source[startPosition..position]))
+        if (position < 0 || !source[startPosition..position].All(character => character == ' '))
             return false;
         var commands = TextCommand.Matches(content).Cast<Match>().ToArray();
         var candidates = new List<int>();
@@ -101,7 +101,7 @@ internal static class DxpPdfSourceSpaceRestorer
                 }
                 var found = source.IndexOf(text, probe, StringComparison.Ordinal);
                 if (found < 0 || found - probe > 35 ||
-                    !string.IsNullOrWhiteSpace(source[probe..found]))
+                    !source[probe..found].All(character => character == ' '))
                 {
                     aligned = false;
                     break;
@@ -112,7 +112,7 @@ internal static class DxpPdfSourceSpaceRestorer
         }
         if (candidates.Count != 1) return false;
         Match? previous = null;
-        var insertions = new List<int>();
+        var insertions = new List<(int Position, int Spaces)>();
         for (var index = candidates[0]; index < commands.Length; index++)
         {
             var command = commands[index];
@@ -122,7 +122,7 @@ internal static class DxpPdfSourceSpaceRestorer
                 continue;
             var found = source.IndexOf(text, position, StringComparison.Ordinal);
             if (found < 0 || found - position > 35 ||
-                !string.IsNullOrWhiteSpace(source[position..found]))
+                !source[position..found].All(character => character == ' '))
             {
                 if (text.Length > 0 && text.All(char.IsDigit)) continue;
                 return false;
@@ -133,19 +133,20 @@ internal static class DxpPdfSourceSpaceRestorer
                 var marker = RaisedMarkerBetween.Match(between);
                 if (marker.Success && found - position >= 2)
                 {
-                    insertions.Add(previous.Index + previous.Length);
-                    insertions.Add(previous.Index + previous.Length + marker.Groups["marker"].Index +
-                        marker.Groups["marker"].Length);
+                    var afterMarker = previous.Index + previous.Length + marker.Groups["marker"].Index +
+                        marker.Groups["marker"].Length;
+                    insertions.Add((previous.Index + previous.Length, 1));
+                    insertions.Add((afterMarker, found - position - 1));
                 }
                 between = ColorCommand.Replace(between, "");
                 var movement = PositionCommand.Match(between);
                 if (movement.Success && movement.Index == 0 && movement.Length == between.Length ||
                     UnderlineBlockPosition.IsMatch(between))
-                    insertions.Add(previous.Index + previous.Length);
+                    insertions.Add((previous.Index + previous.Length, found - position));
             }
             position = found + text.Length;
             previous = command;
-            if (string.IsNullOrWhiteSpace(source[position..]))
+            if (source[position..].All(character => character == ' '))
             {
                 cursor = source.Length;
                 break;
@@ -154,14 +155,22 @@ internal static class DxpPdfSourceSpaceRestorer
         if (cursor != source.Length) cursor = position;
         var builder = new StringBuilder(content);
         for (var index = insertions.Count - 1; index >= 0; index--)
-            builder.Insert(insertions[index], "\n( ) Tj");
+        {
+            var (insertionPosition, spaces) = insertions[index];
+            builder.Insert(insertionPosition, spaces == 1 ? "\n( ) Tj" :
+                "\n/Span <</ActualText (" + new string(' ', spaces) + ")>> BDC\n( ) Tj\nEMC");
+        }
         revised = builder.ToString();
-        insertionCount = insertions.Count;
+        insertionCount = insertions.Sum(insertion => insertion.Spaces);
         return true;
     }
 
     private static string[] Words(string text) => text.Split((char[]?)null,
         StringSplitOptions.RemoveEmptyEntries);
+
+    internal static string SignificantText(Text text) =>
+        text.Space?.Value == DocumentFormat.OpenXml.SpaceProcessingModeValues.Preserve
+            ? text.Text : text.Text.Trim(' ', '\t', '\r', '\n');
 
     private static bool TryDecode(string literal, out string text)
     {
