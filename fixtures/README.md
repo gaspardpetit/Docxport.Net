@@ -60,3 +60,8 @@ with `scripts/generate-shared-export-probes.ps1 -ProbeFilter shared-text-space-b
 complex reference fields, forward and backward bookmark targets, and an unlinked
 control. It can be reused by all exporters. Regenerate it with
 `scripts/generate-shared-export-probes.ps1 -ProbeFilter shared-reference-field-hyperlinks.docx`.
+
+`docx/probes/shared-locked-page-fields.docx` combines locked simple and complex
+`PAGE` fields with multiple cached text runs and unlocked controls on two pages.
+Regenerate it with
+`scripts/generate-shared-export-probes.ps1 -ProbeFilter shared-locked-page-fields.docx`.

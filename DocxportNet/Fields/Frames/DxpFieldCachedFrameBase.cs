@@ -11,6 +11,7 @@ internal abstract class DxpFieldCachedFrameBase : DxpMiddleware, DxpIFieldEvalFr
     private bool _inCachedResult;
     private readonly string? _instructionText;
     private bool _pushedFieldContext;
+    private bool _fieldLocked;
 
     public override DxpIVisitor? Next { get; }
 
@@ -20,6 +21,8 @@ internal abstract class DxpFieldCachedFrameBase : DxpMiddleware, DxpIFieldEvalFr
         Next = next;
         _instructionText = instructionText;
     }
+
+    internal void SetFieldLocked(bool locked) => _fieldLocked = locked;
 
     public override void VisitComplexFieldInstruction(FieldCode instr, string text, DxpIDocumentContext d)
     {
@@ -48,6 +51,7 @@ internal abstract class DxpFieldCachedFrameBase : DxpMiddleware, DxpIFieldEvalFr
     public override IDisposable VisitSimpleFieldBegin(SimpleField fld, DxpIDocumentContext d)
     {
         _inCachedResult = true;
+        _fieldLocked = fld.FieldLock?.Value == true;
         PushFieldContext(d);
         return DxpDisposable.Create(() => {
             _inCachedResult = false;
@@ -105,7 +109,8 @@ internal abstract class DxpFieldCachedFrameBase : DxpMiddleware, DxpIFieldEvalFr
         d.CurrentFields.FieldStack.Push(new FieldFrame {
             SeenSeparate = true,
             InResult = true,
-            InstructionText = _instructionText
+            InstructionText = _instructionText,
+            IsLocked = _fieldLocked
         });
         _pushedFieldContext = true;
     }

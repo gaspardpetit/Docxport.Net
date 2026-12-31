@@ -14047,6 +14047,7 @@ public sealed class DxpFlowPdfVisitor : DxpVisitor, DxpIFieldEvalProvider, IDxpA
         }
         if (_paragraph != null && !string.IsNullOrEmpty(text) &&
             context.CurrentFields.Current is { InstructionText: string instruction } frame &&
+            !frame.IsLocked &&
             Regex.IsMatch(instruction, @"^\s*PAGE(?:\s|$)", RegexOptions.IgnoreCase) &&
             !Regex.IsMatch(instruction, @"\\\*\s*(?!MERGEFORMAT\b)\w+", RegexOptions.IgnoreCase))
         {
