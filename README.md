@@ -218,6 +218,14 @@ docxport modern.docx -o modern.json   # JSON metadata in a file
 
 Metadata includes core properties, available statistics and languages, and flags for tracked changes and comments. Conversion fidelity depends on the structures in the source. Without `-o`, `--format=docx` writes `<name>.resolved.docx`, `--format=doc` writes `<name>.plain.doc`, `--format=pdf` writes `<name>.pdf`, and `--format=metadata` writes JSON to stdout. Other formats write beside the input with the selected output extension.
 
+Use `--simplify` to consolidate eligible runs and text nodes in a copy of a DOCX package. It writes `<name>.simplified.docx` beside the input by default and prints a summary of changes.
+
+```bash
+docxport modern.docx --simplify --remove-proof-errors -o cleaned.docx
+```
+
+See the [DOCX cleanup options](docs/docx-simplification.md#cli).
+
 Self-contained binaries for Windows/Linux/macOS are also published on GitHub Releases.
 PDF export uses Pdfxport's Windows font discovery on Windows. On Linux and macOS
 it uses fontconfig when available, with a small set of file-path fallbacks.

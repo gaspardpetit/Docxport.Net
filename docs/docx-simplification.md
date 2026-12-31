@@ -17,6 +17,19 @@ DxpDocxSimplifier.Simplify("input.docx", "output.docx");
 
 The document-level API returns a result containing `DocumentBytes` and a report with `PartsChanged`, `ParagraphsVisited`, `RunsMerged`, `TextNodesMerged`, `ProofErrorsRemoved`, `NoProofRemoved`, `RsidAttributesRemoved`, `RsidElementsRemoved`, and `GoBackBookmarksRemoved`. Counts describe actual structural changes, not estimates of rendering equivalence. If nothing changes, the returned bytes are identical to the input (in a separate array).
 
+## CLI
+
+```sh
+docxport input.docx --simplify
+docxport input.docx --simplify -o cleaned.docx --remove-proof-errors --remove-rsid-info
+```
+
+`--simplify` uses the standalone package API and prints a summary of changes. It writes `<name>.simplified.docx` beside the input by default. Use `-o` or `--output` for a different DOCX path.
+
+Run merging and text-node consolidation are enabled by default. Pass `--no-merge-runs` or `--no-consolidate-text` to disable them independently. To run only the removal options you select, pass both switches.
+
+Optional removals are available through `--remove-proof-errors`, `--remove-no-proof`, `--remove-rsid-info`, and `--remove-go-back-bookmark`.
+
 ## Options and compatibility
 
 | C# / JavaScript option | Default | Behavior |

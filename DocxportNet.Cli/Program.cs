@@ -1,3 +1,4 @@
+using DocumentFormat.OpenXml.Packaging;
 using DocxportNet;
 using DocxportNet.API;
 using DocxportNet.Fields;
@@ -28,19 +29,21 @@ if (args.Contains("--version") || args.Contains("-v"))
 string? inputPath = null;
 string? outputPath = null;
 string format = "markdown";
-string tracked = "accept";
+string? tracked = null;
 bool plainOutput = false;
 bool htmlDetectHeadings = true;
 bool htmlParagraphMetadata = false;
 bool showProgress = true;
 bool formatExplicit = false;
+bool simplify = false;
+var simplification = new DxpDocxSimplificationOptions();
 var cliVariables = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
 var includePaths = new List<string>();
 var fontDirectories = new List<string>();
 var databaseConnections = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
 string? varsPath = null;
 LogLevel logLevel = LogLevel.Warning;
-DxpFieldEvalExportMode fieldMode = DxpFieldEvalExportMode.Cache;
+DxpFieldEvalExportMode? requestedFieldMode = null;
 
 for (int i = 0; i < args.Length; i++)
 {
@@ -80,8 +83,22 @@ for (int i = 0; i < args.Length; i++)
         htmlParagraphMetadata = true;
     else if (arg.Equals("--no-progress", StringComparison.OrdinalIgnoreCase))
         showProgress = false;
+    else if (arg.Equals("--simplify", StringComparison.OrdinalIgnoreCase))
+        simplify = true;
+    else if (arg.Equals("--no-merge-runs", StringComparison.OrdinalIgnoreCase))
+        simplification.MergeEquivalentRuns = false;
+    else if (arg.Equals("--no-consolidate-text", StringComparison.OrdinalIgnoreCase))
+        simplification.ConsolidateTextNodes = false;
+    else if (arg.Equals("--remove-proof-errors", StringComparison.OrdinalIgnoreCase))
+        simplification.RemoveProofErrors = true;
+    else if (arg.Equals("--remove-no-proof", StringComparison.OrdinalIgnoreCase))
+        simplification.RemoveNoProof = true;
+    else if (arg.Equals("--remove-rsid-info", StringComparison.OrdinalIgnoreCase))
+        simplification.RemoveRsidInfo = true;
+    else if (arg.Equals("--remove-go-back-bookmark", StringComparison.OrdinalIgnoreCase))
+        simplification.RemoveGoBackBookmark = true;
     else if (arg.StartsWith("--fields=", StringComparison.OrdinalIgnoreCase))
-        fieldMode = ParseFieldMode(arg[(arg.IndexOf('=') + 1)..]);
+        requestedFieldMode = ParseFieldMode(arg[(arg.IndexOf('=') + 1)..]);
     else if (arg.Equals("--fields", StringComparison.OrdinalIgnoreCase))
     {
         if (i + 1 >= args.Length)
@@ -89,7 +106,7 @@ for (int i = 0; i < args.Length; i++)
             Console.Error.WriteLine("--fields requires a value.");
             return;
         }
-        fieldMode = ParseFieldMode(args[++i]);
+        requestedFieldMode = ParseFieldMode(args[++i]);
     }
     else if (arg.StartsWith("--vars=", StringComparison.OrdinalIgnoreCase))
         varsPath = arg[(arg.IndexOf('=') + 1)..];
@@ -213,6 +230,27 @@ for (int i = 0; i < args.Length; i++)
         inputPath = arg;
 }
 
+if (simplify)
+{
+    if (formatExplicit && !format.Equals("docx", StringComparison.OrdinalIgnoreCase))
+        SimplificationError("--simplify requires DOCX output.");
+    else if (tracked != null || requestedFieldMode.HasValue || plainOutput || !htmlDetectHeadings
+        || htmlParagraphMetadata || varsPath != null || cliVariables.Count > 0 || includePaths.Count > 0
+        || databaseConnections.Count > 0 || fontDirectories.Count > 0)
+        SimplificationError("--simplify cannot be combined with export options for fields, tracked changes, HTML, plain output, or PDF fonts.");
+    else
+        SimplifyDocx(inputPath, outputPath, simplification);
+    return;
+}
+
+if (!simplification.MergeEquivalentRuns || !simplification.ConsolidateTextNodes
+    || simplification.RemoveProofErrors || simplification.RemoveNoProof
+    || simplification.RemoveRsidInfo || simplification.RemoveGoBackBookmark)
+{
+    SimplificationError("DOCX cleanup options require --simplify.");
+    return;
+}
+
 if (string.IsNullOrWhiteSpace(inputPath))
 {
     Console.Error.WriteLine("Input DOC or DOCX path is required.");
@@ -235,7 +273,8 @@ foreach (string directory in fontDirectories)
     }
 }
 
-DxpTrackedChangeMode trackedMode = ParseTrackedChangeMode(tracked);
+DxpTrackedChangeMode trackedMode = ParseTrackedChangeMode(tracked ?? "accept");
+DxpFieldEvalExportMode fieldMode = requestedFieldMode ?? DxpFieldEvalExportMode.Cache;
 
 if (!formatExplicit && !string.IsNullOrWhiteSpace(outputPath))
 {
@@ -303,6 +342,70 @@ switch (format.ToLowerInvariant())
         Console.Error.WriteLine($"Unknown format '{format}'. Expected markdown|html|text|docx|doc|pdf|metadata.");
         PrintHelp();
         break;
+}
+
+static void SimplifyDocx(string? inputPath, string? outputPath, DxpDocxSimplificationOptions options)
+{
+    if (string.IsNullOrWhiteSpace(inputPath) ||
+        !string.Equals(Path.GetExtension(inputPath), ".docx", StringComparison.OrdinalIgnoreCase))
+    {
+        SimplificationError("--simplify requires a .docx input path.");
+        return;
+    }
+
+    outputPath ??= Path.ChangeExtension(inputPath, ".simplified.docx");
+    if (!string.Equals(Path.GetExtension(outputPath), ".docx", StringComparison.OrdinalIgnoreCase))
+    {
+        SimplificationError("--simplify requires a .docx output path.");
+        return;
+    }
+
+    try
+    {
+        string source = Path.GetFullPath(inputPath);
+        string destination = Path.GetFullPath(outputPath);
+        var comparison = OperatingSystem.IsWindows() ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal;
+        if (string.Equals(source, destination, comparison))
+        {
+            SimplificationError("Use a different output path to preserve the input.");
+            return;
+        }
+
+        var result = DxpDocxSimplifier.Simplify(File.ReadAllBytes(source), options);
+        string directory = Path.GetDirectoryName(destination)!;
+        Directory.CreateDirectory(directory);
+        // Replace the directory entry only after writing a complete document.
+        string temporaryPath = Path.Combine(directory, Path.GetRandomFileName());
+        var temporaryFile = new FileStream(temporaryPath, FileMode.CreateNew, FileAccess.Write);
+        try
+        {
+            using (temporaryFile)
+                temporaryFile.Write(result.DocumentBytes);
+            File.Move(temporaryPath, destination, overwrite: true);
+        }
+        finally
+        {
+            File.Delete(temporaryPath);
+        }
+
+        var report = result.Report;
+        Console.WriteLine($"Wrote simplified DOCX to {outputPath}");
+        Console.WriteLine($"Changed {report.PartsChanged} parts, merged {report.RunsMerged} runs and {report.TextNodesMerged} text nodes.");
+        Console.WriteLine($"Removed {report.ProofErrorsRemoved} proofing markers, {report.NoProofRemoved} noProof declarations, " +
+            $"{report.RsidAttributesRemoved} RSID attributes, {report.RsidElementsRemoved} RSID elements, " +
+            $"and {report.GoBackBookmarksRemoved} _GoBack bookmark pairs.");
+    }
+    catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException
+        or OpenXmlPackageException or FileFormatException or System.Xml.XmlException)
+    {
+        SimplificationError($"Could not simplify the DOCX. {ex.Message}");
+    }
+}
+
+static void SimplificationError(string message)
+{
+    Console.Error.WriteLine(message);
+    Environment.ExitCode = 1;
 }
 
 static void ExportMetadata(string inputPath, string? outputPath)
@@ -548,6 +651,7 @@ static void PrintHelp()
     Console.WriteLine($"""
 docxport ({GetVersion()})
 Usage: docxport <input.doc|input.docx> [--format=markdown|html|text|docx|doc|pdf|metadata] [--tracked=accept|reject|inline|split] [--plain] [--html-no-headings] [--html-paragraph-metadata] [--fields=evaluate|cache|none] [--no-progress] [-o|--output=path] [--vars=path] [-D name=value] [--include-path=directory] [--font-dir=directory] [--database=[LABEL=]CONNECTION_STRING]
+       docxport <input.docx> --simplify [-o|--output=path] [cleanup options]
 
 Options:
   --format=...   Output format (default: markdown); metadata emits JSON to stdout unless -o is supplied.
@@ -573,6 +677,16 @@ Options:
   --no-progress  Disable the interactive progress bar and paragraph-counting pre-pass.
   -v, --version  Show CLI version
   -h, --help     Show this help
+
+DOCX cleanup:
+  --simplify                 Consolidate eligible runs and text nodes in a copy of the DOCX.
+                             Defaults to <name>.simplified.docx beside the input.
+  --no-merge-runs            Keep eligible adjacent runs separate.
+  --no-consolidate-text      Keep eligible adjacent text nodes separate.
+  --remove-proof-errors     Remove spelling and grammar range markers.
+  --remove-no-proof         Remove noProof declarations in runs and styles.
+  --remove-rsid-info        Remove RSID editing-session metadata.
+  --remove-go-back-bookmark Remove complete _GoBack bookmark pairs.
 """);
 }
 
