@@ -7482,8 +7482,8 @@
       "case": "padded-name",
       "source": "fixtures/docx/regressions/list-markers/HtmlMarkerAbsentNormalCycleDefaults/source/padded-name.docx",
       "sourceSha256": "f40270b3c2a6a3060ca75580965c6ffbc9ab75258ae1df5a02dc260967938596",
-      "expectedCssColor": null,
-      "wordGuard": true,
+      "expectedCssColor": "#00FF00",
+      "wordGuard": false,
       "path": "glyph",
       "cycleStyleIds": [
         "Loop0",
@@ -7500,7 +7500,6 @@
         "a2b",
         "a3b"
       ],
-      "guardReason": "Padded Normal names retain the prior identity-repair path.",
       "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerAbsentNormalCycleDefaults/source/padded-name.pdf",
       "wordPdfSha256": "9cf8bfc31769de3e58e95c8a14673bdb6e89293b9cdb0541fb94a9a2bcaa50d6",
       "wordGlyphRgb": "00FF00",
@@ -7618,7 +7617,9 @@
             ]
           }
         }
-      }
+      },
+      "evidenceStatus": "Padded Normal fallback now matches retained Word capture; prior CLI/browser output and guard totals are historical. See HtmlMarkerPaddedNormalCycleFallback.",
+      "historicalGuardReason": "Padded Normal names retain the prior identity-repair path."
     },
     {
       "case": "alias-normal",
