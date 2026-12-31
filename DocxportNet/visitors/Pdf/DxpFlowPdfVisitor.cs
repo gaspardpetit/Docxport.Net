@@ -12197,7 +12197,8 @@ public sealed class DxpFlowPdfVisitor : DxpVisitor, DxpIFieldEvalProvider, IDxpA
     public override IDisposable VisitSimpleFieldBegin(SimpleField field, DxpIDocumentContext context)
     {
         var instruction = field.Instruction?.Value;
-        if (!DxpFieldInstructionClassifier.IsHyperlinkInstruction(instruction))
+        if (!DxpFieldInstructionClassifier.IsHyperlinkInstruction(instruction) &&
+            !DxpFieldInstructionClassifier.TryGetHyperlinkedReferenceName(instruction, out _))
             return DxpDisposable.Empty;
 
         VisitComplexFieldBegin(new FieldChar { FieldCharType = FieldCharValues.Begin }, context);
@@ -12223,7 +12224,13 @@ public sealed class DxpFlowPdfVisitor : DxpVisitor, DxpIFieldEvalProvider, IDxpA
     {
         if (_paragraph == null || !_complexFieldLinks.TryPeek(out var field))
             return;
-        var parsed = new DxpFieldParser().Parse(field.Instruction.ToString()).Ast;
+        var instruction = field.Instruction.ToString();
+        if (DxpFieldInstructionClassifier.TryGetHyperlinkedReferenceName(instruction, out var bookmark))
+        {
+            _activeHyperlink = _paragraph.AddHyperlink(bookmark);
+            return;
+        }
+        var parsed = new DxpFieldParser().Parse(instruction).Ast;
         if (!string.Equals(parsed.FieldType, "HYPERLINK", StringComparison.OrdinalIgnoreCase) ||
             !DxpFieldTokenization.TryGetFirstToken(parsed.ArgumentsText, out var target) ||
             !Uri.TryCreate(target, UriKind.Absolute, out var uri) ||

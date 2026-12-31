@@ -18,7 +18,8 @@ internal sealed class DxpCachedFieldFrameFactory
         if (evaluateDateTimeFields && DxpFieldInstructionClassifier.IsDateTimeInstruction(instruction))
             return new DxpDateTimeFieldEvalFrame(next, eval, logger, instruction);
 
-        if (DxpFieldInstructionClassifier.IsHyperlinkInstruction(instruction))
+        if (DxpFieldInstructionClassifier.IsHyperlinkInstruction(instruction) ||
+            DxpFieldInstructionClassifier.TryGetHyperlinkedReferenceName(instruction, out _))
         {
             DxpIVisitor terminal = next;
             while (terminal is DxpMiddleware middleware && middleware.Next != null)

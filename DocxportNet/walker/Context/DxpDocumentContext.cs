@@ -4,6 +4,7 @@ using DocumentFormat.OpenXml.Packaging;
 using DocumentFormat.OpenXml.Wordprocessing;
 using DocxportNet.API;
 using DocxportNet.Core;
+using DocxportNet.Fields.Eval;
 using DocxportNet.Walker.Parts;
 using DocxportNet.Walker.State;
 
@@ -429,6 +430,39 @@ public class DxpDocumentContext : DxpIDocumentContext, IDxpMutableDocumentContex
                 var a = link.Anchor?.Value;
                 if (!string.IsNullOrEmpty(a))
                     set.Add(a!);
+            }
+            var instructions = new Stack<System.Text.StringBuilder?>();
+            foreach (var element in root.Descendants())
+            {
+                if (element is SimpleField simple &&
+                    DxpFieldInstructionClassifier.TryGetHyperlinkedReferenceName(simple.Instruction?.Value,
+                        out var simpleBookmark))
+                    set.Add(simpleBookmark);
+                if (element is FieldChar marker)
+                {
+                    if (marker.FieldCharType?.Value == FieldCharValues.Begin)
+                    {
+                        if (instructions.Count > 0)
+                            instructions.Peek()?.Append('{');
+                        instructions.Push(new System.Text.StringBuilder());
+                    }
+                    else if (marker.FieldCharType?.Value == FieldCharValues.Separate && instructions.Count > 0)
+                    {
+                        var instruction = instructions.Pop();
+                        if (DxpFieldInstructionClassifier.TryGetHyperlinkedReferenceName(instruction?.ToString(),
+                                out var bookmark))
+                            set.Add(bookmark);
+                        instructions.Push(null);
+                    }
+                    else if (marker.FieldCharType?.Value == FieldCharValues.End && instructions.Count > 0)
+                    {
+                        instructions.Pop();
+                        if (instructions.Count > 0)
+                            instructions.Peek()?.Append('}');
+                    }
+                }
+                else if (element is FieldCode code && instructions.Count > 0)
+                    instructions.Peek()?.Append(code.Text);
             }
         }
 

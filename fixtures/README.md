@@ -55,3 +55,8 @@ with `tools/doc-docx/Generate-StyledRepeatedSpaceProbe.py`.
 spaces, default `xml:space` edge trimming, nonbreaking spaces, and explicit tabs
 across runs. It is a source probe for all exporters. Regenerate only this input
 with `scripts/generate-shared-export-probes.ps1 -ProbeFilter shared-text-space-boundaries.docx`.
+
+`docx/probes/shared-reference-field-hyperlinks.docx` combines simple and split
+complex reference fields, forward and backward bookmark targets, and an unlinked
+control. It can be reused by all exporters. Regenerate it with
+`scripts/generate-shared-export-probes.ps1 -ProbeFilter shared-reference-field-hyperlinks.docx`.
