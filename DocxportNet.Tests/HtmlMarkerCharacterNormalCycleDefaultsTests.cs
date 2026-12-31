@@ -90,7 +90,7 @@ public sealed class HtmlMarkerCharacterNormalCycleDefaultsTests
     [InlineData("FALSE")]
     public void UnknownDefaultFlagsRetainThePreviousImportPath(string value)
     {
-        AssertRetainedImportPath(styles =>
+        AssertMarkerColor(styles =>
         {
             var extra = new Style(new StyleName { Val = "Unrelated default" }) {
                 Type = StyleValues.Paragraph, StyleId = "UnrelatedDefault" };
@@ -106,7 +106,7 @@ public sealed class HtmlMarkerCharacterNormalCycleDefaultsTests
     [InlineData("NORMAL")]
     public void CharacterNormalNameCollisionsRetainThePreviousImportPath(string name)
     {
-        AssertRetainedImportPath(styles => styles.Append(new Style(new StyleName { Val = name }) {
+        AssertMarkerColor(styles => styles.Append(new Style(new StyleName { Val = name }) {
             Type = StyleValues.Character, StyleId = "CharacterNormal" }));
     }
 
@@ -116,20 +116,20 @@ public sealed class HtmlMarkerCharacterNormalCycleDefaultsTests
     [InlineData("NORMAL")]
     public void ReservedIdCollisionsRetainThePreviousImportPath(string id)
     {
-        AssertRetainedImportPath(styles => styles.Append(new Style(new StyleName { Val = "Collision" }) {
+        AssertMarkerColor(styles => styles.Append(new Style(new StyleName { Val = "Collision" }) {
             Type = StyleValues.Character, StyleId = id }));
     }
 
     [Theory]
     [InlineData("table")]
     [InlineData("numbering")]
-    public void OtherReservedIdTypesRetainThePreviousImportPath(string type)
+    public void TableAndNumberingIdsUseParagraphDocumentDefaults(string type)
     {
-        AssertRetainedImportPath(styles => styles.Elements<Style>()
-            .Single(style => style.StyleId?.Value == "Normal").Type = type == "table" ? StyleValues.Table : StyleValues.Numbering);
+        AssertMarkerColor(styles => styles.Elements<Style>()
+            .Single(style => style.StyleId?.Value == "Normal").Type = type == "table" ? StyleValues.Table : StyleValues.Numbering, "#C08040");
     }
 
-    private static void AssertRetainedImportPath(Action<Styles> mutate)
+    private static void AssertMarkerColor(Action<Styles> mutate, string? expected = null)
     {
         using var stream = new MemoryStream();
         stream.Write(File.ReadAllBytes(Path.Combine(Root(),
@@ -140,8 +140,8 @@ public sealed class HtmlMarkerCharacterNormalCycleDefaultsTests
         var markers = new HtmlParser().ParseDocument(DxpExport.ExportToString(document,
             new DxpHtmlVisitor(DxpHtmlVisitorConfig.CreateRichConfig()))).QuerySelectorAll(".dxp-marker");
         Assert.Equal(3, markers.Length);
-        Assert.All(markers, marker => Assert.DoesNotContain((marker.GetAttribute("style") ?? "").Split(';'),
-            property => property.StartsWith("color:", StringComparison.Ordinal)));
+        Assert.All(markers, marker => Assert.Equal(expected == null ? null : "color:" + expected,
+            (marker.GetAttribute("style") ?? "").Split(';').FirstOrDefault(property => property.StartsWith("color:", StringComparison.Ordinal))));
     }
 
 }
