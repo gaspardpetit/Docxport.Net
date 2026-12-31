@@ -539,6 +539,7 @@ public static class DxpExport
                             FieldEvaluationFilter = options?.FieldEvaluationFilter ??
                                 (visitor is IDxpLayoutAwareFieldVisitor
                                     ? instruction => !DxpFieldInstructionClassifier.IsPageInstruction(instruction) &&
+                                        !DxpFieldInstructionClassifier.TryGetDynamicPageRefName(instruction, out _) &&
                                         !DxpFieldInstructionClassifier.IsStyleRefInstruction(instruction) &&
                                         !DxpFieldInstructionClassifier.IsHyperlinkInstruction(instruction)
                                     : preserveDocxFields

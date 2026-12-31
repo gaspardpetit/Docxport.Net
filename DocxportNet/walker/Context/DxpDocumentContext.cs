@@ -435,8 +435,10 @@ public class DxpDocumentContext : DxpIDocumentContext, IDxpMutableDocumentContex
             foreach (var element in root.Descendants())
             {
                 if (element is SimpleField simple &&
-                    DxpFieldInstructionClassifier.TryGetHyperlinkedReferenceName(simple.Instruction?.Value,
-                        out var simpleBookmark))
+                    (DxpFieldInstructionClassifier.TryGetHyperlinkedReferenceName(simple.Instruction?.Value,
+                        out var simpleBookmark) ||
+                     DxpFieldInstructionClassifier.TryGetDynamicPageRefName(simple.Instruction?.Value,
+                        out simpleBookmark)))
                     set.Add(simpleBookmark);
                 if (element is FieldChar marker)
                 {
@@ -450,7 +452,9 @@ public class DxpDocumentContext : DxpIDocumentContext, IDxpMutableDocumentContex
                     {
                         var instruction = instructions.Pop();
                         if (DxpFieldInstructionClassifier.TryGetHyperlinkedReferenceName(instruction?.ToString(),
-                                out var bookmark))
+                                out var bookmark) ||
+                            DxpFieldInstructionClassifier.TryGetDynamicPageRefName(instruction?.ToString(),
+                                out bookmark))
                             set.Add(bookmark);
                         instructions.Push(null);
                     }

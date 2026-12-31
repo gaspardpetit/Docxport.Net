@@ -42,8 +42,9 @@ public sealed class PdfReferenceFieldLinkTests
         var action = Assert.IsType<UglyToad.PdfPig.Actions.GoToAction>(parsedLink.Action);
         Assert.Equal(forward ? 2 : 1, action.Destination.PageNumber);
         var pageText = textPdf.GetPage(forward ? 1 : 2).Text;
-        Assert.Contains(kind == "REF" && mode == DxpFieldEvalExportMode.Evaluate
-            ? "TargetValue" : "CachedLink", pageText);
+        var expectedText = kind == "PAGEREF" ? forward ? "2" : "1" :
+            mode == DxpFieldEvalExportMode.Evaluate ? "TargetValue" : "CachedLink";
+        Assert.Contains(expectedText, pageText);
         Assert.Contains("BeforeField", pageText);
         Assert.Contains("AfterField", pageText);
         var bounds = link.Elements.GetRectangle("/Rect");

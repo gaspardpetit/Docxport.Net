@@ -441,6 +441,7 @@ public sealed class DxpFlowPdfVisitor : DxpVisitor, DxpIFieldEvalProvider, IDxpA
     private double? _documentDefaultParagraphAfterPoints;
     private int _sectionCount;
     private string? _sectionPageNumberFormat;
+    private readonly Dictionary<string, string?> _pageReferenceFormats = new(StringComparer.Ordinal);
     private double _sectionBaseTopMarginPoints;
     private bool _sectionOtherHeaderTableRaisedTopMargin;
     private double? _gridLinePitchPoints;
@@ -1133,6 +1134,7 @@ public sealed class DxpFlowPdfVisitor : DxpVisitor, DxpIFieldEvalProvider, IDxpA
     public override IDisposable VisitDocumentBegin(WordprocessingDocument doc, DxpIDocumentContext context)
     {
         _sourceWordDocument = doc;
+        ReadPageReferenceFormats(doc);
         _textBoxTextColor = null;
         _safeClosingMarkTokens.Clear();
         _numberingResolver = new DxpNumberingResolver(doc);
@@ -2534,10 +2536,7 @@ public sealed class DxpFlowPdfVisitor : DxpVisitor, DxpIFieldEvalProvider, IDxpA
             ? charSpace / 4096.0 : null;
         _sectionCount++;
         var pageNumberFormat = properties.GetFirstChild<PageNumberType>()?.Format?.Value;
-        _sectionPageNumberFormat = pageNumberFormat == NumberFormatValues.UpperRoman ? "ROMAN" :
-            pageNumberFormat == NumberFormatValues.LowerRoman ? "roman" :
-            pageNumberFormat == NumberFormatValues.UpperLetter ? "ALPHABETIC" :
-            pageNumberFormat == NumberFormatValues.LowerLetter ? "alphabetic" : null;
+        _sectionPageNumberFormat = NativePageNumberFormat(pageNumberFormat);
         var page = _section.PageSetup;
         page.MirrorMargins = _mirrorMargins && !_gutterAtTop;
         page.DifferentFirstPageHeaderFooter = properties.GetFirstChild<TitlePage>() != null;
@@ -14048,12 +14047,14 @@ public sealed class DxpFlowPdfVisitor : DxpVisitor, DxpIFieldEvalProvider, IDxpA
         if (_paragraph != null && !string.IsNullOrEmpty(text) &&
             context.CurrentFields.Current is { InstructionText: string instruction } frame &&
             !frame.IsLocked &&
-            Regex.IsMatch(instruction, @"^\s*PAGE(?:\s|$)", RegexOptions.IgnoreCase) &&
-            !Regex.IsMatch(instruction, @"\\\*\s*(?!MERGEFORMAT\b)\w+", RegexOptions.IgnoreCase))
+            (Regex.IsMatch(instruction, @"^\s*PAGE(?:\s|$)", RegexOptions.IgnoreCase) &&
+             !Regex.IsMatch(instruction, @"\\\*\s*(?!MERGEFORMAT\b)\w+", RegexOptions.IgnoreCase) ||
+             DxpFieldInstructionClassifier.TryGetDynamicPageRefName(instruction, out var referenceName) &&
+             _pageReferenceFormats.ContainsKey(referenceName)))
         {
             if (_renderedPageFields.Add(frame))
             {
-                var fieldSpan = _paragraph.AddFormattedText();
+                var fieldSpan = _activeHyperlink?.AddFormattedText() ?? _paragraph.AddFormattedText();
                 if (_runStyle is { } runStyle)
                 {
                     fieldSpan.Bold = runStyle.Bold;
@@ -14066,7 +14067,10 @@ public sealed class DxpFlowPdfVisitor : DxpVisitor, DxpIFieldEvalProvider, IDxpA
                     if (runStyle.FontName is string font && _availableFontFamilies.Contains(font))
                         fieldSpan.Font.Name = font;
                 }
-                fieldSpan.AddPageField().Format = _sectionPageNumberFormat;
+                if (DxpFieldInstructionClassifier.TryGetDynamicPageRefName(instruction, out var bookmark))
+                    fieldSpan.AddPageRefField(bookmark).Format = _pageReferenceFormats[bookmark] ?? string.Empty;
+                else
+                    fieldSpan.AddPageField().Format = _sectionPageNumberFormat ?? string.Empty;
             }
             return;
         }
@@ -14076,6 +14080,29 @@ public sealed class DxpFlowPdfVisitor : DxpVisitor, DxpIFieldEvalProvider, IDxpA
                 RegexOptions.IgnoreCase) is { Success: true } styleMatch)
             _styleRefHeaders.Add((styleMatch.Groups["name"].Value, text));
         AddStyledText(text);
+    }
+
+    private static string? NativePageNumberFormat(NumberFormatValues? format) =>
+        format == NumberFormatValues.UpperRoman ? "ROMAN" :
+        format == NumberFormatValues.LowerRoman ? "roman" :
+        format == NumberFormatValues.UpperLetter ? "ALPHABETIC" :
+        format == NumberFormatValues.LowerLetter ? "alphabetic" : null;
+
+    private void ReadPageReferenceFormats(WordprocessingDocument document)
+    {
+        _pageReferenceFormats.Clear();
+        if (document.MainDocumentPart?.Document.Body is not { } body)
+            return;
+        foreach (var section in DxpSections.SplitDocumentBodyIntoSections(body))
+        {
+            var format = section.Properties.GetFirstChild<PageNumberType>()?.Format?.Value;
+            var nativeFormat = NativePageNumberFormat(format);
+            if (format != null && format != NumberFormatValues.Decimal && nativeFormat == null)
+                continue;
+            foreach (var bookmark in section.Blocks.SelectMany(block => block.Descendants<BookmarkStart>()))
+                if (bookmark.Name?.Value is { Length: > 0 } name)
+                    _pageReferenceFormats[name] = nativeFormat;
+        }
     }
 
     public override IDisposable VisitLegacyPictureBegin(Picture picture, DxpIDocumentContext context)
