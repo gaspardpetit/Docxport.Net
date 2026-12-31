@@ -58,7 +58,8 @@ public sealed class DxpContextMiddleware : DxpLoggingMiddleware
 
     public override IDisposable VisitSimpleFieldBegin(SimpleField fld, DxpIDocumentContext d)
     {
-        var frame = new FieldFrame { SeenSeparate = true, InResult = true };
+        var frame = new FieldFrame { SeenSeparate = true, InResult = true,
+            IsLocked = fld.FieldLock?.Value == true };
         var instruction = fld.Instruction?.Value;
         if (!string.IsNullOrEmpty(instruction))
             frame.InstructionText = instruction;
@@ -73,7 +74,8 @@ public sealed class DxpContextMiddleware : DxpLoggingMiddleware
 
     public override void VisitComplexFieldBegin(FieldChar begin, DxpIDocumentContext d)
     {
-        var frame = new FieldFrame { SeenSeparate = false, ResultScope = null, InResult = false };
+        var frame = new FieldFrame { SeenSeparate = false, ResultScope = null, InResult = false,
+            IsLocked = begin.FieldLock?.Value == true };
         d.CurrentFields.FieldStack.Push(frame);
 		Next.VisitComplexFieldBegin(begin, d);
     }

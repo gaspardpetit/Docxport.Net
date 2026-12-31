@@ -26,6 +26,7 @@ internal sealed class DxpCachedFieldRouterFrame : DxpMiddleware, DxpIFieldEvalFr
     private DxpAutoNumberResult? _autoNumberResult;
     private Run? _codeRun;
     private bool _hasCachedResultContent;
+    private bool _fieldLocked;
     private readonly DxpAutoNumberResolver _autoNumbers;
     private DxpIFieldEvalFrame? _delegate;
 
@@ -63,6 +64,12 @@ internal sealed class DxpCachedFieldRouterFrame : DxpMiddleware, DxpIFieldEvalFr
         AppendInstructionText(text);
     }
 
+    public override void VisitComplexFieldBegin(FieldChar begin, DxpIDocumentContext d)
+    {
+        _fieldLocked = begin.FieldLock?.Value == true;
+        base.VisitComplexFieldBegin(begin, d);
+    }
+
     public override void VisitComplexFieldSeparate(FieldChar separate, DxpIDocumentContext d)
     {
         if (!_seenSeparate)
@@ -73,6 +80,8 @@ internal sealed class DxpCachedFieldRouterFrame : DxpMiddleware, DxpIFieldEvalFr
 
         _delegate = FrameFactory.Create(_instructionText, Next, _eval, _evalContext, _logger,
             _evaluateDateTimeFields);
+        if (_delegate is DxpFieldCachedFrameBase cached)
+            cached.SetFieldLocked(_fieldLocked);
         _delegate.VisitComplexFieldSeparate(separate, d);
     }
 

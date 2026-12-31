@@ -179,6 +179,7 @@ Status: partial (cached results)
 - [x] Evaluated export preserves Word's structured cached result.
 - [ ] Compute page and section values from a layout engine.
 - [x] Simple and complex field regression tests present.
+- [x] PDF plain `PAGE` fields use layout page numbers; locked `PAGE` fields retain their cached text in all field modes.
 
 ## GREETINGLINE
 

@@ -14,6 +14,7 @@ public sealed record FieldFrame
     public IDisposable? ResultScope { get; set; }
     public bool InResult { get; set; }
     public string? InstructionText { get; set; }
+    public bool IsLocked { get; set; }
 }
 
 public class DxpFieldFrameContext
