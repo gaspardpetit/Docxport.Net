@@ -853,13 +853,13 @@ public sealed class DxpStyleResolver : DxpIStyleResolver
                     }
                     // Word supplies an implicit Normal from document defaults,
                     // rather than the unrelated default style's own declarations.
-                    // A character style with this ID does not supply paragraph defaults.
+                    // Non-paragraph styles with this ID do not supply paragraph defaults.
                     // Reserved-ID collisions still need import repair.
                     var reservedIds = definitions.Where(style => string.Equals(style.StyleId?.Value,
                         DxpWordBuiltInStyleId.wdStyleNormal, StringComparison.OrdinalIgnoreCase)).ToArray();
                     if (reservedIds.Length > 1 ||
                         (reservedIds.Length == 1 && reservedIds[0].Type is { } reservedType &&
-                         reservedType.InnerText is not ("paragraph" or "character")))
+                         reservedType.InnerText is not ("paragraph" or "character" or "table" or "numbering")))
                         return null;
                     return Read(_docDefaultRunProps);
                 }

@@ -17,3 +17,8 @@ hash are unchanged. Full non-local suite: 15,421 passed, one existing skip
 warnings, zero errors. Baseline/full suite: main 2ea405c6; rebased onto main 371197b8.
 
 All 2,716 marker and table-header tests pass after rebase.
+
+The two table/numbering identity tests now expect document-default marker color,
+matching fresh Word fixtures in HtmlMarkerNonParagraphNormalCycleDefaults.
+Their earlier guard classification is historical; the other nine guards remain.
+Source/PDF evidence in this group is unchanged.
