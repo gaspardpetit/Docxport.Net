@@ -1,7 +1,25 @@
+using System.Text.RegularExpressions;
+
 namespace DocxportNet.Fields.Eval;
 
 internal static class DxpFieldInstructionClassifier
 {
+    private static readonly Regex DynamicPageReference = new(
+        @"^\s*PAGEREF\s+(?:""(?<name>[^""\\{}]+)""|(?<name>[^\s""\\{}]+))(?:(?:\s*\\h|\s*\\\*\s*MERGEFORMAT)(?=\s|$))*\s*$",
+        RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+
+    internal static bool TryGetDynamicPageRefName(string? instruction, out string bookmark)
+    {
+        bookmark = string.Empty;
+        if (!StartsWithField(instruction, "PAGEREF"))
+            return false;
+        var match = DynamicPageReference.Match(instruction!);
+        if (!match.Success || string.IsNullOrWhiteSpace(match.Groups["name"].Value))
+            return false;
+        bookmark = match.Groups["name"].Value;
+        return true;
+    }
+
     internal static bool TryGetHyperlinkedReferenceName(string? instruction, out string bookmark)
     {
         bookmark = string.Empty;

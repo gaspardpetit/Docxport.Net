@@ -166,9 +166,10 @@ Status: not tracked
 
 Status: partial (evaluation requires pagination/layout engine)
 
-- [x] PAGEREF replays Word's cached result during evaluated export.
-- [x] PDF `PAGEREF \h` links navigate to static bookmark targets while retaining the existing cached page label.
-- [ ] Resolves page number for bookmark (PAGEREF).
+- [x] PAGEREF preserves cached results in exports without pagination.
+- [x] PDF absolute `PAGEREF` fields refresh cached labels from body bookmark page numbers, including section restarts and decimal, Roman, and letter numeral styles; `\h` and `\* MERGEFORMAT` are supported.
+- [x] Locked fields, relative or additional format switches, unsupported destination numeral styles, and missing body targets retain cached PDF labels.
+- [ ] Layout page-number resolution for bookmark targets outside the document body (PAGEREF).
 - [ ] Resolves note reference mark for bookmark (NOTEREF).
 - [x] Cached PAGEREF regression test present.
 

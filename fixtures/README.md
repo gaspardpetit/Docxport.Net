@@ -58,7 +58,8 @@ with `scripts/generate-shared-export-probes.ps1 -ProbeFilter shared-text-space-b
 
 `docx/probes/shared-reference-field-hyperlinks.docx` combines simple and split
 complex reference fields, forward and backward bookmark targets, and an unlinked
-control. It can be reused by all exporters. Regenerate it with
+control. A stale absolute page label and locked/relative controls also exercise
+layout-aware page references. It can be reused by all exporters. Regenerate it with
 `scripts/generate-shared-export-probes.ps1 -ProbeFilter shared-reference-field-hyperlinks.docx`.
 
 `docx/probes/shared-locked-page-fields.docx` combines locked simple and complex
