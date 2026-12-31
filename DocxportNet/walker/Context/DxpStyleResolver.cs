@@ -791,36 +791,60 @@ public sealed class DxpStyleResolver : DxpIStyleResolver
         }
         // Word retains the entry style's own color when an ordinary style
         // inherits it from outside the cycle, including cycles containing a
-        // default/Normal style. Deeper members still require import repair.
-        if (cycleStart is > 0)
+        // default/Normal style. Ordinary cycles use the import cut point below.
+        if (cycleStart.HasValue)
         {
             var entry = chain[cycleStart.Value];
             if (ReadStyleColor(entry) is { } entryColor) return entryColor;
             var cycleMembers = chain.Skip(cycleStart.Value).ToArray();
             var cycleDefinitions = _styles?.Elements<Style>().Where(candidate =>
                 cycleMembers.Any(member => ReferenceEquals(member, candidate))).ToList() ?? new List<Style>();
-            if (!ReferenceEquals(cycleDefinitions.FirstOrDefault(), entry))
+            var ambiguousCycle = cycleMembers.Any(member =>
             {
-                // Normal/default and ambiguous IDs require separate import repair.
-                if (cycleMembers.Any(member =>
+                var id = member.StyleId?.Value;
+                return string.IsNullOrWhiteSpace(id) || id != id!.Trim() ||
+                    (member.Default is { } flag && flag.InnerText is not ("0" or "false" or "off")) ||
+                    string.Equals(id, DxpWordBuiltInStyleId.wdStyleNormal, StringComparison.OrdinalIgnoreCase) ||
+                    string.Equals(member.StyleName?.Val?.Value, DxpWordBuiltInStyleId.wdStyleNormal, StringComparison.OrdinalIgnoreCase) ||
+                    _styles?.Elements<Style>().Count(candidate => string.Equals(candidate.StyleId?.Value,
+                        id, StringComparison.OrdinalIgnoreCase)) != 1;
+            });
+            var ordinaryCycle = cycleMembers.Length > 1 && !ambiguousCycle &&
+                !cycleMembers.Any(member => string.Equals(member.StyleName?.Val?.Value?.Trim(),
+                    DxpWordBuiltInStyleId.wdStyleNormal, StringComparison.OrdinalIgnoreCase));
+            if (ordinaryCycle)
+            {
+                // Word removes the forward basedOn link declared last. Earlier
+                // deferred links survive, including entry-first and selected cycles.
+                var cut = 0;
+                var lastForwardDefinition = -1;
+                for (var i = 0; i < cycleMembers.Length; i++)
                 {
-                    var id = member.StyleId?.Value;
-                    return string.IsNullOrWhiteSpace(id) || id != id!.Trim() ||
-                        (member.Default is { } flag && flag.InnerText is not ("0" or "false" or "off")) ||
-                        string.Equals(id, DxpWordBuiltInStyleId.wdStyleNormal, StringComparison.OrdinalIgnoreCase) ||
-                        string.Equals(member.StyleName?.Val?.Value, DxpWordBuiltInStyleId.wdStyleNormal, StringComparison.OrdinalIgnoreCase) ||
-                        _styles?.Elements<Style>().Count(candidate => string.Equals(candidate.StyleId?.Value,
-                            id, StringComparison.OrdinalIgnoreCase)) != 1;
-                })) return null;
-                // Word retains ordinary cyclic ancestry along links to earlier
-                // definitions. A forward link bounds the readable prefix.
-                var previousIndex = cycleDefinitions.FindIndex(candidate => ReferenceEquals(candidate, entry));
-                foreach (var ancestor in cycleMembers.Skip(1))
+                    var definition = cycleDefinitions.IndexOf(cycleMembers[i]);
+                    var parent = cycleDefinitions.IndexOf(cycleMembers[(i + 1) % cycleMembers.Length]);
+                    if (parent > definition && definition > lastForwardDefinition)
+                    {
+                        cut = i;
+                        lastForwardDefinition = definition;
+                    }
+                }
+                for (var i = 1; i <= cut; i++)
+                    if (ReadStyleColor(cycleMembers[i]) is { } color) return color;
+            }
+            if (cycleStart == 0 || !ReferenceEquals(cycleDefinitions.FirstOrDefault(), entry))
+            {
+                // Keep the prior path for identities requiring separate import repair.
+                if (ambiguousCycle || (cycleStart == 0 && !ordinaryCycle)) return null;
+                if (!ordinaryCycle)
                 {
-                    var index = cycleDefinitions.FindIndex(candidate => ReferenceEquals(candidate, ancestor));
-                    if (index < 0 || index >= previousIndex) break;
-                    if (ReadStyleColor(ancestor) is { } color) return color;
-                    previousIndex = index;
+                    var previousIndex = cycleDefinitions.FindIndex(candidate => ReferenceEquals(candidate, entry));
+                    foreach (var ancestor in cycleMembers.Skip(1))
+                    {
+                        var index = cycleDefinitions.FindIndex(candidate => ReferenceEquals(candidate, ancestor));
+                        if (index < 0 || index >= previousIndex) break;
+                        if (ReadStyleColor(ancestor) is { } color) return color;
+                        previousIndex = index;
+                    }
                 }
                 // A colorless repaired prefix can inherit Normal's fallback.
                 // Keep identity/default-flag import ambiguities on their old path.

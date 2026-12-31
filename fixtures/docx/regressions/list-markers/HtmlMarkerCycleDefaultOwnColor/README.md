@@ -78,3 +78,7 @@ Backward-defined ordinary cycle cases promoted in HtmlMarkerCycleDefinitionOrder
 now match their retained Word captures. Source/PDF bytes are unchanged. Earlier
 CLI/browser output and guard totals here are historical for those cases. Other
 identity, definition-order and selected-in-cycle repair paths retain prior scope.
+
+Reused cycle-source expectations now match retained Word captures through
+HtmlMarkerOrdinaryCycleImportColor. Source/PDF bytes and locations are unchanged;
+earlier CLI/browser evidence and guard totals for those reused cases are historical.

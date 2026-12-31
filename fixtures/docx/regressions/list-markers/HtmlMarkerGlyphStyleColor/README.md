@@ -87,3 +87,8 @@ Primary/secondary hue modifier cases promoted in HtmlMarkerPrimaryThemeModifiers
 now match their retained Word captures. Source/PDF bytes are unchanged. Earlier
 CLI/browser output and guard totals here are historical for those cases. Other
 mixed-hue/system-color intermediates retain their prior scope.
+
+Ordinary-cycle cases promoted in HtmlMarkerOrdinaryCycleImportColor
+now match their retained Word captures. Source/PDF bytes are unchanged. Earlier
+CLI/browser output and guard totals here are historical for those cases. Other
+identity, definition-order and selected-in-cycle repair paths retain prior scope.
