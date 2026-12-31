@@ -4998,8 +4998,8 @@
         "a3b"
       ],
       "case": "retained-HtmlMarkerSelectedMarkCycleColor-style-cycle",
-      "expectedCssColor": null,
-      "wordGuard": true,
+      "expectedCssColor": "#FF0000",
+      "wordGuard": false,
       "wordGlyphRgb": "FF0000",
       "wordStrikeRgb": [
         "FF0000",
@@ -5114,7 +5114,8 @@
             ]
           }
         }
-      }
+      },
+      "evidenceStatus": "Ordinary-cycle import repair matches the retained Word capture; earlier CLI/browser output and guard totals are historical. See HtmlMarkerOrdinaryCycleImportColor."
     },
     {
       "source": "fixtures/docx/regressions/list-markers/HtmlMarkerGlyphStyleColor/source/style-cycle-base.docx",
@@ -5128,8 +5129,8 @@
         "a3b"
       ],
       "case": "retained-HtmlMarkerSelectedMarkCycleColor-style-cycle-base",
-      "expectedCssColor": null,
-      "wordGuard": true,
+      "expectedCssColor": "#FF0000",
+      "wordGuard": false,
       "wordGlyphRgb": "FF0000",
       "wordStrikeRgb": [
         "FF0000",
@@ -5244,7 +5245,8 @@
             ]
           }
         }
-      }
+      },
+      "evidenceStatus": "Ordinary-cycle import repair matches the retained Word capture; earlier CLI/browser output and guard totals are historical. See HtmlMarkerOrdinaryCycleImportColor."
     },
     {
       "source": "fixtures/docx/regressions/list-markers/HtmlMarkerReservedNormalPrefixColor/source/default-green.docx",

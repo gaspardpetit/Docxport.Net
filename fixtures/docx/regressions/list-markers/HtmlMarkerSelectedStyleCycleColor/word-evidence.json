@@ -3729,8 +3729,8 @@
       "case": "style-cycle",
       "source": "fixtures/docx/regressions/list-markers/HtmlMarkerGlyphStyleColor/source/style-cycle.docx",
       "sourceSha256": "561c9d7ae2fed5bd2a84480a4e271ddf38bdb2e2167d46f6cb50460d27ce4ec9",
-      "expectedCssColor": null,
-      "wordGuard": true,
+      "expectedCssColor": "#FF0000",
+      "wordGuard": false,
       "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerGlyphStyleColor/source/style-cycle.pdf",
       "wordPdfSha256": "672975f6419fe2b0c2bd8ea1858156f139089cde8c586d6e53e72a0deb932c81",
       "wordCompatibleStyleMark": false,
@@ -3855,14 +3855,15 @@
             ]
           }
         }
-      }
+      },
+      "evidenceStatus": "Ordinary-cycle import repair matches the retained Word capture; earlier CLI/browser output and guard totals are historical. See HtmlMarkerOrdinaryCycleImportColor."
     },
     {
       "case": "style-cycle-base",
       "source": "fixtures/docx/regressions/list-markers/HtmlMarkerGlyphStyleColor/source/style-cycle-base.docx",
       "sourceSha256": "e1514c6a475b0f8b928231bbfcbe373d64b0bbd20b486da33ec1d40abe2b8b00",
-      "expectedCssColor": null,
-      "wordGuard": true,
+      "expectedCssColor": "#FF0000",
+      "wordGuard": false,
       "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerGlyphStyleColor/source/style-cycle-base.pdf",
       "wordPdfSha256": "edfcb475f1e9f02533c9257bac9030b61fedf95cc7da374f44c5809fe241abdd",
       "wordCompatibleStyleMark": false,
@@ -3987,7 +3988,8 @@
             ]
           }
         }
-      }
+      },
+      "evidenceStatus": "Ordinary-cycle import repair matches the retained Word capture; earlier CLI/browser output and guard totals are historical. See HtmlMarkerOrdinaryCycleImportColor."
     }
   ],
   "reusedHtmlControls": [

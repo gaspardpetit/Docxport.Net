@@ -31343,11 +31343,11 @@
     {
       "case": "style-cycle",
       "underlineStyle": "single",
-      "themeGuard": true,
+      "themeGuard": false,
       "wordCompatibleStyleMark": false,
       "expectColorChange": false,
       "expectedBeforeCssColor": null,
-      "expectedCssColor": null,
+      "expectedCssColor": "#FF0000",
       "expectedWordGlyphColor": "FF0000",
       "expectedWordBodyColor": "FF0000",
       "expectedWordUnderlineColor": "FF0000",
@@ -31624,7 +31624,8 @@
           "matchesWordGlyphColor": false,
           "matchesWordUnderlineHue": true
         }
-      }
+      },
+      "evidenceStatus": "Ordinary-cycle import repair now matches retained Word capture; prior CLI/browser output and guard totals are historical. See HtmlMarkerOrdinaryCycleImportColor."
     },
     {
       "case": "style-cycle-own",
@@ -31917,11 +31918,11 @@
     {
       "case": "style-cycle-base",
       "underlineStyle": "single",
-      "themeGuard": true,
+      "themeGuard": false,
       "wordCompatibleStyleMark": false,
       "expectColorChange": false,
       "expectedBeforeCssColor": null,
-      "expectedCssColor": null,
+      "expectedCssColor": "#FF0000",
       "expectedWordGlyphColor": "FF0000",
       "expectedWordBodyColor": "FF0000",
       "expectedWordUnderlineColor": "FF0000",
@@ -32198,7 +32199,8 @@
           "matchesWordGlyphColor": false,
           "matchesWordUnderlineHue": true
         }
-      }
+      },
+      "evidenceStatus": "Ordinary-cycle import repair now matches retained Word capture; prior CLI/browser output and guard totals are historical. See HtmlMarkerOrdinaryCycleImportColor."
     },
     {
       "case": "precedence-level-red",

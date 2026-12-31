@@ -2699,8 +2699,8 @@
       "case": "permutation-3-0",
       "source": "fixtures/docx/regressions/list-markers/HtmlMarkerCycleDefinitionOrderColor/source/permutation-3-0.docx",
       "sourceSha256": "cf2c8e5f6b40a9ddad77bd588ba3e505266688417c90776a74306764a4a77bb8",
-      "expectedCssColor": "#C08040",
-      "wordGuard": true,
+      "expectedCssColor": "#800080",
+      "wordGuard": false,
       "path": "glyph",
       "cycleStyleIds": [
         "Loop0",
@@ -2836,7 +2836,8 @@
             ]
           }
         }
-      }
+      },
+      "evidenceStatus": "Ordinary-cycle import repair now matches retained Word capture; prior CLI/browser output and guard totals are historical. See HtmlMarkerOrdinaryCycleImportColor."
     },
     {
       "case": "permutation-3-1",
@@ -6679,8 +6680,8 @@
       "case": "selected-in-cycle",
       "source": "fixtures/docx/regressions/list-markers/HtmlMarkerCycleDefinitionOrderColor/source/selected-in-cycle.docx",
       "sourceSha256": "5c93bea1a09797401459782b19455e20a2005f6ef89ce747c86fa4aa031fee24",
-      "expectedCssColor": null,
-      "wordGuard": true,
+      "expectedCssColor": "#008080",
+      "wordGuard": false,
       "path": "glyph",
       "cycleStyleIds": [
         "Loop0",
@@ -6813,7 +6814,8 @@
             ]
           }
         }
-      }
+      },
+      "evidenceStatus": "Ordinary-cycle import repair now matches retained Word capture; prior CLI/browser output and guard totals are historical. See HtmlMarkerOrdinaryCycleImportColor."
     },
     {
       "case": "mixed-theme",
