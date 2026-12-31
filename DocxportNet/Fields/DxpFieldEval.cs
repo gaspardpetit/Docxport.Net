@@ -279,6 +279,16 @@ public sealed class DxpFieldEval
                         bookmark = await ExpandNestedTextAsync(bookmark, documentContext);
                         var switches = ParseNonFormatSwitches(ast.RawText);
                         bool hasRefSwitches = HasRefSwitches(switches);
+                        // The index resolver would read the SET bookmark's rendered nodes.
+                        // Format the typed value directly for an ordinary reference.
+                        if (!hasRefSwitches && ast.FormatSpecs.Count > 0 &&
+                            Context.RefResolver is DxpRefIndexResolver &&
+                            Context.TryGetBookmarkValue(bookmark, out var typedBookmark) &&
+                            typedBookmark.Kind != DxpFieldValueKind.String)
+                        {
+                            return (true, typedBookmark);
+                        }
+
                         if (Context.RefResolver != null)
                         {
                             var request = new DxpRefRequest(

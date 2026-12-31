@@ -1596,8 +1596,13 @@ public class FieldEvalTests : TestBase<FieldEvalTests>
         Assert.Equal("7", param.StringValue);
     }
 
-    [Fact]
-    public async Task EvalAsync_DatabaseSingleCellPreservesDateValueThroughSetAndBookmarkFormat()
+    [Theory]
+    [InlineData(false, "")]
+    [InlineData(false, "REF ")]
+    [InlineData(true, "")]
+    [InlineData(true, "REF ")]
+    public async Task EvalAsync_DatabaseSingleCellPreservesDateValueThroughSetAndBookmarkFormat(
+        bool useIndexResolver, string referencePrefix)
     {
         var dueDate = new DateTimeOffset(2026, 11, 30, 0, 0, 0, TimeSpan.Zero);
         var provider = new MockDatabaseProvider {
@@ -1606,13 +1611,16 @@ public class FieldEvalTests : TestBase<FieldEvalTests>
                 [new DxpFieldValue?[] { new(dueDate) }])
         };
         var eval = new DxpFieldEval(logger: Logger);
-        eval.Context.Culture = CultureInfo.GetCultureInfo("en-US");
+        eval.Context.Culture = CultureInfo.GetCultureInfo("en-CA");
         eval.Context.DatabaseProvider = provider;
+        if (useIndexResolver)
+            eval.Context.RefResolver = new DxpRefIndexResolver();
 
         var set = await eval.EvalAsync(new DxpFieldInstruction(
             "SET InitialDate \"{ DATABASE \\s \\\"SELECT DueDate\\\" }\""));
+        eval.Context.Culture = CultureInfo.GetCultureInfo("en-US");
         var formatted = await eval.EvalAsync(new DxpFieldInstruction(
-            "InitialDate \\@ \"MMMM d, yyyy\""));
+            referencePrefix + "InitialDate \\@ \"MMMM d, yyyy\""));
 
         Assert.Equal(DxpFieldValueKind.DateTime, set.Value?.Kind);
         Assert.Equal(dueDate, set.Value?.DateTimeValue);
@@ -1620,6 +1628,57 @@ public class FieldEvalTests : TestBase<FieldEvalTests>
         Assert.Equal(DxpFieldValueKind.DateTime, stored.Kind);
         Assert.Equal("November 30, 2026", formatted.Text);
         Assert.Equal(DxpFieldValueKind.DateTime, formatted.Value?.Kind);
+    }
+
+    [Fact]
+    public void DocxExport_FormatsTypedDatabaseBookmarkAcrossFieldLanguages()
+    {
+        static Run InLanguage(OpenXmlElement content, string language) =>
+            new(new RunProperties(new Languages { Val = language }), content);
+        static Run Marker(FieldCharValues kind, string language) =>
+            InLanguage(new FieldChar { FieldCharType = kind }, language);
+        static Run Code(string instruction, string language) =>
+            InLanguage(new FieldCode(instruction) { Space = SpaceProcessingModeValues.Preserve }, language);
+
+        const string assignmentLanguage = "en-CA";
+        const string referenceLanguage = "en-US";
+        var dueDate = new DateTimeOffset(2025, 10, 27, 0, 0, 0, TimeSpan.FromHours(-4));
+        var eval = new DxpFieldEval(logger: Logger);
+        eval.Context.Culture = CultureInfo.GetCultureInfo(assignmentLanguage);
+        eval.Context.DatabaseProvider = new MockDatabaseProvider {
+            Result = new DxpDatabaseResult(
+                [new DxpDatabaseColumn("DueDate", DxpFieldValueKind.DateTime)],
+                [new DxpFieldValue?[] { new(dueDate) }])
+        };
+
+        using var input = new MemoryStream();
+        using (var doc = WordprocessingDocument.Create(input, WordprocessingDocumentType.Document))
+        {
+            var assignment = new Paragraph(
+                Marker(FieldCharValues.Begin, assignmentLanguage),
+                Code(" SET DueDate \"", assignmentLanguage),
+                Marker(FieldCharValues.Begin, assignmentLanguage),
+                Code(" DATABASE \\s \"SELECT DueDate\" ", assignmentLanguage),
+                Marker(FieldCharValues.Separate, assignmentLanguage),
+                InLanguage(new Text("cached date"), assignmentLanguage),
+                Marker(FieldCharValues.End, assignmentLanguage),
+                Code("\" ", assignmentLanguage),
+                Marker(FieldCharValues.End, assignmentLanguage));
+            var reference = new Paragraph(
+                Marker(FieldCharValues.Begin, referenceLanguage),
+                Code(" DueDate \\@ \"MMMM d, yyyy\" ", referenceLanguage),
+                Marker(FieldCharValues.Separate, referenceLanguage),
+                InLanguage(new Text("cached reference"), referenceLanguage),
+                Marker(FieldCharValues.End, referenceLanguage));
+            doc.AddMainDocumentPart().Document = new Document(new Body(assignment, reference));
+        }
+
+        using var output = new MemoryStream(DxpDocxExport.Export(input.ToArray(), fieldEval: eval));
+        using var rendered = WordprocessingDocument.Open(output, false);
+        Assert.IsType<DxpRefIndexResolver>(eval.Context.RefResolver);
+        Assert.True(eval.Context.TryGetBookmarkValue("DueDate", out var stored));
+        Assert.Equal(dueDate, stored.DateTimeValue);
+        Assert.Equal("October 27, 2025", rendered.MainDocumentPart!.Document.Body!.InnerText.Trim());
     }
 
     [Fact]
