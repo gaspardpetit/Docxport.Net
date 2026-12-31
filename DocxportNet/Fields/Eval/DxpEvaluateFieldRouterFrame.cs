@@ -354,6 +354,12 @@ internal sealed class DxpEvaluateFieldRouterFrame : DxpMiddleware, DxpIFieldEval
                 _events.Count);
         }
 
+        var referenceVisitor = GetReferenceLinkVisitor();
+        using var referenceLink = delegateFrame is not DxpPassthroughFieldEvalFrame && referenceVisitor != null &&
+            DxpFieldInstructionClassifier.TryGetHyperlinkedReferenceName(InstructionText, out var bookmark)
+                ? referenceVisitor.VisitHyperlinkBegin(new Hyperlink(),
+                    new DxpLinkAnchor(bookmark, string.Empty), d)
+                : null;
         foreach (var ev in _events)
             ev.Replay(delegateFrame, d, _replayScopes);
         while (_replayScopes.Count > 0)
@@ -361,9 +367,21 @@ internal sealed class DxpEvaluateFieldRouterFrame : DxpMiddleware, DxpIFieldEval
         _events.Clear();
     }
 
+    private DxpIVisitor? GetReferenceLinkVisitor()
+    {
+        if (!DxpFieldInstructionClassifier.TryGetHyperlinkedReferenceName(InstructionText, out _))
+            return null;
+        DxpIVisitor terminal = Next;
+        while (terminal is DxpMiddleware middleware && middleware.Next != null)
+            terminal = middleware.Next;
+        return terminal is IDxpLayoutAwareFieldVisitor ? terminal : null;
+    }
+
     private bool TryReplaySemanticExpression(DxpIDocumentContext context)
     {
         if (string.IsNullOrWhiteSpace(InstructionText))
+            return false;
+        if (GetReferenceLinkVisitor() != null)
             return false;
         if (DxpFieldInstructionClassifier.IsIncludePictureInstruction(InstructionText))
             return false;

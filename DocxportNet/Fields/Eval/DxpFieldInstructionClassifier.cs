@@ -2,6 +2,46 @@ namespace DocxportNet.Fields.Eval;
 
 internal static class DxpFieldInstructionClassifier
 {
+    internal static bool TryGetHyperlinkedReferenceName(string? instruction, out string bookmark)
+    {
+        bookmark = string.Empty;
+        if (!StartsWithField(instruction, "REF") && !StartsWithField(instruction, "PAGEREF"))
+            return false;
+        var text = instruction!;
+        var parsed = new DxpFieldParser().Parse(text).Ast;
+        if (!DxpFieldTokenization.TryGetFirstToken(parsed.ArgumentsText, out var name) ||
+            string.IsNullOrWhiteSpace(name) || name[0] is '\\' or '{')
+            return false;
+
+        var quoted = false;
+        var depth = 0;
+        for (var index = 0; index < text.Length; index++)
+        {
+            var character = text[index];
+            if (quoted && character == '\\' && index + 1 < text.Length && text[index + 1] == '"')
+            {
+                index++;
+                continue;
+            }
+            if (character == '"')
+                quoted = !quoted;
+            if (quoted)
+                continue;
+            if (character == '{')
+                depth++;
+            else if (character == '}' && depth > 0)
+                depth--;
+            if (depth == 0 && character == '\\' && index + 1 < text.Length &&
+                text[index + 1] is 'h' or 'H' &&
+                (index + 2 == text.Length || char.IsWhiteSpace(text[index + 2])))
+            {
+                bookmark = name;
+                return true;
+            }
+        }
+        return false;
+    }
+
     internal static bool TryGetImplicitRefName(
         string? instruction,
         DxpFieldEvalContext context,

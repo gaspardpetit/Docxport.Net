@@ -43,6 +43,7 @@ Status: feature-complete (review multi-run bookmarks)
 - [x] Resolves bookmark value.
 - [x] Bare bookmark-name fields resolve as implicit REF, including formatting switches, when the bookmark exists.
 - [x] REF switches: \d \f \h \n \p \r \t \w (via resolver).
+- [x] PDF `REF \h` links navigate to static bookmark targets for simple and complex fields in evaluated, cached, and evaluation-disabled exports.
 - [x] CHARFORMAT/MERGEFORMAT for rendered output.
 - [x] Multi-run/structured bookmark replay.
 - [x] Regression test present.
@@ -166,6 +167,7 @@ Status: not tracked
 Status: partial (evaluation requires pagination/layout engine)
 
 - [x] PAGEREF replays Word's cached result during evaluated export.
+- [x] PDF `PAGEREF \h` links navigate to static bookmark targets while retaining the existing cached page label.
 - [ ] Resolves page number for bookmark (PAGEREF).
 - [ ] Resolves note reference mark for bookmark (NOTEREF).
 - [x] Cached PAGEREF regression test present.
