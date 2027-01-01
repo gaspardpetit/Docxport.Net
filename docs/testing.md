@@ -49,3 +49,11 @@ smoothed RMSE changes over `SCORE_TOLERANCE` (default 0.001) as improvements or
 regressions, and fails on a regression or changed page count. After reviewing a
 complete scorecard, `make baseline-update` can copy it to the baseline path; this
 target rejects filtered or incomplete scorecards. No baseline is included here.
+
+## HTML marker color/cycle checkpoint
+
+The [bounded coverage report](list-marker-color-cycle-coverage.md) and its
+[reproduction script](../tools/list-markers/audit-color-cycle-coverage.py) verify
+retained source/Word PDF hashes, accepted HTML exports and isolated marker paint.
+This check uses existing Word captures and never regenerates them. It is separate
+from whole-page PDF scoring and does not imply universal marker conformance.

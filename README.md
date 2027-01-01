@@ -353,7 +353,7 @@ If you need dynamic resolution (DB/HTTP/etc.), register a resolver on the contex
 
 | Area | Current gap |
 | --- | --- |
-| List markers | Word supports exotic textual markers (“forty-two” in various languages); current formatter covers numeric/roman/alpha and supports text‑number formats via the shared number‑to‑words registry, but not every Word numbering style. |
+| List markers | Counter, restart and localized formatter cases have Word-backed fixtures. HTML marker color/cycle handling has a [bounded coverage checkpoint and explicit remaining gaps](docs/list-marker-color-cycle-coverage.md); universal Word/OOXML parity is not claimed. |
 | Shapes/SmartArt | Complex shapes/SmartArt/OLE rely on preview images if present; true vector or OLE rendering is not implemented. |
 | Charts | Charts are emitted via available previews or placeholders; data-driven re-rendering is not implemented. |
 | Math/Fields | Field evaluation exists, but complex math/field result rendering in exporters isn’t deeply covered by fixtures. |

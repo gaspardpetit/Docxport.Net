@@ -1,0 +1,95 @@
+{
+  "scope": "Explicit evidence for six pre-existing inline cases in HtmlMarkerGlyphStyleColorTests; previously tracked only through reused-control inventories.",
+  "cases": [
+    {
+      "case": "defaults-no-default-style",
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerGlyphStyleColor/source/defaults-no-default-style.docx",
+      "sourceSha256": "320e79495bd2db1ba46d2ce6d1f5910796cb651cb65533fd581ae643272b754a",
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerGlyphStyleColor/source/defaults-no-default-style.pdf",
+      "wordPdfSha256": "b34e0922d618ccaf91e827130e51ef75382b1125a3068bd79e251e458aaceb01",
+      "expectedCssColor": "#0000FF",
+      "expectedVisibleLabels": [
+        "a1b",
+        "a2b",
+        "a3b"
+      ],
+      "test": "DocumentDefaultsApplyWithoutASelectedParagraphStyle",
+      "captureStatus": "Retained existing Word capture; no source/PDF changes or recapture."
+    },
+    {
+      "case": "defaults-no-styles",
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerGlyphStyleColor/source/defaults-no-styles.docx",
+      "sourceSha256": "fa9e81fa5b2c964a33ececf8ca56319bbad1bb83f23678a085ff9519f6a101ce",
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerGlyphStyleColor/source/defaults-no-styles.pdf",
+      "wordPdfSha256": "40e61c73b121aef8f2810d7e6eadf72c547e0765f59edd0b06e9254e44d115c1",
+      "expectedCssColor": "#0000FF",
+      "expectedVisibleLabels": [
+        "a1b",
+        "a2b",
+        "a3b"
+      ],
+      "test": "DocumentDefaultsApplyWithoutASelectedParagraphStyle",
+      "captureStatus": "Retained existing Word capture; no source/PDF changes or recapture."
+    },
+    {
+      "case": "defaults-unknown-style",
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerGlyphStyleColor/source/defaults-unknown-style.docx",
+      "sourceSha256": "23a7cd435c224cedce2db3f7c1cec24457ac20bfcbb7b6f59f80c436917c3bf2",
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerGlyphStyleColor/source/defaults-unknown-style.pdf",
+      "wordPdfSha256": "5ce48e5986b2ba1e2b260bc54bc3eb04e96443ac1d082d69e0bcb13d6651ce44",
+      "expectedCssColor": "#0000FF",
+      "expectedVisibleLabels": [
+        "a1b",
+        "a2b",
+        "a3b"
+      ],
+      "test": "DocumentDefaultsApplyWithoutASelectedParagraphStyle",
+      "captureStatus": "Retained existing Word capture; no source/PDF changes or recapture."
+    },
+    {
+      "case": "defaults-wrong-type",
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerGlyphStyleColor/source/defaults-wrong-type.docx",
+      "sourceSha256": "257638963338fdac9331ac19b6cc962971a8a792dd237303b451a57de7a360a6",
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerGlyphStyleColor/source/defaults-wrong-type.pdf",
+      "wordPdfSha256": "bec53347e0edf79feeeaa715ab56a0f749652cac5b7d73085e56de00308423c4",
+      "expectedCssColor": "#0000FF",
+      "expectedVisibleLabels": [
+        "a1b",
+        "a2b",
+        "a3b"
+      ],
+      "test": "DocumentDefaultsApplyWithoutASelectedParagraphStyle",
+      "captureStatus": "Retained existing Word capture; no source/PDF changes or recapture."
+    },
+    {
+      "case": "style-case-distinct-own",
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerGlyphStyleColor/source/style-case-distinct-own.docx",
+      "sourceSha256": "a4901b324749e6eb7ecd72539f4bebeb79c3df3fa8756de339a5099ec3c1b5de",
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerGlyphStyleColor/source/style-case-distinct-own.pdf",
+      "wordPdfSha256": "f2c237021c1e1278fe6b0e365a25dcadab3fdb607e357e4b031eea27198e9f47",
+      "expectedCssColor": "#0000FF",
+      "expectedVisibleLabels": [
+        "a1b",
+        "a2b",
+        "a3b"
+      ],
+      "test": "CaseDistinctStyleIdsDoNotFormACycle",
+      "captureStatus": "Retained existing Word capture; no source/PDF changes or recapture."
+    },
+    {
+      "case": "style-case-distinct-parent",
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerGlyphStyleColor/source/style-case-distinct-parent.docx",
+      "sourceSha256": "dae09bb9ccf2050c576c51addb4fc023324b68c2c8c1efcc730d157090288f52",
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerGlyphStyleColor/source/style-case-distinct-parent.pdf",
+      "wordPdfSha256": "7d25fb212b0e84ef8289b5b853c3f477d57d04b069d6bd1ed37eb3d22ec5ce9d",
+      "expectedCssColor": "#0000FF",
+      "expectedVisibleLabels": [
+        "a1b",
+        "a2b",
+        "a3b"
+      ],
+      "test": "CaseDistinctStyleIdsDoNotFormACycle",
+      "captureStatus": "Retained existing Word capture; no source/PDF changes or recapture."
+    }
+  ]
+}

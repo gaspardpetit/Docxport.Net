@@ -1,5 +1,9 @@
 # List-marker regression evidence
 
+See the [HTML marker color/cycle coverage checkpoint](../../../../docs/list-marker-color-cycle-coverage.md)
+for current tested boundaries, a per-case guard inventory and explicit deferrals.
+
+
 Each group contains synthetic DOCX sources, a README, and a `word-evidence.json`
 manifest with repository-relative paths and exact source/capture hashes.
 Supporting data stays in the relevant group. Microsoft Word PDF captures live
@@ -88,3 +92,14 @@ and update manifest hashes only after reviewing the new bytes.
 - `StyleCompatibility/`: Word-confirmed wrappers/choices in numbering styles, including inherited association suppression.
 
 - `DocNumberingImport/`: eleven editable DOC export/API projection pairs, with Word captures of original inputs and both outputs.
+
+Recent HTML marker color/cycle groups retain their own Word evidence:
+
+| Group | Behavior |
+| --- | --- |
+| [HtmlMarkerColorlessCycleFallback](HtmlMarkerColorlessCycleFallback/) | Normal fallback after a colorless repaired prefix |
+| [HtmlMarkerAbsentNormalCycleDefaults](HtmlMarkerAbsentNormalCycleDefaults/) | Implicit Normal/document defaults when no style is named Normal |
+| [HtmlMarkerCharacterNormalCycleDefaults](HtmlMarkerCharacterNormalCycleDefaults/) | Reserved Normal ID on a character style |
+| [HtmlMarkerPaddedNormalCycleFallback](HtmlMarkerPaddedNormalCycleFallback/) | Unambiguous ASCII-space-padded paragraph Normal |
+| [HtmlMarkerNonParagraphNormalCycleDefaults](HtmlMarkerNonParagraphNormalCycleDefaults/) | Reserved Normal IDs on table/numbering styles |
+| [HtmlMarkerOrdinaryCycleImportColor](HtmlMarkerOrdinaryCycleImportColor/) | Native Word cycle cut points, including selected-in-cycle styles |

@@ -1,0 +1,2875 @@
+{
+  "scope": "Bounded HTML marker color/cycle checkpoint. Accepted HTML hashes cover the retained corpus. Guard comparison measures isolated marker glyph/strike/underline RGB only, not geometry, font selection or universal OOXML conformance.",
+  "checkpointCommit": "5a1cea3c7de8afc966c92715a986d09efb7dff8f",
+  "populationManifest": "fixtures/docx/regressions/list-markers/HtmlMarkerOrdinaryCycleImportColor/word-evidence.json",
+  "populationManifestSha256": "1151efca64951eaa2fcdf86c0333260f234d157aa94dcb2d9665a4254af3267f",
+  "sourceCount": 2236,
+  "ownerEvidenceCount": 2236,
+  "acceptedHtmlExportCount": 2236,
+  "corpusSha256Lf": "665187086b658f5956a7ecf8b5fe799d7cdacc8906186c4ce92a1390495288d5",
+  "inlineEvidenceCount": 6,
+  "guardCount": 76,
+  "guardClassifications": {
+    "accepted-boundary": 16,
+    "confirmed-paint-mismatch": 60,
+    "unmeasured": 0
+  },
+  "inlineEvidence": [
+    {
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerGlyphStyleColor/source/defaults-no-default-style.docx",
+      "sourceSha256": "320e79495bd2db1ba46d2ce6d1f5910796cb651cb65533fd581ae643272b754a",
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerGlyphStyleColor/source/defaults-no-default-style.pdf",
+      "wordPdfSha256": "b34e0922d618ccaf91e827130e51ef75382b1125a3068bd79e251e458aaceb01",
+      "evidence": "fixtures/docx/regressions/list-markers/HtmlMarkerGlyphStyleColor/inline-word-evidence.json"
+    },
+    {
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerGlyphStyleColor/source/defaults-no-styles.docx",
+      "sourceSha256": "fa9e81fa5b2c964a33ececf8ca56319bbad1bb83f23678a085ff9519f6a101ce",
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerGlyphStyleColor/source/defaults-no-styles.pdf",
+      "wordPdfSha256": "40e61c73b121aef8f2810d7e6eadf72c547e0765f59edd0b06e9254e44d115c1",
+      "evidence": "fixtures/docx/regressions/list-markers/HtmlMarkerGlyphStyleColor/inline-word-evidence.json"
+    },
+    {
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerGlyphStyleColor/source/defaults-unknown-style.docx",
+      "sourceSha256": "23a7cd435c224cedce2db3f7c1cec24457ac20bfcbb7b6f59f80c436917c3bf2",
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerGlyphStyleColor/source/defaults-unknown-style.pdf",
+      "wordPdfSha256": "5ce48e5986b2ba1e2b260bc54bc3eb04e96443ac1d082d69e0bcb13d6651ce44",
+      "evidence": "fixtures/docx/regressions/list-markers/HtmlMarkerGlyphStyleColor/inline-word-evidence.json"
+    },
+    {
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerGlyphStyleColor/source/defaults-wrong-type.docx",
+      "sourceSha256": "257638963338fdac9331ac19b6cc962971a8a792dd237303b451a57de7a360a6",
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerGlyphStyleColor/source/defaults-wrong-type.pdf",
+      "wordPdfSha256": "bec53347e0edf79feeeaa715ab56a0f749652cac5b7d73085e56de00308423c4",
+      "evidence": "fixtures/docx/regressions/list-markers/HtmlMarkerGlyphStyleColor/inline-word-evidence.json"
+    },
+    {
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerGlyphStyleColor/source/style-case-distinct-own.docx",
+      "sourceSha256": "a4901b324749e6eb7ecd72539f4bebeb79c3df3fa8756de339a5099ec3c1b5de",
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerGlyphStyleColor/source/style-case-distinct-own.pdf",
+      "wordPdfSha256": "f2c237021c1e1278fe6b0e365a25dcadab3fdb607e357e4b031eea27198e9f47",
+      "evidence": "fixtures/docx/regressions/list-markers/HtmlMarkerGlyphStyleColor/inline-word-evidence.json"
+    },
+    {
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerGlyphStyleColor/source/style-case-distinct-parent.docx",
+      "sourceSha256": "dae09bb9ccf2050c576c51addb4fc023324b68c2c8c1efcc730d157090288f52",
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerGlyphStyleColor/source/style-case-distinct-parent.pdf",
+      "wordPdfSha256": "7d25fb212b0e84ef8289b5b853c3f477d57d04b069d6bd1ed37eb3d22ec5ce9d",
+      "evidence": "fixtures/docx/regressions/list-markers/HtmlMarkerGlyphStyleColor/inline-word-evidence.json"
+    }
+  ],
+  "guardedCases": [
+    {
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/glyph-guard-4F81BD-shade.docx",
+      "sourceSha256": "d4f86a0fe8931bca39802dffd534d806e867099492ff29906ba0674636b739be",
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/glyph-guard-4F81BD-shade.pdf",
+      "wordPdfSha256": "85a4b35d3ba565e306bbf3af9ecaf92209b6c9d96698a335a43136505a4e96e2",
+      "evidence": "fixtures/docx/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/word-evidence.json",
+      "case": "glyph-guard-4F81BD-shade",
+      "historicalGuardFlags": [
+        "wordGuard"
+      ],
+      "family": "theme-color-policy",
+      "acceptedHtmlSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+      "wordPaint": {
+        "glyphRgb": [
+          "365F91"
+        ],
+        "strikeRgb": [
+          "365F91"
+        ],
+        "underlineRgb": [
+          "FF0000"
+        ]
+      },
+      "htmlPaint": {
+        "glyphRgb": [
+          "000000"
+        ],
+        "strikeRgb": [
+          "000000"
+        ],
+        "underlineRgb": [
+          "FF0000"
+        ]
+      },
+      "classification": "confirmed-paint-mismatch",
+      "disposition": "deferred"
+    },
+    {
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/glyph-guard-4F81BD-tint.docx",
+      "sourceSha256": "a086d4b0ee183e8b69c1156c81b9d7e6f2fae1f4c46229b541679b97a443b2f8",
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/glyph-guard-4F81BD-tint.pdf",
+      "wordPdfSha256": "3a655f72461c47f83e31db6ca555994abfdf2d4a0560dc38eb0a3e4fbe76fb1a",
+      "evidence": "fixtures/docx/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/word-evidence.json",
+      "case": "glyph-guard-4F81BD-tint",
+      "historicalGuardFlags": [
+        "wordGuard"
+      ],
+      "family": "theme-color-policy",
+      "acceptedHtmlSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+      "wordPaint": {
+        "glyphRgb": [
+          "A6BFDD"
+        ],
+        "strikeRgb": [
+          "A6BFDD"
+        ],
+        "underlineRgb": [
+          "FF0000"
+        ]
+      },
+      "htmlPaint": {
+        "glyphRgb": [
+          "000000"
+        ],
+        "strikeRgb": [
+          "000000"
+        ],
+        "underlineRgb": [
+          "FF0000"
+        ]
+      },
+      "classification": "confirmed-paint-mismatch",
+      "disposition": "deferred"
+    },
+    {
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/glyph-guard-808081-shade.docx",
+      "sourceSha256": "c1ec9e04143caf01c569fc11ee0914e3e621c2dc2ec9499956e3c7c5e681cffe",
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/glyph-guard-808081-shade.pdf",
+      "wordPdfSha256": "3ac4df136db8f5bf23688684692457e850e37127aca5003ad8a5c7a4f015420c",
+      "evidence": "fixtures/docx/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/word-evidence.json",
+      "case": "glyph-guard-808081-shade",
+      "historicalGuardFlags": [
+        "wordGuard"
+      ],
+      "family": "theme-color-policy",
+      "acceptedHtmlSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+      "wordPaint": {
+        "glyphRgb": [
+          "5F5F60"
+        ],
+        "strikeRgb": [
+          "5F5F60"
+        ],
+        "underlineRgb": [
+          "FF0000"
+        ]
+      },
+      "htmlPaint": {
+        "glyphRgb": [
+          "000000"
+        ],
+        "strikeRgb": [
+          "000000"
+        ],
+        "underlineRgb": [
+          "FF0000"
+        ]
+      },
+      "classification": "confirmed-paint-mismatch",
+      "disposition": "deferred"
+    },
+    {
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/glyph-guard-808081-tint.docx",
+      "sourceSha256": "e4cedc1c70470e13c4545eced82edc44f3559ce43192dba3ee1fc4ea482774e5",
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/glyph-guard-808081-tint.pdf",
+      "wordPdfSha256": "2ed5e00be498aaa45a78a2af5c939f6fdba189c1c1d0b353bb31dff5a094000b",
+      "evidence": "fixtures/docx/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/word-evidence.json",
+      "case": "glyph-guard-808081-tint",
+      "historicalGuardFlags": [
+        "wordGuard"
+      ],
+      "family": "theme-color-policy",
+      "acceptedHtmlSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+      "wordPaint": {
+        "glyphRgb": [
+          "BFBFBF"
+        ],
+        "strikeRgb": [
+          "BFBFBF"
+        ],
+        "underlineRgb": [
+          "FF0000"
+        ]
+      },
+      "htmlPaint": {
+        "glyphRgb": [
+          "000000"
+        ],
+        "strikeRgb": [
+          "000000"
+        ],
+        "underlineRgb": [
+          "FF0000"
+        ]
+      },
+      "classification": "confirmed-paint-mismatch",
+      "disposition": "deferred"
+    },
+    {
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/glyph-system.docx",
+      "sourceSha256": "daf033c2d45cf66d5760d48190dd23cfa4bce65c36769eeb1a2fd2900753720e",
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/glyph-system.pdf",
+      "wordPdfSha256": "01a40a226d82ab23d1455c2d21e970af90cc90631eec43c7f514467821fa079a",
+      "evidence": "fixtures/docx/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/word-evidence.json",
+      "case": "glyph-system",
+      "historicalGuardFlags": [
+        "wordGuard"
+      ],
+      "family": "theme-color-policy",
+      "acceptedHtmlSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+      "wordPaint": {
+        "glyphRgb": [
+          "666666"
+        ],
+        "strikeRgb": [
+          "666666"
+        ],
+        "underlineRgb": [
+          "FF0000"
+        ]
+      },
+      "htmlPaint": {
+        "glyphRgb": [
+          "000000"
+        ],
+        "strikeRgb": [
+          "000000"
+        ],
+        "underlineRgb": [
+          "FF0000"
+        ]
+      },
+      "classification": "confirmed-paint-mismatch",
+      "disposition": "deferred"
+    },
+    {
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/underline-guard-4F81BD-shade.docx",
+      "sourceSha256": "b8366fa5e7049ce376c35dfb0a3bd90c86bd1209a953363a19ac67127a5e6641",
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/underline-guard-4F81BD-shade.pdf",
+      "wordPdfSha256": "c3c136be99d82483289adc9d210e3ee297ba51997b4be77b6b2adaf0b9c742b4",
+      "evidence": "fixtures/docx/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/word-evidence.json",
+      "case": "underline-guard-4F81BD-shade",
+      "historicalGuardFlags": [
+        "wordGuard"
+      ],
+      "family": "theme-color-policy",
+      "acceptedHtmlSha256Lf": "b2edeef829a8af625da6876bfb16d345a5be3fea408568851f59f2c0e7e86303",
+      "wordPaint": {
+        "glyphRgb": [
+          "000000"
+        ],
+        "strikeRgb": [
+          "000000"
+        ],
+        "underlineRgb": [
+          "365F91"
+        ]
+      },
+      "htmlPaint": {
+        "glyphRgb": [
+          "000000"
+        ],
+        "strikeRgb": [
+          "000000"
+        ],
+        "underlineRgb": [
+          "000000"
+        ]
+      },
+      "classification": "confirmed-paint-mismatch",
+      "disposition": "deferred"
+    },
+    {
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/underline-guard-4F81BD-tint.docx",
+      "sourceSha256": "491872f2b0c480ee7d0da09fc3c982fb54fa95fa2704f9c4c29a41950f4a3f99",
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/underline-guard-4F81BD-tint.pdf",
+      "wordPdfSha256": "42ead9590eb18beb907119572992fac0fd89da8b7a14eb3bf58bb5c05e5962f9",
+      "evidence": "fixtures/docx/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/word-evidence.json",
+      "case": "underline-guard-4F81BD-tint",
+      "historicalGuardFlags": [
+        "wordGuard"
+      ],
+      "family": "theme-color-policy",
+      "acceptedHtmlSha256Lf": "b2edeef829a8af625da6876bfb16d345a5be3fea408568851f59f2c0e7e86303",
+      "wordPaint": {
+        "glyphRgb": [
+          "000000"
+        ],
+        "strikeRgb": [
+          "000000"
+        ],
+        "underlineRgb": [
+          "A6BFDD"
+        ]
+      },
+      "htmlPaint": {
+        "glyphRgb": [
+          "000000"
+        ],
+        "strikeRgb": [
+          "000000"
+        ],
+        "underlineRgb": [
+          "000000"
+        ]
+      },
+      "classification": "confirmed-paint-mismatch",
+      "disposition": "deferred"
+    },
+    {
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/underline-guard-808081-shade.docx",
+      "sourceSha256": "417a5e7236f32e48fda8e555b31e275c135d1d1a85a42a45f32f86c1a57502d0",
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/underline-guard-808081-shade.pdf",
+      "wordPdfSha256": "3e9f1a3c8c79145edc48d1548b166739fa80ff10db0644c42663ef0093167785",
+      "evidence": "fixtures/docx/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/word-evidence.json",
+      "case": "underline-guard-808081-shade",
+      "historicalGuardFlags": [
+        "wordGuard"
+      ],
+      "family": "theme-color-policy",
+      "acceptedHtmlSha256Lf": "b2edeef829a8af625da6876bfb16d345a5be3fea408568851f59f2c0e7e86303",
+      "wordPaint": {
+        "glyphRgb": [
+          "000000"
+        ],
+        "strikeRgb": [
+          "000000"
+        ],
+        "underlineRgb": [
+          "5F5F60"
+        ]
+      },
+      "htmlPaint": {
+        "glyphRgb": [
+          "000000"
+        ],
+        "strikeRgb": [
+          "000000"
+        ],
+        "underlineRgb": [
+          "000000"
+        ]
+      },
+      "classification": "confirmed-paint-mismatch",
+      "disposition": "deferred"
+    },
+    {
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/underline-guard-808081-tint.docx",
+      "sourceSha256": "dde234f9e96d1745289859aee09e863500cdd01fd32544ee01f860db0869fce3",
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/underline-guard-808081-tint.pdf",
+      "wordPdfSha256": "312bd7f3004575699ba713b1ba76a92e9effdfc151c1cb5dfb1f5aa9349729ee",
+      "evidence": "fixtures/docx/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/word-evidence.json",
+      "case": "underline-guard-808081-tint",
+      "historicalGuardFlags": [
+        "wordGuard"
+      ],
+      "family": "theme-color-policy",
+      "acceptedHtmlSha256Lf": "b2edeef829a8af625da6876bfb16d345a5be3fea408568851f59f2c0e7e86303",
+      "wordPaint": {
+        "glyphRgb": [
+          "000000"
+        ],
+        "strikeRgb": [
+          "000000"
+        ],
+        "underlineRgb": [
+          "BFBFBF"
+        ]
+      },
+      "htmlPaint": {
+        "glyphRgb": [
+          "000000"
+        ],
+        "strikeRgb": [
+          "000000"
+        ],
+        "underlineRgb": [
+          "000000"
+        ]
+      },
+      "classification": "confirmed-paint-mismatch",
+      "disposition": "deferred"
+    },
+    {
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/underline-system.docx",
+      "sourceSha256": "ca30271f0f429bbd54765215266caf1c8c10be9d8e508935891e42d2eec86573",
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/source/underline-system.pdf",
+      "wordPdfSha256": "bce21b62af9d85d257321311206744769bfdee01b137bcbe91dfbacb742200cd",
+      "evidence": "fixtures/docx/regressions/list-markers/HtmlMarkerAchromaticThemeModifiers/word-evidence.json",
+      "case": "underline-system",
+      "historicalGuardFlags": [
+        "wordGuard"
+      ],
+      "family": "theme-color-policy",
+      "acceptedHtmlSha256Lf": "b2edeef829a8af625da6876bfb16d345a5be3fea408568851f59f2c0e7e86303",
+      "wordPaint": {
+        "glyphRgb": [
+          "000000"
+        ],
+        "strikeRgb": [
+          "000000"
+        ],
+        "underlineRgb": [
+          "666666"
+        ]
+      },
+      "htmlPaint": {
+        "glyphRgb": [
+          "000000"
+        ],
+        "strikeRgb": [
+          "000000"
+        ],
+        "underlineRgb": [
+          "000000"
+        ]
+      },
+      "classification": "confirmed-paint-mismatch",
+      "disposition": "deferred"
+    },
+    {
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerBasedNormalOwnColor/source/custom-default-guard.docx",
+      "sourceSha256": "e18bd1242b5da2fa22f94bf20f40bcc2262044ca19313143b15b0b2a06dddf76",
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerBasedNormalOwnColor/source/custom-default-guard.pdf",
+      "wordPdfSha256": "782ce4f0b9d26da13900252027fe8e6ff661204a81b2da37050621ca90c2670e",
+      "evidence": "fixtures/docx/regressions/list-markers/HtmlMarkerBasedNormalOwnColor/word-evidence.json",
+      "case": "custom-default-guard",
+      "historicalGuardFlags": [
+        "wordGuard"
+      ],
+      "family": "style-import-identity",
+      "acceptedHtmlSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+      "wordPaint": {
+        "glyphRgb": [
+          "C08040"
+        ],
+        "strikeRgb": [
+          "C08040"
+        ],
+        "underlineRgb": [
+          "FF0000"
+        ]
+      },
+      "htmlPaint": {
+        "glyphRgb": [
+          "000000"
+        ],
+        "strikeRgb": [
+          "000000"
+        ],
+        "underlineRgb": [
+          "FF0000"
+        ]
+      },
+      "classification": "confirmed-paint-mismatch",
+      "disposition": "deferred"
+    },
+    {
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerColorlessCycleFallback/source/MissingNormalIdColor-duplicate-name-guard.docx",
+      "sourceSha256": "a9eefef3e5ddab6aaab9ec7f4cf56f355a78061fdb2f03d37cd3d2b067bcddd8",
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerColorlessCycleFallback/source/MissingNormalIdColor-duplicate-name-guard.pdf",
+      "wordPdfSha256": "4f8191287ffd5df08b6e907426d5a56a5363755e262182f7f17305f7f10aa8b2",
+      "evidence": "fixtures/docx/regressions/list-markers/HtmlMarkerColorlessCycleFallback/word-evidence.json",
+      "case": "MissingNormalIdColor-duplicate-name-guard",
+      "historicalGuardFlags": [
+        "wordGuard"
+      ],
+      "family": "style-import-identity",
+      "acceptedHtmlSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+      "wordPaint": {
+        "glyphRgb": [
+          "FF0000"
+        ],
+        "strikeRgb": [
+          "FF0000"
+        ],
+        "underlineRgb": [
+          "FF0000"
+        ]
+      },
+      "htmlPaint": {
+        "glyphRgb": [
+          "000000"
+        ],
+        "strikeRgb": [
+          "000000"
+        ],
+        "underlineRgb": [
+          "FF0000"
+        ]
+      },
+      "classification": "confirmed-paint-mismatch",
+      "disposition": "deferred"
+    },
+    {
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerColorlessCycleFallback/source/MissingNormalIdColor-normal-id-collision-guard.docx",
+      "sourceSha256": "3b811e2ddf101cb5a6fe45978e74ea23a7cb96fb52d0c2ab5902dd213973966b",
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerColorlessCycleFallback/source/MissingNormalIdColor-normal-id-collision-guard.pdf",
+      "wordPdfSha256": "d54abb3f5dc46c3798e83fda5722019a7fcc2ee6a49a0120fad5548c71d51b77",
+      "evidence": "fixtures/docx/regressions/list-markers/HtmlMarkerColorlessCycleFallback/word-evidence.json",
+      "case": "MissingNormalIdColor-normal-id-collision-guard",
+      "historicalGuardFlags": [
+        "wordGuard"
+      ],
+      "family": "style-import-identity",
+      "acceptedHtmlSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+      "wordPaint": {
+        "glyphRgb": [
+          "800080"
+        ],
+        "strikeRgb": [
+          "800080"
+        ],
+        "underlineRgb": [
+          "FF0000"
+        ]
+      },
+      "htmlPaint": {
+        "glyphRgb": [
+          "000000"
+        ],
+        "strikeRgb": [
+          "000000"
+        ],
+        "underlineRgb": [
+          "FF0000"
+        ]
+      },
+      "classification": "confirmed-paint-mismatch",
+      "disposition": "deferred"
+    },
+    {
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerColorlessCycleFallback/source/NamedNormalIdConflictColor-auto.docx",
+      "sourceSha256": "f1f0bbb6658ff608917b398df0d76368dac7b4812acfd0338dbe036a41900c69",
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerColorlessCycleFallback/source/NamedNormalIdConflictColor-auto.pdf",
+      "wordPdfSha256": "c3cbc447bc5fcee7f8634f0af0008e2bd8b3b75dd93886addd3f72b5d58cc780",
+      "evidence": "fixtures/docx/regressions/list-markers/HtmlMarkerColorlessCycleFallback/word-evidence.json",
+      "case": "NamedNormalIdConflictColor-auto",
+      "historicalGuardFlags": [
+        "wordGuard"
+      ],
+      "family": "style-import-identity",
+      "acceptedHtmlSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+      "wordPaint": {
+        "glyphRgb": [
+          "000000"
+        ],
+        "strikeRgb": [
+          "000000"
+        ],
+        "underlineRgb": [
+          "FF0000"
+        ]
+      },
+      "htmlPaint": {
+        "glyphRgb": [
+          "000000"
+        ],
+        "strikeRgb": [
+          "000000"
+        ],
+        "underlineRgb": [
+          "FF0000"
+        ]
+      },
+      "classification": "accepted-boundary",
+      "disposition": "retain-tested-boundary"
+    },
+    {
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerColorlessCycleFallback/source/NamedNormalIdConflictColor-depth1-cycle2-off.docx",
+      "sourceSha256": "fefd67ca4321940b30b2bf559ce5d4ca4db5c61048eda0e41c25f2228c8cffec",
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerColorlessCycleFallback/source/NamedNormalIdConflictColor-depth1-cycle2-off.pdf",
+      "wordPdfSha256": "55c1116374ebc7d3f6c6ca1cda36392880188e59879ff583a56b6e6f6959d4a1",
+      "evidence": "fixtures/docx/regressions/list-markers/HtmlMarkerColorlessCycleFallback/word-evidence.json",
+      "case": "NamedNormalIdConflictColor-depth1-cycle2-off",
+      "historicalGuardFlags": [
+        "wordGuard"
+      ],
+      "family": "style-import-identity",
+      "acceptedHtmlSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+      "wordPaint": {
+        "glyphRgb": [
+          "FF0000"
+        ],
+        "strikeRgb": [
+          "FF0000"
+        ],
+        "underlineRgb": [
+          "FF0000"
+        ]
+      },
+      "htmlPaint": {
+        "glyphRgb": [
+          "000000"
+        ],
+        "strikeRgb": [
+          "000000"
+        ],
+        "underlineRgb": [
+          "FF0000"
+        ]
+      },
+      "classification": "confirmed-paint-mismatch",
+      "disposition": "deferred"
+    },
+    {
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerCustomDefaultCyclePrefixColor/source/interior-guard.docx",
+      "sourceSha256": "2222152731119d8ad22e4818b8e268acddc411f96a22c0d8ae6e3f7c71e4d03d",
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerCustomDefaultCyclePrefixColor/source/interior-guard.pdf",
+      "wordPdfSha256": "d9827d3616ec0e0096ab9dce29065eb973d1db0eb0b5cc3fbfa43f36b8e049b7",
+      "evidence": "fixtures/docx/regressions/list-markers/HtmlMarkerCustomDefaultCyclePrefixColor/word-evidence.json",
+      "case": "interior-guard",
+      "historicalGuardFlags": [
+        "wordGuard"
+      ],
+      "family": "style-import-identity",
+      "acceptedHtmlSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+      "wordPaint": {
+        "glyphRgb": [
+          "C08040"
+        ],
+        "strikeRgb": [
+          "C08040"
+        ],
+        "underlineRgb": [
+          "FF0000"
+        ]
+      },
+      "htmlPaint": {
+        "glyphRgb": [
+          "000000"
+        ],
+        "strikeRgb": [
+          "000000"
+        ],
+        "underlineRgb": [
+          "FF0000"
+        ]
+      },
+      "classification": "confirmed-paint-mismatch",
+      "disposition": "deferred"
+    },
+    {
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerCycleDefaultOwnColor/source/custom-default.docx",
+      "sourceSha256": "8c99433178e56cec992d41cd6eee3cdb35766a300a4e4146e903d6e8dcdc935c",
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerCycleDefaultOwnColor/source/custom-default.pdf",
+      "wordPdfSha256": "a56ee3620fa936142f3eb027ca4ea837f566aa3f33e982dd91ccf913bf0160aa",
+      "evidence": "fixtures/docx/regressions/list-markers/HtmlMarkerCycleDefaultOwnColor/word-evidence.json",
+      "case": "custom-default",
+      "historicalGuardFlags": [
+        "wordGuard"
+      ],
+      "family": "style-import-identity",
+      "acceptedHtmlSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+      "wordPaint": {
+        "glyphRgb": [
+          "C08040"
+        ],
+        "strikeRgb": [
+          "C08040"
+        ],
+        "underlineRgb": [
+          "FF0000"
+        ]
+      },
+      "htmlPaint": {
+        "glyphRgb": [
+          "000000"
+        ],
+        "strikeRgb": [
+          "000000"
+        ],
+        "underlineRgb": [
+          "FF0000"
+        ]
+      },
+      "classification": "confirmed-paint-mismatch",
+      "disposition": "deferred"
+    },
+    {
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerCycleDefinitionOrderColor/source/default-member.docx",
+      "sourceSha256": "6a3581418e6f39f65bed2aa4c81a102167cbce1185e2d925da7646dc3584380b",
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerCycleDefinitionOrderColor/source/default-member.pdf",
+      "wordPdfSha256": "42cb2f037af250706d4c3c1a566e547109ce612dc3170d3ca68e77d5d19ed7c1",
+      "evidence": "fixtures/docx/regressions/list-markers/HtmlMarkerCycleDefinitionOrderColor/word-evidence.json",
+      "case": "default-member",
+      "historicalGuardFlags": [
+        "wordGuard"
+      ],
+      "family": "style-import-identity",
+      "acceptedHtmlSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+      "wordPaint": {
+        "glyphRgb": [
+          "008080"
+        ],
+        "strikeRgb": [
+          "008080"
+        ],
+        "underlineRgb": [
+          "FF0000"
+        ]
+      },
+      "htmlPaint": {
+        "glyphRgb": [
+          "000000"
+        ],
+        "strikeRgb": [
+          "000000"
+        ],
+        "underlineRgb": [
+          "FF0000"
+        ]
+      },
+      "classification": "confirmed-paint-mismatch",
+      "disposition": "deferred"
+    },
+    {
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerCycleDefinitionOrderColor/source/mixed-theme.docx",
+      "sourceSha256": "57aab45d18ad755ddd4f9d941369a67dff6cb1084c0cb10145133d8e36aa638b",
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerCycleDefinitionOrderColor/source/mixed-theme.pdf",
+      "wordPdfSha256": "7ee0ce09a096a32b397c1a2bd7c33c28fabae3d3fb5f312886c521c4f751380a",
+      "evidence": "fixtures/docx/regressions/list-markers/HtmlMarkerCycleDefinitionOrderColor/word-evidence.json",
+      "case": "mixed-theme",
+      "historicalGuardFlags": [
+        "wordGuard"
+      ],
+      "family": "theme-color-policy",
+      "acceptedHtmlSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+      "wordPaint": {
+        "glyphRgb": [
+          "A6BFDD"
+        ],
+        "strikeRgb": [
+          "A6BFDD"
+        ],
+        "underlineRgb": [
+          "FF0000"
+        ]
+      },
+      "htmlPaint": {
+        "glyphRgb": [
+          "000000"
+        ],
+        "strikeRgb": [
+          "000000"
+        ],
+        "underlineRgb": [
+          "FF0000"
+        ]
+      },
+      "classification": "confirmed-paint-mismatch",
+      "disposition": "deferred"
+    },
+    {
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerCycleDefinitionOrderColor/source/near-theme.docx",
+      "sourceSha256": "250a292629cc7765b889925bcc42389d8dc7e830314ff74583c763d73a95465f",
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerCycleDefinitionOrderColor/source/near-theme.pdf",
+      "wordPdfSha256": "e02d80eeba34764bbafefe2b9531a116ff6b41f7b13e5747fa7a13c878fb21c8",
+      "evidence": "fixtures/docx/regressions/list-markers/HtmlMarkerCycleDefinitionOrderColor/word-evidence.json",
+      "case": "near-theme",
+      "historicalGuardFlags": [
+        "wordGuard"
+      ],
+      "family": "theme-color-policy",
+      "acceptedHtmlSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+      "wordPaint": {
+        "glyphRgb": [
+          "BFBFBF"
+        ],
+        "strikeRgb": [
+          "BFBFBF"
+        ],
+        "underlineRgb": [
+          "FF0000"
+        ]
+      },
+      "htmlPaint": {
+        "glyphRgb": [
+          "000000"
+        ],
+        "strikeRgb": [
+          "000000"
+        ],
+        "underlineRgb": [
+          "FF0000"
+        ]
+      },
+      "classification": "confirmed-paint-mismatch",
+      "disposition": "deferred"
+    },
+    {
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerCycleDefinitionOrderColor/source/normal-id.docx",
+      "sourceSha256": "63f0e1abd9d75fd1fdb4b72d9f9df2b564c2c6bc18f25d572f966b6aef159245",
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerCycleDefinitionOrderColor/source/normal-id.pdf",
+      "wordPdfSha256": "61f04bafcb5755a0a477e062c92c6a36ec3c5781eb095e425a5c0baa580ff711",
+      "evidence": "fixtures/docx/regressions/list-markers/HtmlMarkerCycleDefinitionOrderColor/word-evidence.json",
+      "case": "normal-id",
+      "historicalGuardFlags": [
+        "wordGuard"
+      ],
+      "family": "style-import-identity",
+      "acceptedHtmlSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+      "wordPaint": {
+        "glyphRgb": [
+          "008080"
+        ],
+        "strikeRgb": [
+          "008080"
+        ],
+        "underlineRgb": [
+          "FF0000"
+        ]
+      },
+      "htmlPaint": {
+        "glyphRgb": [
+          "000000"
+        ],
+        "strikeRgb": [
+          "000000"
+        ],
+        "underlineRgb": [
+          "FF0000"
+        ]
+      },
+      "classification": "confirmed-paint-mismatch",
+      "disposition": "deferred"
+    },
+    {
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerCycleDefinitionOrderColor/source/normal-name.docx",
+      "sourceSha256": "a896bcbc47623460df7b41bc407df0ce401afbc197e29142059b22b494d9efb2",
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerCycleDefinitionOrderColor/source/normal-name.pdf",
+      "wordPdfSha256": "042dbfe4e9b29d0cc10e88218a30640a2abc6778d9e17bd7fefd48e8039b545a",
+      "evidence": "fixtures/docx/regressions/list-markers/HtmlMarkerCycleDefinitionOrderColor/word-evidence.json",
+      "case": "normal-name",
+      "historicalGuardFlags": [
+        "wordGuard"
+      ],
+      "family": "style-import-identity",
+      "acceptedHtmlSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+      "wordPaint": {
+        "glyphRgb": [
+          "008080"
+        ],
+        "strikeRgb": [
+          "008080"
+        ],
+        "underlineRgb": [
+          "FF0000"
+        ]
+      },
+      "htmlPaint": {
+        "glyphRgb": [
+          "000000"
+        ],
+        "strikeRgb": [
+          "000000"
+        ],
+        "underlineRgb": [
+          "FF0000"
+        ]
+      },
+      "classification": "confirmed-paint-mismatch",
+      "disposition": "deferred"
+    },
+    {
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerCycleDefinitionOrderColor/source/selected-normal-name.docx",
+      "sourceSha256": "0121db96d882a41147623f0eea092a89d0490ecd0bc68d723a5cf4bfcb35b5b4",
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerCycleDefinitionOrderColor/source/selected-normal-name.pdf",
+      "wordPdfSha256": "775f3b34df69772ff7f6e8f85e08b92e2646568473c5cacc93abc4116e8cdb72",
+      "evidence": "fixtures/docx/regressions/list-markers/HtmlMarkerCycleDefinitionOrderColor/word-evidence.json",
+      "case": "selected-normal-name",
+      "historicalGuardFlags": [
+        "wordGuard"
+      ],
+      "family": "style-import-identity",
+      "acceptedHtmlSha256Lf": "0527f7a699e8df6a8c1efc9696ef320b51b17f81d63f4fc75cb90a39ab78dcd3",
+      "wordPaint": {
+        "glyphRgb": [
+          "000000"
+        ],
+        "strikeRgb": [
+          "000000"
+        ],
+        "underlineRgb": [
+          "FF0000"
+        ]
+      },
+      "htmlPaint": {
+        "glyphRgb": [
+          "000000"
+        ],
+        "strikeRgb": [
+          "000000"
+        ],
+        "underlineRgb": [
+          "FF0000"
+        ]
+      },
+      "classification": "accepted-boundary",
+      "disposition": "retain-tested-boundary"
+    },
+    {
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerEmptyNormalIdColor/source/duplicate-name-guard.docx",
+      "sourceSha256": "c15735155fa73f57129d40311a6dc80c01d55b7dd0248364ac93a4d49cbeb180",
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerEmptyNormalIdColor/source/duplicate-name-guard.pdf",
+      "wordPdfSha256": "983801f31beebd23b3c59145e2ffae1b0d2bcd80ac50e9f3713b65ee863f1f25",
+      "evidence": "fixtures/docx/regressions/list-markers/HtmlMarkerEmptyNormalIdColor/word-evidence.json",
+      "case": "duplicate-name-guard",
+      "historicalGuardFlags": [
+        "wordGuard"
+      ],
+      "family": "style-import-identity",
+      "acceptedHtmlSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+      "wordPaint": {
+        "glyphRgb": [
+          "FF0000"
+        ],
+        "strikeRgb": [
+          "FF0000"
+        ],
+        "underlineRgb": [
+          "FF0000"
+        ]
+      },
+      "htmlPaint": {
+        "glyphRgb": [
+          "000000"
+        ],
+        "strikeRgb": [
+          "000000"
+        ],
+        "underlineRgb": [
+          "FF0000"
+        ]
+      },
+      "classification": "confirmed-paint-mismatch",
+      "disposition": "deferred"
+    },
+    {
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerEmptyNormalIdColor/source/normal-id-collision-guard.docx",
+      "sourceSha256": "d6ffc44d22237afb48b3b7c446ceb2c02fbdd008d65934a38d6d9f418b08b17e",
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerEmptyNormalIdColor/source/normal-id-collision-guard.pdf",
+      "wordPdfSha256": "e7fea5bdff8cacfd0f86c6d7fddd6a109932fb54dca4c75582b0c8e68be64829",
+      "evidence": "fixtures/docx/regressions/list-markers/HtmlMarkerEmptyNormalIdColor/word-evidence.json",
+      "case": "normal-id-collision-guard",
+      "historicalGuardFlags": [
+        "wordGuard"
+      ],
+      "family": "style-import-identity",
+      "acceptedHtmlSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+      "wordPaint": {
+        "glyphRgb": [
+          "800080"
+        ],
+        "strikeRgb": [
+          "800080"
+        ],
+        "underlineRgb": [
+          "FF0000"
+        ]
+      },
+      "htmlPaint": {
+        "glyphRgb": [
+          "000000"
+        ],
+        "strikeRgb": [
+          "000000"
+        ],
+        "underlineRgb": [
+          "FF0000"
+        ]
+      },
+      "classification": "confirmed-paint-mismatch",
+      "disposition": "deferred"
+    },
+    {
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerGlyphRgb/source/bullet-glyph-theme-guard.docx",
+      "sourceSha256": "d62a27a7f2c3370c9ce035c0ea01a49bf0077e2224d51ac081922d909e5136d6",
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerGlyphRgb/source/bullet-glyph-theme-guard.pdf",
+      "wordPdfSha256": "b480534e9f42a18762a169f60289228b41413192ee3826f80ecc7898d1bde305",
+      "evidence": "fixtures/docx/regressions/list-markers/HtmlMarkerGlyphRgb/word-evidence.json",
+      "case": "bullet-glyph-theme-guard",
+      "historicalGuardFlags": [
+        "themeGuard"
+      ],
+      "family": "theme-color-policy",
+      "acceptedHtmlSha256Lf": "29ba0b8e5d52419ac836f240f997afb49ec2aec1d95141497857fd977674a6bc",
+      "wordPaint": {
+        "glyphRgb": [
+          "00FF00"
+        ],
+        "strikeRgb": [
+          "00FF00"
+        ],
+        "underlineRgb": [
+          "FF0000"
+        ]
+      },
+      "htmlPaint": {
+        "glyphRgb": [
+          "00FF00"
+        ],
+        "strikeRgb": [
+          "00FF00"
+        ],
+        "underlineRgb": [
+          "FF0000"
+        ]
+      },
+      "classification": "accepted-boundary",
+      "disposition": "retain-tested-boundary"
+    },
+    {
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerGlyphRgb/source/decimal-glyph-theme-guard.docx",
+      "sourceSha256": "add46baf7699823994b7708810468814be6b40ac24f2f01e9a4f61720f8b1f90",
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerGlyphRgb/source/decimal-glyph-theme-guard.pdf",
+      "wordPdfSha256": "0ec1a5ea9be25bbd1ddf20a159c618fefff540bdcb677117431261719c2bb6fb",
+      "evidence": "fixtures/docx/regressions/list-markers/HtmlMarkerGlyphRgb/word-evidence.json",
+      "case": "decimal-glyph-theme-guard",
+      "historicalGuardFlags": [
+        "themeGuard"
+      ],
+      "family": "theme-color-policy",
+      "acceptedHtmlSha256Lf": "55e82a43773408a07ce30bf46f7b4dd1092d07b2264f34ff4e07a211e75b01de",
+      "wordPaint": {
+        "glyphRgb": [
+          "00FF00"
+        ],
+        "strikeRgb": [
+          "00FF00"
+        ],
+        "underlineRgb": [
+          "FF0000"
+        ]
+      },
+      "htmlPaint": {
+        "glyphRgb": [
+          "00FF00"
+        ],
+        "strikeRgb": [
+          "00FF00"
+        ],
+        "underlineRgb": [
+          "FF0000"
+        ]
+      },
+      "classification": "accepted-boundary",
+      "disposition": "retain-tested-boundary"
+    },
+    {
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerGlyphRgb/source/none-glyph-theme-guard.docx",
+      "sourceSha256": "24644cc470d707a99ce37a84909e0f9aefd0c9cfd13215eeaeb8980df16833be",
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerGlyphRgb/source/none-glyph-theme-guard.pdf",
+      "wordPdfSha256": "ddaa1944e1a4b56942be1991b73d2d9e13fa6681d36b0d7acf21f086440c9285",
+      "evidence": "fixtures/docx/regressions/list-markers/HtmlMarkerGlyphRgb/word-evidence.json",
+      "case": "none-glyph-theme-guard",
+      "historicalGuardFlags": [
+        "themeGuard"
+      ],
+      "family": "theme-color-policy",
+      "acceptedHtmlSha256Lf": "3bd2c37a699b9a0a902c05d78b5f840880bd6f0208abadfb3926fd77b81d41cb",
+      "wordPaint": {
+        "glyphRgb": [
+          "00FF00"
+        ],
+        "strikeRgb": [
+          "00FF00"
+        ],
+        "underlineRgb": [
+          "FF0000"
+        ]
+      },
+      "htmlPaint": {
+        "glyphRgb": [
+          "00FF00"
+        ],
+        "strikeRgb": [
+          "00FF00"
+        ],
+        "underlineRgb": [
+          "FF0000"
+        ]
+      },
+      "classification": "accepted-boundary",
+      "disposition": "retain-tested-boundary"
+    },
+    {
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerGlyphStyleColor/source/style-cycle-own.docx",
+      "sourceSha256": "aad5148a7577620b3f6f8b2982ae70dfa5547056793f55e0373d4a1691556e40",
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerGlyphStyleColor/source/style-cycle-own.pdf",
+      "wordPdfSha256": "e3840cc59492a7a9c7419dd42dca56e0f07c715bf91e333e058c6b71912483b7",
+      "evidence": "fixtures/docx/regressions/list-markers/HtmlMarkerGlyphStyleColor/word-evidence.json",
+      "case": "style-cycle-own",
+      "historicalGuardFlags": [
+        "themeGuard"
+      ],
+      "family": "style-import-identity",
+      "acceptedHtmlSha256Lf": "55e82a43773408a07ce30bf46f7b4dd1092d07b2264f34ff4e07a211e75b01de",
+      "wordPaint": {
+        "glyphRgb": [
+          "00FF00"
+        ],
+        "strikeRgb": [
+          "00FF00"
+        ],
+        "underlineRgb": [
+          "FF0000"
+        ]
+      },
+      "htmlPaint": {
+        "glyphRgb": [
+          "00FF00"
+        ],
+        "strikeRgb": [
+          "00FF00"
+        ],
+        "underlineRgb": [
+          "FF0000"
+        ]
+      },
+      "classification": "accepted-boundary",
+      "disposition": "retain-tested-boundary"
+    },
+    {
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerGlyphStyleColor/source/style-history-deferred.docx",
+      "sourceSha256": "0d2757f5035c4fe4fae8bbb5aeaf7a8c03aaac4ef44276a7dbd764075a5e1e4b",
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerGlyphStyleColor/source/style-history-deferred.pdf",
+      "wordPdfSha256": "4f9a9aafa1610597124d7acffd207f95f6476fe29bd4853f8b2a414d0699a42d",
+      "evidence": "fixtures/docx/regressions/list-markers/HtmlMarkerGlyphStyleColor/word-evidence.json",
+      "case": "style-history-deferred",
+      "historicalGuardFlags": [
+        "themeGuard"
+      ],
+      "family": "revision-history",
+      "acceptedHtmlSha256Lf": "0741de786bf3074068d08ab2c5824270332e2be9f7bc872da1f3e28c98c861d4",
+      "wordPaint": {
+        "glyphRgb": [
+          "0000FF"
+        ],
+        "strikeRgb": [
+          "0000FF"
+        ],
+        "underlineRgb": [
+          "FF0000"
+        ]
+      },
+      "htmlPaint": {
+        "glyphRgb": [
+          "0000FF"
+        ],
+        "strikeRgb": [
+          "0000FF"
+        ],
+        "underlineRgb": [
+          "FF0000"
+        ]
+      },
+      "classification": "accepted-boundary",
+      "disposition": "retain-tested-boundary"
+    },
+    {
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerGlyphThemeEndpoints/source/decimal-single-shade-C08040.docx",
+      "sourceSha256": "2f0dbf2d6f7e62cbfe80f10a20cc3db50eacc2c2aa62ab32820fb280cc3a0a6e",
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerGlyphThemeEndpoints/source/decimal-single-shade-C08040.pdf",
+      "wordPdfSha256": "6a3d1784728ee2cba5f531a075edda2f89ab00b2baaf68d5118c5aa9c4cb1dca",
+      "evidence": "fixtures/docx/regressions/list-markers/HtmlMarkerGlyphThemeEndpoints/word-evidence.json",
+      "case": "decimal-single-shade-C08040",
+      "historicalGuardFlags": [
+        "themeGuard"
+      ],
+      "family": "theme-color-policy",
+      "acceptedHtmlSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+      "wordPaint": {
+        "glyphRgb": [
+          "60401F"
+        ],
+        "strikeRgb": [
+          "60401F"
+        ],
+        "underlineRgb": [
+          "FF0000"
+        ]
+      },
+      "htmlPaint": {
+        "glyphRgb": [
+          "000000"
+        ],
+        "strikeRgb": [
+          "000000"
+        ],
+        "underlineRgb": [
+          "FF0000"
+        ]
+      },
+      "classification": "confirmed-paint-mismatch",
+      "disposition": "deferred"
+    },
+    {
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerGlyphThemeEndpoints/source/decimal-single-tint-C08040.docx",
+      "sourceSha256": "fa5ddfda10ded7d3eec2f688e369c35eaed7ee6e68717df8af4e249d8d9c1f06",
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerGlyphThemeEndpoints/source/decimal-single-tint-C08040.pdf",
+      "wordPdfSha256": "320a693046fd1e2a74799aff7c673ff85f2745d33aa1f11a1c5ce129d26e42f7",
+      "evidence": "fixtures/docx/regressions/list-markers/HtmlMarkerGlyphThemeEndpoints/word-evidence.json",
+      "case": "decimal-single-tint-C08040",
+      "historicalGuardFlags": [
+        "themeGuard"
+      ],
+      "family": "theme-color-policy",
+      "acceptedHtmlSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+      "wordPaint": {
+        "glyphRgb": [
+          "DFBF9E"
+        ],
+        "strikeRgb": [
+          "DFBF9E"
+        ],
+        "underlineRgb": [
+          "FF0000"
+        ]
+      },
+      "htmlPaint": {
+        "glyphRgb": [
+          "000000"
+        ],
+        "strikeRgb": [
+          "000000"
+        ],
+        "underlineRgb": [
+          "FF0000"
+        ]
+      },
+      "classification": "confirmed-paint-mismatch",
+      "disposition": "deferred"
+    },
+    {
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerIdRepairClosedCycleColor/source/duplicate-name-guard.docx",
+      "sourceSha256": "14124733302b7d96675b6122f376fff0d4704b0cf40d375752e8f04694c8bf5f",
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerIdRepairClosedCycleColor/source/duplicate-name-guard.pdf",
+      "wordPdfSha256": "f22569b5ed1ff7f4594736b39ba83e7955c9cedc8d1089a5677893eb0d83708d",
+      "evidence": "fixtures/docx/regressions/list-markers/HtmlMarkerIdRepairClosedCycleColor/word-evidence.json",
+      "case": "duplicate-name-guard",
+      "historicalGuardFlags": [
+        "wordGuard"
+      ],
+      "family": "style-import-identity",
+      "acceptedHtmlSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+      "wordPaint": {
+        "glyphRgb": [
+          "FF0000"
+        ],
+        "strikeRgb": [
+          "FF0000"
+        ],
+        "underlineRgb": [
+          "FF0000"
+        ]
+      },
+      "htmlPaint": {
+        "glyphRgb": [
+          "000000"
+        ],
+        "strikeRgb": [
+          "000000"
+        ],
+        "underlineRgb": [
+          "FF0000"
+        ]
+      },
+      "classification": "confirmed-paint-mismatch",
+      "disposition": "deferred"
+    },
+    {
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerIdRepairClosedCycleColor/source/normal-id-collision-guard.docx",
+      "sourceSha256": "6d0bc11ac127ab1311fe4c97c4f180407aa1618baadbca59688f2ab9bd8a13ca",
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerIdRepairClosedCycleColor/source/normal-id-collision-guard.pdf",
+      "wordPdfSha256": "eb7775eb7c1319c53b31ee0603518e77a612c157b8c17f4ca5d1c500debc7129",
+      "evidence": "fixtures/docx/regressions/list-markers/HtmlMarkerIdRepairClosedCycleColor/word-evidence.json",
+      "case": "normal-id-collision-guard",
+      "historicalGuardFlags": [
+        "wordGuard"
+      ],
+      "family": "style-import-identity",
+      "acceptedHtmlSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+      "wordPaint": {
+        "glyphRgb": [
+          "C07828"
+        ],
+        "strikeRgb": [
+          "C07828"
+        ],
+        "underlineRgb": [
+          "FF0000"
+        ]
+      },
+      "htmlPaint": {
+        "glyphRgb": [
+          "000000"
+        ],
+        "strikeRgb": [
+          "000000"
+        ],
+        "underlineRgb": [
+          "FF0000"
+        ]
+      },
+      "classification": "confirmed-paint-mismatch",
+      "disposition": "deferred"
+    },
+    {
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerIdRepairDanglingColor/source/duplicate-name-guard.docx",
+      "sourceSha256": "753aab2788de3d2f547ded53a787f7df2767d59bc0fa8d2bd91bda1a3bff148b",
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerIdRepairDanglingColor/source/duplicate-name-guard.pdf",
+      "wordPdfSha256": "4d7f69575d3bac350448bde6cae8cc020a203e9780229af91b9989dd46d82f08",
+      "evidence": "fixtures/docx/regressions/list-markers/HtmlMarkerIdRepairDanglingColor/word-evidence.json",
+      "case": "duplicate-name-guard",
+      "historicalGuardFlags": [
+        "wordGuard"
+      ],
+      "family": "style-import-identity",
+      "acceptedHtmlSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+      "wordPaint": {
+        "glyphRgb": [
+          "FF0000"
+        ],
+        "strikeRgb": [
+          "FF0000"
+        ],
+        "underlineRgb": [
+          "FF0000"
+        ]
+      },
+      "htmlPaint": {
+        "glyphRgb": [
+          "000000"
+        ],
+        "strikeRgb": [
+          "000000"
+        ],
+        "underlineRgb": [
+          "FF0000"
+        ]
+      },
+      "classification": "confirmed-paint-mismatch",
+      "disposition": "deferred"
+    },
+    {
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerIdRepairDanglingColor/source/normal-id-collision-guard.docx",
+      "sourceSha256": "61d45f1e76c327cbf5406aa81bb327c34d6733d77a099a801b9f938ce60b5355",
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerIdRepairDanglingColor/source/normal-id-collision-guard.pdf",
+      "wordPdfSha256": "0aac30c2a759458a76e0cc6a65ae4429be2f2f27fda59b6c16d74d450544ba16",
+      "evidence": "fixtures/docx/regressions/list-markers/HtmlMarkerIdRepairDanglingColor/word-evidence.json",
+      "case": "normal-id-collision-guard",
+      "historicalGuardFlags": [
+        "wordGuard"
+      ],
+      "family": "style-import-identity",
+      "acceptedHtmlSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+      "wordPaint": {
+        "glyphRgb": [
+          "800080"
+        ],
+        "strikeRgb": [
+          "800080"
+        ],
+        "underlineRgb": [
+          "FF0000"
+        ]
+      },
+      "htmlPaint": {
+        "glyphRgb": [
+          "000000"
+        ],
+        "strikeRgb": [
+          "000000"
+        ],
+        "underlineRgb": [
+          "FF0000"
+        ]
+      },
+      "classification": "confirmed-paint-mismatch",
+      "disposition": "deferred"
+    },
+    {
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerImplicitNormalCycleColor/source/duplicate-name-guard.docx",
+      "sourceSha256": "49702099305efc9bdf8cf0656436bae49f5167333eeb9b4d7d87774417aabb6b",
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerImplicitNormalCycleColor/source/duplicate-name-guard.pdf",
+      "wordPdfSha256": "558c1271e45c9014311e93603d0227cf59bb3016bf7c3fd8560ccd9945d7193b",
+      "evidence": "fixtures/docx/regressions/list-markers/HtmlMarkerImplicitNormalCycleColor/word-evidence.json",
+      "case": "duplicate-name-guard",
+      "historicalGuardFlags": [
+        "wordGuard"
+      ],
+      "family": "style-import-identity",
+      "acceptedHtmlSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+      "wordPaint": {
+        "glyphRgb": [
+          "FF0000"
+        ],
+        "strikeRgb": [
+          "FF0000"
+        ],
+        "underlineRgb": [
+          "FF0000"
+        ]
+      },
+      "htmlPaint": {
+        "glyphRgb": [
+          "000000"
+        ],
+        "strikeRgb": [
+          "000000"
+        ],
+        "underlineRgb": [
+          "FF0000"
+        ]
+      },
+      "classification": "confirmed-paint-mismatch",
+      "disposition": "deferred"
+    },
+    {
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerImplicitNormalCycleColor/source/normal-id-collision-guard.docx",
+      "sourceSha256": "cfdc2305dfe632a24af32a5fb2e8e416b74c1cf30853dfc177a9046c324a0f30",
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerImplicitNormalCycleColor/source/normal-id-collision-guard.pdf",
+      "wordPdfSha256": "8213be0ef9fa11d81603916a4451b0e07e7fcc7c8448fcda841260cde04d04a2",
+      "evidence": "fixtures/docx/regressions/list-markers/HtmlMarkerImplicitNormalCycleColor/word-evidence.json",
+      "case": "normal-id-collision-guard",
+      "historicalGuardFlags": [
+        "wordGuard"
+      ],
+      "family": "style-import-identity",
+      "acceptedHtmlSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+      "wordPaint": {
+        "glyphRgb": [
+          "C07828"
+        ],
+        "strikeRgb": [
+          "C07828"
+        ],
+        "underlineRgb": [
+          "FF0000"
+        ]
+      },
+      "htmlPaint": {
+        "glyphRgb": [
+          "000000"
+        ],
+        "strikeRgb": [
+          "000000"
+        ],
+        "underlineRgb": [
+          "FF0000"
+        ]
+      },
+      "classification": "confirmed-paint-mismatch",
+      "disposition": "deferred"
+    },
+    {
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerMissingNormalIdColor/source/duplicate-name-guard.docx",
+      "sourceSha256": "d2fc34d8d0fa446f9fe24b32929166c5cc746bc3d2366cc0e7b29fe154e0d929",
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerMissingNormalIdColor/source/duplicate-name-guard.pdf",
+      "wordPdfSha256": "0276f81d57c1b549bc85aa5bc6f5a2d55d64b24b23d1e7e54a1ecd548cb050ed",
+      "evidence": "fixtures/docx/regressions/list-markers/HtmlMarkerMissingNormalIdColor/word-evidence.json",
+      "case": "duplicate-name-guard",
+      "historicalGuardFlags": [
+        "wordGuard"
+      ],
+      "family": "style-import-identity",
+      "acceptedHtmlSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+      "wordPaint": {
+        "glyphRgb": [
+          "FF0000"
+        ],
+        "strikeRgb": [
+          "FF0000"
+        ],
+        "underlineRgb": [
+          "FF0000"
+        ]
+      },
+      "htmlPaint": {
+        "glyphRgb": [
+          "000000"
+        ],
+        "strikeRgb": [
+          "000000"
+        ],
+        "underlineRgb": [
+          "FF0000"
+        ]
+      },
+      "classification": "confirmed-paint-mismatch",
+      "disposition": "deferred"
+    },
+    {
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerMissingNormalIdColor/source/normal-id-collision-guard.docx",
+      "sourceSha256": "5e53cd0b290b228c6e3382a02a8d2da6f33f2e652c1882f0e2b19db8bc2f0feb",
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerMissingNormalIdColor/source/normal-id-collision-guard.pdf",
+      "wordPdfSha256": "24d5a4c68980ba03a1edc73c82910f647429cc07383b28895d810af524a78225",
+      "evidence": "fixtures/docx/regressions/list-markers/HtmlMarkerMissingNormalIdColor/word-evidence.json",
+      "case": "normal-id-collision-guard",
+      "historicalGuardFlags": [
+        "wordGuard"
+      ],
+      "family": "style-import-identity",
+      "acceptedHtmlSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+      "wordPaint": {
+        "glyphRgb": [
+          "800080"
+        ],
+        "strikeRgb": [
+          "800080"
+        ],
+        "underlineRgb": [
+          "FF0000"
+        ]
+      },
+      "htmlPaint": {
+        "glyphRgb": [
+          "000000"
+        ],
+        "strikeRgb": [
+          "000000"
+        ],
+        "underlineRgb": [
+          "FF0000"
+        ]
+      },
+      "classification": "confirmed-paint-mismatch",
+      "disposition": "deferred"
+    },
+    {
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerNamedNormalIdConflictColor/source/auto.docx",
+      "sourceSha256": "b4ec8db4c5c7705866bb804d045e75ece8c03aca431cebb241bd6b66bab3e400",
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerNamedNormalIdConflictColor/source/auto.pdf",
+      "wordPdfSha256": "947630fe13570cd98cd840241d2b84c5d165b0d26a5bf0d187dd9ea9429c3783",
+      "evidence": "fixtures/docx/regressions/list-markers/HtmlMarkerNamedNormalIdConflictColor/word-evidence.json",
+      "case": "auto",
+      "historicalGuardFlags": [
+        "wordGuard"
+      ],
+      "family": "style-import-identity",
+      "acceptedHtmlSha256Lf": "0741de786bf3074068d08ab2c5824270332e2be9f7bc872da1f3e28c98c861d4",
+      "wordPaint": {
+        "glyphRgb": [
+          "000000"
+        ],
+        "strikeRgb": [
+          "000000"
+        ],
+        "underlineRgb": [
+          "FF0000"
+        ]
+      },
+      "htmlPaint": {
+        "glyphRgb": [
+          "0000FF"
+        ],
+        "strikeRgb": [
+          "0000FF"
+        ],
+        "underlineRgb": [
+          "FF0000"
+        ]
+      },
+      "classification": "confirmed-paint-mismatch",
+      "disposition": "deferred"
+    },
+    {
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerNamedNormalIdConflictColor/source/character-normal-guard.docx",
+      "sourceSha256": "6c4b26ec486e7308abacaebff64719140238f748ee0a55d761a0ddf63497f509",
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerNamedNormalIdConflictColor/source/character-normal-guard.pdf",
+      "wordPdfSha256": "a165ad9bcf03f4a660cf3ee2d8fd5d7b2985b2ed9df5099fab0da9ba0454465b",
+      "evidence": "fixtures/docx/regressions/list-markers/HtmlMarkerNamedNormalIdConflictColor/word-evidence.json",
+      "case": "character-normal-guard",
+      "historicalGuardFlags": [
+        "wordGuard"
+      ],
+      "family": "style-import-identity",
+      "acceptedHtmlSha256Lf": "0741de786bf3074068d08ab2c5824270332e2be9f7bc872da1f3e28c98c861d4",
+      "wordPaint": {
+        "glyphRgb": [
+          "C08040"
+        ],
+        "strikeRgb": [
+          "C08040"
+        ],
+        "underlineRgb": [
+          "FF0000"
+        ]
+      },
+      "htmlPaint": {
+        "glyphRgb": [
+          "0000FF"
+        ],
+        "strikeRgb": [
+          "0000FF"
+        ],
+        "underlineRgb": [
+          "FF0000"
+        ]
+      },
+      "classification": "confirmed-paint-mismatch",
+      "disposition": "deferred"
+    },
+    {
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerNamedNormalIdConflictColor/source/custom-name-guard.docx",
+      "sourceSha256": "b713842d3534b2443ffa5744a6d5b7325f0673ba8f1e6f97cf2a2deb209521f3",
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerNamedNormalIdConflictColor/source/custom-name-guard.pdf",
+      "wordPdfSha256": "b22164ce62736b3e50dc89afc52a512192a0dc91fb079ce7e159ec7c9e3373a1",
+      "evidence": "fixtures/docx/regressions/list-markers/HtmlMarkerNamedNormalIdConflictColor/word-evidence.json",
+      "case": "custom-name-guard",
+      "historicalGuardFlags": [
+        "wordGuard"
+      ],
+      "family": "style-import-identity",
+      "acceptedHtmlSha256Lf": "0741de786bf3074068d08ab2c5824270332e2be9f7bc872da1f3e28c98c861d4",
+      "wordPaint": {
+        "glyphRgb": [
+          "C08040"
+        ],
+        "strikeRgb": [
+          "C08040"
+        ],
+        "underlineRgb": [
+          "FF0000"
+        ]
+      },
+      "htmlPaint": {
+        "glyphRgb": [
+          "0000FF"
+        ],
+        "strikeRgb": [
+          "0000FF"
+        ],
+        "underlineRgb": [
+          "FF0000"
+        ]
+      },
+      "classification": "confirmed-paint-mismatch",
+      "disposition": "deferred"
+    },
+    {
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerNamedNormalIdConflictColor/source/missing-name-guard.docx",
+      "sourceSha256": "bcf5976b94400be2a82d4f813f9aca805c4144c2272c6b56dc054e26b76a0778",
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerNamedNormalIdConflictColor/source/missing-name-guard.pdf",
+      "wordPdfSha256": "22fadb8a213b28ba2bc79f40b8b5c4f6387f8e7baa6f568ab60d29713c87f97b",
+      "evidence": "fixtures/docx/regressions/list-markers/HtmlMarkerNamedNormalIdConflictColor/word-evidence.json",
+      "case": "missing-name-guard",
+      "historicalGuardFlags": [
+        "wordGuard"
+      ],
+      "family": "style-import-identity",
+      "acceptedHtmlSha256Lf": "0741de786bf3074068d08ab2c5824270332e2be9f7bc872da1f3e28c98c861d4",
+      "wordPaint": {
+        "glyphRgb": [
+          "C08040"
+        ],
+        "strikeRgb": [
+          "C08040"
+        ],
+        "underlineRgb": [
+          "FF0000"
+        ]
+      },
+      "htmlPaint": {
+        "glyphRgb": [
+          "0000FF"
+        ],
+        "strikeRgb": [
+          "0000FF"
+        ],
+        "underlineRgb": [
+          "FF0000"
+        ]
+      },
+      "classification": "confirmed-paint-mismatch",
+      "disposition": "deferred"
+    },
+    {
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerNormalConflictCycleColor/source/absent.docx",
+      "sourceSha256": "2d4f45606b9a647c7f64f22f60dfa3381f9bbc69138312e141a0fdf0ea26d66b",
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerNormalConflictCycleColor/source/absent.pdf",
+      "wordPdfSha256": "82b313f260b25d4cede0eb0c41560e81080b4e7a76cb7b8f5fe5694a2c9a4b93",
+      "evidence": "fixtures/docx/regressions/list-markers/HtmlMarkerNormalConflictCycleColor/word-evidence.json",
+      "case": "absent",
+      "historicalGuardFlags": [
+        "wordGuard"
+      ],
+      "family": "style-import-identity",
+      "acceptedHtmlSha256Lf": "0741de786bf3074068d08ab2c5824270332e2be9f7bc872da1f3e28c98c861d4",
+      "wordPaint": {
+        "glyphRgb": [
+          "000000"
+        ],
+        "strikeRgb": [
+          "000000"
+        ],
+        "underlineRgb": [
+          "FF0000"
+        ]
+      },
+      "htmlPaint": {
+        "glyphRgb": [
+          "0000FF"
+        ],
+        "strikeRgb": [
+          "0000FF"
+        ],
+        "underlineRgb": [
+          "FF0000"
+        ]
+      },
+      "classification": "confirmed-paint-mismatch",
+      "disposition": "deferred"
+    },
+    {
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerNormalConflictCycleColor/source/auto.docx",
+      "sourceSha256": "092f6354cb05a38708e7ffb6d70c0ffb06828ed831e6efac8970af97be50fc10",
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerNormalConflictCycleColor/source/auto.pdf",
+      "wordPdfSha256": "61f5017b8ea6d316cd0af90118db1f0780e77bb2baacdce9ac5ed7a9db2d44fa",
+      "evidence": "fixtures/docx/regressions/list-markers/HtmlMarkerNormalConflictCycleColor/word-evidence.json",
+      "case": "auto",
+      "historicalGuardFlags": [
+        "wordGuard"
+      ],
+      "family": "style-import-identity",
+      "acceptedHtmlSha256Lf": "0741de786bf3074068d08ab2c5824270332e2be9f7bc872da1f3e28c98c861d4",
+      "wordPaint": {
+        "glyphRgb": [
+          "000000"
+        ],
+        "strikeRgb": [
+          "000000"
+        ],
+        "underlineRgb": [
+          "FF0000"
+        ]
+      },
+      "htmlPaint": {
+        "glyphRgb": [
+          "0000FF"
+        ],
+        "strikeRgb": [
+          "0000FF"
+        ],
+        "underlineRgb": [
+          "FF0000"
+        ]
+      },
+      "classification": "confirmed-paint-mismatch",
+      "disposition": "deferred"
+    },
+    {
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerNormalConflictCycleColor/source/missing-id-control.docx",
+      "sourceSha256": "b124c9cffbf438360d50f9f2b27bc582396c54ad544923d0812110aba72eefdc",
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerNormalConflictCycleColor/source/missing-id-control.pdf",
+      "wordPdfSha256": "d3ad905c18725239922a855d49548d018094d7a9a8092ef32e9482004af4a5fc",
+      "evidence": "fixtures/docx/regressions/list-markers/HtmlMarkerNormalConflictCycleColor/word-evidence.json",
+      "case": "missing-id-control",
+      "historicalGuardFlags": [
+        "wordGuard"
+      ],
+      "family": "style-import-identity",
+      "acceptedHtmlSha256Lf": "0741de786bf3074068d08ab2c5824270332e2be9f7bc872da1f3e28c98c861d4",
+      "wordPaint": {
+        "glyphRgb": [
+          "000000"
+        ],
+        "strikeRgb": [
+          "000000"
+        ],
+        "underlineRgb": [
+          "FF0000"
+        ]
+      },
+      "htmlPaint": {
+        "glyphRgb": [
+          "0000FF"
+        ],
+        "strikeRgb": [
+          "0000FF"
+        ],
+        "underlineRgb": [
+          "FF0000"
+        ]
+      },
+      "classification": "confirmed-paint-mismatch",
+      "disposition": "deferred"
+    },
+    {
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerNormalConflictCycleColor/source/own-auto.docx",
+      "sourceSha256": "77898a43508002473138e09bbdb15a06ce4ef515b888d3ef2b347b059cfd1c89",
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerNormalConflictCycleColor/source/own-auto.pdf",
+      "wordPdfSha256": "3513b2a12632c861c77a9dc600819567207c7056db0e6fab250a261926efa290",
+      "evidence": "fixtures/docx/regressions/list-markers/HtmlMarkerNormalConflictCycleColor/word-evidence.json",
+      "case": "own-auto",
+      "historicalGuardFlags": [
+        "wordGuard"
+      ],
+      "family": "style-import-identity",
+      "acceptedHtmlSha256Lf": "0741de786bf3074068d08ab2c5824270332e2be9f7bc872da1f3e28c98c861d4",
+      "wordPaint": {
+        "glyphRgb": [
+          "000000"
+        ],
+        "strikeRgb": [
+          "000000"
+        ],
+        "underlineRgb": [
+          "FF0000"
+        ]
+      },
+      "htmlPaint": {
+        "glyphRgb": [
+          "0000FF"
+        ],
+        "strikeRgb": [
+          "0000FF"
+        ],
+        "underlineRgb": [
+          "FF0000"
+        ]
+      },
+      "classification": "confirmed-paint-mismatch",
+      "disposition": "deferred"
+    },
+    {
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerNormalConflictDefaultColor/source/absent.docx",
+      "sourceSha256": "121094240795bb432b97efaa4f86cda5c25f4847cff2b6bc16b4c6ef75e47446",
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerNormalConflictDefaultColor/source/absent.pdf",
+      "wordPdfSha256": "73e70645461fd643d56051b446bd7b485961fe64452e60eecdfd107160335f7d",
+      "evidence": "fixtures/docx/regressions/list-markers/HtmlMarkerNormalConflictDefaultColor/word-evidence.json",
+      "case": "absent",
+      "historicalGuardFlags": [
+        "wordGuard"
+      ],
+      "family": "style-import-identity",
+      "acceptedHtmlSha256Lf": "0741de786bf3074068d08ab2c5824270332e2be9f7bc872da1f3e28c98c861d4",
+      "wordPaint": {
+        "glyphRgb": [
+          "000000"
+        ],
+        "strikeRgb": [
+          "000000"
+        ],
+        "underlineRgb": [
+          "FF0000"
+        ]
+      },
+      "htmlPaint": {
+        "glyphRgb": [
+          "0000FF"
+        ],
+        "strikeRgb": [
+          "0000FF"
+        ],
+        "underlineRgb": [
+          "FF0000"
+        ]
+      },
+      "classification": "confirmed-paint-mismatch",
+      "disposition": "deferred"
+    },
+    {
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerNormalConflictDefaultColor/source/ancestor-auto.docx",
+      "sourceSha256": "1ed59645270bca5fedd56307b6017412af92cf7c49dfda3e565b04849379ba55",
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerNormalConflictDefaultColor/source/ancestor-auto.pdf",
+      "wordPdfSha256": "4c3a816ff94b66a2532e5866d6077d05f5e459fc8d7c114b9019ee82903e2604",
+      "evidence": "fixtures/docx/regressions/list-markers/HtmlMarkerNormalConflictDefaultColor/word-evidence.json",
+      "case": "ancestor-auto",
+      "historicalGuardFlags": [
+        "wordGuard"
+      ],
+      "family": "style-import-identity",
+      "acceptedHtmlSha256Lf": "0741de786bf3074068d08ab2c5824270332e2be9f7bc872da1f3e28c98c861d4",
+      "wordPaint": {
+        "glyphRgb": [
+          "000000"
+        ],
+        "strikeRgb": [
+          "000000"
+        ],
+        "underlineRgb": [
+          "FF0000"
+        ]
+      },
+      "htmlPaint": {
+        "glyphRgb": [
+          "0000FF"
+        ],
+        "strikeRgb": [
+          "0000FF"
+        ],
+        "underlineRgb": [
+          "FF0000"
+        ]
+      },
+      "classification": "confirmed-paint-mismatch",
+      "disposition": "deferred"
+    },
+    {
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerNormalConflictDefaultColor/source/auto.docx",
+      "sourceSha256": "38a6f29f86b2d32133cadb125ede4d9381bc2ecd73bae6520839a73afc2a04d3",
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerNormalConflictDefaultColor/source/auto.pdf",
+      "wordPdfSha256": "86bf074806d9a99d2c52ab904ae6103543e47fa9f0c60a5d2eee64432710504f",
+      "evidence": "fixtures/docx/regressions/list-markers/HtmlMarkerNormalConflictDefaultColor/word-evidence.json",
+      "case": "auto",
+      "historicalGuardFlags": [
+        "wordGuard"
+      ],
+      "family": "style-import-identity",
+      "acceptedHtmlSha256Lf": "0741de786bf3074068d08ab2c5824270332e2be9f7bc872da1f3e28c98c861d4",
+      "wordPaint": {
+        "glyphRgb": [
+          "000000"
+        ],
+        "strikeRgb": [
+          "000000"
+        ],
+        "underlineRgb": [
+          "FF0000"
+        ]
+      },
+      "htmlPaint": {
+        "glyphRgb": [
+          "0000FF"
+        ],
+        "strikeRgb": [
+          "0000FF"
+        ],
+        "underlineRgb": [
+          "FF0000"
+        ]
+      },
+      "classification": "confirmed-paint-mismatch",
+      "disposition": "deferred"
+    },
+    {
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerNormalConflictDefaultColor/source/missing-id-guard.docx",
+      "sourceSha256": "9d01e51bdf508f44f22e7383f64e98891dc9451e630e99af5f50b89ca6370059",
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerNormalConflictDefaultColor/source/missing-id-guard.pdf",
+      "wordPdfSha256": "fd7b9be5e6cbe4016910e84cf91830eee5086bdfaf32b93552ba830bee28f6f6",
+      "evidence": "fixtures/docx/regressions/list-markers/HtmlMarkerNormalConflictDefaultColor/word-evidence.json",
+      "case": "missing-id-guard",
+      "historicalGuardFlags": [
+        "wordGuard"
+      ],
+      "family": "style-import-identity",
+      "acceptedHtmlSha256Lf": "0741de786bf3074068d08ab2c5824270332e2be9f7bc872da1f3e28c98c861d4",
+      "wordPaint": {
+        "glyphRgb": [
+          "000000"
+        ],
+        "strikeRgb": [
+          "000000"
+        ],
+        "underlineRgb": [
+          "FF0000"
+        ]
+      },
+      "htmlPaint": {
+        "glyphRgb": [
+          "0000FF"
+        ],
+        "strikeRgb": [
+          "0000FF"
+        ],
+        "underlineRgb": [
+          "FF0000"
+        ]
+      },
+      "classification": "confirmed-paint-mismatch",
+      "disposition": "deferred"
+    },
+    {
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerNormalConflictInheritedColor/source/auto.docx",
+      "sourceSha256": "c4bc5af36e5ebbb36e880da28f8a60562cbaa51927af02945bd64b358618be3f",
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerNormalConflictInheritedColor/source/auto.pdf",
+      "wordPdfSha256": "8319e007df3f6ad0544065f9cf19335ff4fa6ba0ce333200cb7aac7bd03df645",
+      "evidence": "fixtures/docx/regressions/list-markers/HtmlMarkerNormalConflictInheritedColor/word-evidence.json",
+      "case": "auto",
+      "historicalGuardFlags": [
+        "wordGuard"
+      ],
+      "family": "style-import-identity",
+      "acceptedHtmlSha256Lf": "0741de786bf3074068d08ab2c5824270332e2be9f7bc872da1f3e28c98c861d4",
+      "wordPaint": {
+        "glyphRgb": [
+          "000000"
+        ],
+        "strikeRgb": [
+          "000000"
+        ],
+        "underlineRgb": [
+          "FF0000"
+        ]
+      },
+      "htmlPaint": {
+        "glyphRgb": [
+          "0000FF"
+        ],
+        "strikeRgb": [
+          "0000FF"
+        ],
+        "underlineRgb": [
+          "FF0000"
+        ]
+      },
+      "classification": "confirmed-paint-mismatch",
+      "disposition": "deferred"
+    },
+    {
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerNormalConflictInheritedColor/source/missing-normal-id-existing-paint.docx",
+      "sourceSha256": "e830fa23f8b0990927468f21df3c84724a212158cc802a884c93a8a96d8b03f1",
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerNormalConflictInheritedColor/source/missing-normal-id-existing-paint.pdf",
+      "wordPdfSha256": "0600555612f6ed430f466de39ae15c4ac99b93df6d0ac367a6922300db8839dd",
+      "evidence": "fixtures/docx/regressions/list-markers/HtmlMarkerNormalConflictInheritedColor/word-evidence.json",
+      "case": "missing-normal-id-existing-paint",
+      "historicalGuardFlags": [
+        "wordGuard"
+      ],
+      "family": "style-import-identity",
+      "acceptedHtmlSha256Lf": "0741de786bf3074068d08ab2c5824270332e2be9f7bc872da1f3e28c98c861d4",
+      "wordPaint": {
+        "glyphRgb": [
+          "000000"
+        ],
+        "strikeRgb": [
+          "000000"
+        ],
+        "underlineRgb": [
+          "FF0000"
+        ]
+      },
+      "htmlPaint": {
+        "glyphRgb": [
+          "0000FF"
+        ],
+        "strikeRgb": [
+          "0000FF"
+        ],
+        "underlineRgb": [
+          "FF0000"
+        ]
+      },
+      "classification": "confirmed-paint-mismatch",
+      "disposition": "deferred"
+    },
+    {
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerNormalConflictInheritedColor/source/own-auto.docx",
+      "sourceSha256": "e4f48c15eff8269f120201fd599973f999c428b6d71c6d5fc5408a1473b56f30",
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerNormalConflictInheritedColor/source/own-auto.pdf",
+      "wordPdfSha256": "c7f84cb664e4cfecd89b167c73fcb63e868df3aa27be9529c907f007017b2b7e",
+      "evidence": "fixtures/docx/regressions/list-markers/HtmlMarkerNormalConflictInheritedColor/word-evidence.json",
+      "case": "own-auto",
+      "historicalGuardFlags": [
+        "wordGuard"
+      ],
+      "family": "style-import-identity",
+      "acceptedHtmlSha256Lf": "0741de786bf3074068d08ab2c5824270332e2be9f7bc872da1f3e28c98c861d4",
+      "wordPaint": {
+        "glyphRgb": [
+          "000000"
+        ],
+        "strikeRgb": [
+          "000000"
+        ],
+        "underlineRgb": [
+          "FF0000"
+        ]
+      },
+      "htmlPaint": {
+        "glyphRgb": [
+          "0000FF"
+        ],
+        "strikeRgb": [
+          "0000FF"
+        ],
+        "underlineRgb": [
+          "FF0000"
+        ]
+      },
+      "classification": "confirmed-paint-mismatch",
+      "disposition": "deferred"
+    },
+    {
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerNormalConflictInheritedColor/source/parent-auto.docx",
+      "sourceSha256": "3c05c01e0978ee89abe3cff269e0e24df15dab2bb03d7d775650025635501bb4",
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerNormalConflictInheritedColor/source/parent-auto.pdf",
+      "wordPdfSha256": "a6e6aadb1003487368d05f60f117f00a29a8017f657376b85524141c0ae4cc16",
+      "evidence": "fixtures/docx/regressions/list-markers/HtmlMarkerNormalConflictInheritedColor/word-evidence.json",
+      "case": "parent-auto",
+      "historicalGuardFlags": [
+        "wordGuard"
+      ],
+      "family": "style-import-identity",
+      "acceptedHtmlSha256Lf": "0741de786bf3074068d08ab2c5824270332e2be9f7bc872da1f3e28c98c861d4",
+      "wordPaint": {
+        "glyphRgb": [
+          "000000"
+        ],
+        "strikeRgb": [
+          "000000"
+        ],
+        "underlineRgb": [
+          "FF0000"
+        ]
+      },
+      "htmlPaint": {
+        "glyphRgb": [
+          "0000FF"
+        ],
+        "strikeRgb": [
+          "0000FF"
+        ],
+        "underlineRgb": [
+          "FF0000"
+        ]
+      },
+      "classification": "confirmed-paint-mismatch",
+      "disposition": "deferred"
+    },
+    {
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerNormalOverCustomDefaultColor/source/character-normal-guard.docx",
+      "sourceSha256": "6e14da1889b4d9a4086d3d6b64c0e037f261cae6f1dd9fad4300af10427bdc50",
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerNormalOverCustomDefaultColor/source/character-normal-guard.pdf",
+      "wordPdfSha256": "0d97e01955e310128e1ea61f61498423bf3ab0a10c9dbc7090045fd43523ff22",
+      "evidence": "fixtures/docx/regressions/list-markers/HtmlMarkerNormalOverCustomDefaultColor/word-evidence.json",
+      "case": "character-normal-guard",
+      "historicalGuardFlags": [
+        "wordGuard"
+      ],
+      "family": "style-import-identity",
+      "acceptedHtmlSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+      "wordPaint": {
+        "glyphRgb": [
+          "C08040"
+        ],
+        "strikeRgb": [
+          "C08040"
+        ],
+        "underlineRgb": [
+          "FF0000"
+        ]
+      },
+      "htmlPaint": {
+        "glyphRgb": [
+          "000000"
+        ],
+        "strikeRgb": [
+          "000000"
+        ],
+        "underlineRgb": [
+          "FF0000"
+        ]
+      },
+      "classification": "confirmed-paint-mismatch",
+      "disposition": "deferred"
+    },
+    {
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerNormalOverCustomDefaultColor/source/custom-name-guard.docx",
+      "sourceSha256": "8f9dfbddadae0b59bc5d8d0189d71b41ccea2080988c572cac0344de2e64a2f2",
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerNormalOverCustomDefaultColor/source/custom-name-guard.pdf",
+      "wordPdfSha256": "f28308ed205aec77a62ea5cb7fd17bdc7199cce39f764044aced18ea6b88c989",
+      "evidence": "fixtures/docx/regressions/list-markers/HtmlMarkerNormalOverCustomDefaultColor/word-evidence.json",
+      "case": "custom-name-guard",
+      "historicalGuardFlags": [
+        "wordGuard"
+      ],
+      "family": "style-import-identity",
+      "acceptedHtmlSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+      "wordPaint": {
+        "glyphRgb": [
+          "C08040"
+        ],
+        "strikeRgb": [
+          "C08040"
+        ],
+        "underlineRgb": [
+          "FF0000"
+        ]
+      },
+      "htmlPaint": {
+        "glyphRgb": [
+          "000000"
+        ],
+        "strikeRgb": [
+          "000000"
+        ],
+        "underlineRgb": [
+          "FF0000"
+        ]
+      },
+      "classification": "confirmed-paint-mismatch",
+      "disposition": "deferred"
+    },
+    {
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerNormalOverCustomDefaultColor/source/missing-name-guard.docx",
+      "sourceSha256": "5a654c33f64d60c827c7d1c9bc6c9b705db27a88a052a99a4eec26cfad0127ae",
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerNormalOverCustomDefaultColor/source/missing-name-guard.pdf",
+      "wordPdfSha256": "41578afa88a4659198bc022a70568041b7ebec6633e52b41e540b074216f8766",
+      "evidence": "fixtures/docx/regressions/list-markers/HtmlMarkerNormalOverCustomDefaultColor/word-evidence.json",
+      "case": "missing-name-guard",
+      "historicalGuardFlags": [
+        "wordGuard"
+      ],
+      "family": "style-import-identity",
+      "acceptedHtmlSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+      "wordPaint": {
+        "glyphRgb": [
+          "C08040"
+        ],
+        "strikeRgb": [
+          "C08040"
+        ],
+        "underlineRgb": [
+          "FF0000"
+        ]
+      },
+      "htmlPaint": {
+        "glyphRgb": [
+          "000000"
+        ],
+        "strikeRgb": [
+          "000000"
+        ],
+        "underlineRgb": [
+          "FF0000"
+        ]
+      },
+      "classification": "confirmed-paint-mismatch",
+      "disposition": "deferred"
+    },
+    {
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerNormalWithoutDefaultFlagColor/source/custom-name-guard.docx",
+      "sourceSha256": "d1b227d7924b1a4bf3ecdc0cb62aa509091bc1c479eb8f191f062ac85cd4d00f",
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerNormalWithoutDefaultFlagColor/source/custom-name-guard.pdf",
+      "wordPdfSha256": "cf089e7798d66a97ff26e480d7b84418d9c75ca5d1c2db38de22870c7de3a486",
+      "evidence": "fixtures/docx/regressions/list-markers/HtmlMarkerNormalWithoutDefaultFlagColor/word-evidence.json",
+      "case": "custom-name-guard",
+      "historicalGuardFlags": [
+        "wordGuard"
+      ],
+      "family": "style-import-identity",
+      "acceptedHtmlSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+      "wordPaint": {
+        "glyphRgb": [
+          "C08040"
+        ],
+        "strikeRgb": [
+          "C08040"
+        ],
+        "underlineRgb": [
+          "FF0000"
+        ]
+      },
+      "htmlPaint": {
+        "glyphRgb": [
+          "000000"
+        ],
+        "strikeRgb": [
+          "000000"
+        ],
+        "underlineRgb": [
+          "FF0000"
+        ]
+      },
+      "classification": "confirmed-paint-mismatch",
+      "disposition": "deferred"
+    },
+    {
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerNormalWithoutDefaultFlagColor/source/missing-name-guard.docx",
+      "sourceSha256": "2ea312aaef02306f587baabb451899b852aef6ce7110ec7d81eeb833b3a1466c",
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerNormalWithoutDefaultFlagColor/source/missing-name-guard.pdf",
+      "wordPdfSha256": "1e315bcceca6a6fc94162211528b939f05d6c53f1a080933927a5f2264be3b0b",
+      "evidence": "fixtures/docx/regressions/list-markers/HtmlMarkerNormalWithoutDefaultFlagColor/word-evidence.json",
+      "case": "missing-name-guard",
+      "historicalGuardFlags": [
+        "wordGuard"
+      ],
+      "family": "style-import-identity",
+      "acceptedHtmlSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+      "wordPaint": {
+        "glyphRgb": [
+          "C08040"
+        ],
+        "strikeRgb": [
+          "C08040"
+        ],
+        "underlineRgb": [
+          "FF0000"
+        ]
+      },
+      "htmlPaint": {
+        "glyphRgb": [
+          "000000"
+        ],
+        "strikeRgb": [
+          "000000"
+        ],
+        "underlineRgb": [
+          "FF0000"
+        ]
+      },
+      "classification": "confirmed-paint-mismatch",
+      "disposition": "deferred"
+    },
+    {
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerPrimaryThemeModifiers/source/glyph-guard-FF0001.docx",
+      "sourceSha256": "5615ae329de98bbfa971bcb5a391320f0126409466de19a4b1b366a05a5d9e58",
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerPrimaryThemeModifiers/source/glyph-guard-FF0001.pdf",
+      "wordPdfSha256": "8faabd3c601a730f85cee5be0c4e40224bed126563289dca0e140fa1eb99fb36",
+      "evidence": "fixtures/docx/regressions/list-markers/HtmlMarkerPrimaryThemeModifiers/word-evidence.json",
+      "case": "glyph-guard-FF0001",
+      "historicalGuardFlags": [
+        "wordGuard"
+      ],
+      "family": "theme-color-policy",
+      "acceptedHtmlSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+      "wordPaint": {
+        "glyphRgb": [
+          "FF7F7F"
+        ],
+        "strikeRgb": [
+          "FF7F7F"
+        ],
+        "underlineRgb": [
+          "FF0000"
+        ]
+      },
+      "htmlPaint": {
+        "glyphRgb": [
+          "000000"
+        ],
+        "strikeRgb": [
+          "000000"
+        ],
+        "underlineRgb": [
+          "FF0000"
+        ]
+      },
+      "classification": "confirmed-paint-mismatch",
+      "disposition": "deferred"
+    },
+    {
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerPrimaryThemeModifiers/source/glyph-guard-FF8081.docx",
+      "sourceSha256": "e7f62070bec1ae05c5135ecb6c83a29ba5d1121b6a759ee7b1ea2bd9431d49d4",
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerPrimaryThemeModifiers/source/glyph-guard-FF8081.pdf",
+      "wordPdfSha256": "91760b96da7350ebe6a3253198652f0d3cd90441ed9a2a665d9e54479818b100",
+      "evidence": "fixtures/docx/regressions/list-markers/HtmlMarkerPrimaryThemeModifiers/word-evidence.json",
+      "case": "glyph-guard-FF8081",
+      "historicalGuardFlags": [
+        "wordGuard"
+      ],
+      "family": "theme-color-policy",
+      "acceptedHtmlSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
+      "wordPaint": {
+        "glyphRgb": [
+          "FFBFBF"
+        ],
+        "strikeRgb": [
+          "FFBFBF"
+        ],
+        "underlineRgb": [
+          "FF0000"
+        ]
+      },
+      "htmlPaint": {
+        "glyphRgb": [
+          "000000"
+        ],
+        "strikeRgb": [
+          "000000"
+        ],
+        "underlineRgb": [
+          "FF0000"
+        ]
+      },
+      "classification": "confirmed-paint-mismatch",
+      "disposition": "deferred"
+    },
+    {
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerPrimaryThemeModifiers/source/underline-guard-FF0001.docx",
+      "sourceSha256": "ba078b23aa7bf8444dde7617bad0849e9aea21868347bbb77edbaf8877da0e0f",
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerPrimaryThemeModifiers/source/underline-guard-FF0001.pdf",
+      "wordPdfSha256": "a66e64bd96d94cd9a70b814eac788874b4f7fffe740cd1a19a452beab20d4999",
+      "evidence": "fixtures/docx/regressions/list-markers/HtmlMarkerPrimaryThemeModifiers/word-evidence.json",
+      "case": "underline-guard-FF0001",
+      "historicalGuardFlags": [
+        "wordGuard"
+      ],
+      "family": "theme-color-policy",
+      "acceptedHtmlSha256Lf": "b2edeef829a8af625da6876bfb16d345a5be3fea408568851f59f2c0e7e86303",
+      "wordPaint": {
+        "glyphRgb": [
+          "000000"
+        ],
+        "strikeRgb": [
+          "000000"
+        ],
+        "underlineRgb": [
+          "FF7F7F"
+        ]
+      },
+      "htmlPaint": {
+        "glyphRgb": [
+          "000000"
+        ],
+        "strikeRgb": [
+          "000000"
+        ],
+        "underlineRgb": [
+          "000000"
+        ]
+      },
+      "classification": "confirmed-paint-mismatch",
+      "disposition": "deferred"
+    },
+    {
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerPrimaryThemeModifiers/source/underline-guard-FF8081.docx",
+      "sourceSha256": "4b83f0c89d85c9eba0e9f93872144f550093164fe829734b468fe4fcbd6d95c8",
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerPrimaryThemeModifiers/source/underline-guard-FF8081.pdf",
+      "wordPdfSha256": "8502631b8db67655c027e7472f8716efb1876f6f4b1e77ed932cd4247016b1b4",
+      "evidence": "fixtures/docx/regressions/list-markers/HtmlMarkerPrimaryThemeModifiers/word-evidence.json",
+      "case": "underline-guard-FF8081",
+      "historicalGuardFlags": [
+        "wordGuard"
+      ],
+      "family": "theme-color-policy",
+      "acceptedHtmlSha256Lf": "b2edeef829a8af625da6876bfb16d345a5be3fea408568851f59f2c0e7e86303",
+      "wordPaint": {
+        "glyphRgb": [
+          "000000"
+        ],
+        "strikeRgb": [
+          "000000"
+        ],
+        "underlineRgb": [
+          "FFBFBF"
+        ]
+      },
+      "htmlPaint": {
+        "glyphRgb": [
+          "000000"
+        ],
+        "strikeRgb": [
+          "000000"
+        ],
+        "underlineRgb": [
+          "000000"
+        ]
+      },
+      "classification": "confirmed-paint-mismatch",
+      "disposition": "deferred"
+    },
+    {
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerUnderlineRgb/source/decimal-double-theme-guard.docx",
+      "sourceSha256": "379921fd1919dd394a314eb3a4c317df08b3f12c9d594e30ccf5841523abfca9",
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerUnderlineRgb/source/decimal-double-theme-guard.pdf",
+      "wordPdfSha256": "099d4a18b8549130847d04f01f0208fa440863d7b661b9e10ac9782d1b4f72ca",
+      "evidence": "fixtures/docx/regressions/list-markers/HtmlMarkerUnderlineRgb/word-evidence.json",
+      "case": "decimal-double-theme-guard",
+      "historicalGuardFlags": [
+        "themeGuard"
+      ],
+      "family": "theme-color-policy",
+      "acceptedHtmlSha256Lf": "c01907cfb712e6ee8cdc5b88ed48f124a3503c9837ce474fd4be3e8084b988a0",
+      "wordPaint": {
+        "glyphRgb": [
+          "000000"
+        ],
+        "strikeRgb": [
+          "000000"
+        ],
+        "underlineRgb": [
+          "00FF00"
+        ]
+      },
+      "htmlPaint": {
+        "glyphRgb": [
+          "000000"
+        ],
+        "strikeRgb": [
+          "000000"
+        ],
+        "underlineRgb": [
+          "00FF00"
+        ]
+      },
+      "classification": "accepted-boundary",
+      "disposition": "retain-tested-boundary"
+    },
+    {
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerUnderlineRgb/source/decimal-single-theme-guard.docx",
+      "sourceSha256": "e6d4ce93c11ebac9ecb0cfbdecf054647deb792fd6973e401c7d3725c5f0685a",
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerUnderlineRgb/source/decimal-single-theme-guard.pdf",
+      "wordPdfSha256": "f852e136d1b80df3eaad217d22071e4432f1ca4f51539cbce887f912c6153f38",
+      "evidence": "fixtures/docx/regressions/list-markers/HtmlMarkerUnderlineRgb/word-evidence.json",
+      "case": "decimal-single-theme-guard",
+      "historicalGuardFlags": [
+        "themeGuard"
+      ],
+      "family": "theme-color-policy",
+      "acceptedHtmlSha256Lf": "7a66aaebdf2c4bcc3fddad44119d48d5243eff2452e8a45109df5847b8a986c3",
+      "wordPaint": {
+        "glyphRgb": [
+          "000000"
+        ],
+        "strikeRgb": [
+          "000000"
+        ],
+        "underlineRgb": [
+          "00FF00"
+        ]
+      },
+      "htmlPaint": {
+        "glyphRgb": [
+          "000000"
+        ],
+        "strikeRgb": [
+          "000000"
+        ],
+        "underlineRgb": [
+          "00FF00"
+        ]
+      },
+      "classification": "accepted-boundary",
+      "disposition": "retain-tested-boundary"
+    },
+    {
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerUnderlineRgb/source/decimal-words-theme-guard.docx",
+      "sourceSha256": "fb4ae0d93758bb701596d50ea03dbd65c91859426bc57c8478f6b27fcad8f549",
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerUnderlineRgb/source/decimal-words-theme-guard.pdf",
+      "wordPdfSha256": "592edca1b2fa42808fb1a5deb0a669ddc508cda5e97e375f9943a1292952f377",
+      "evidence": "fixtures/docx/regressions/list-markers/HtmlMarkerUnderlineRgb/word-evidence.json",
+      "case": "decimal-words-theme-guard",
+      "historicalGuardFlags": [
+        "themeGuard"
+      ],
+      "family": "theme-color-policy",
+      "acceptedHtmlSha256Lf": "b7b5162bd851a695f0f2a1bdbfd7894b694063534879c2cb2a18ebd41c185adc",
+      "wordPaint": {
+        "glyphRgb": [
+          "000000"
+        ],
+        "strikeRgb": [
+          "000000"
+        ],
+        "underlineRgb": [
+          "00FF00"
+        ]
+      },
+      "htmlPaint": {
+        "glyphRgb": [
+          "000000"
+        ],
+        "strikeRgb": [
+          "000000"
+        ],
+        "underlineRgb": [
+          "00FF00"
+        ]
+      },
+      "classification": "accepted-boundary",
+      "disposition": "retain-tested-boundary"
+    },
+    {
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerUnderlineThemeBase/source/decimal-single-shade-guard.docx",
+      "sourceSha256": "7bcee9e55ab6df96ef2161d7fb8f833b818fa8ef94f7ae3895ce10f96441bce1",
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerUnderlineThemeBase/source/decimal-single-shade-guard.pdf",
+      "wordPdfSha256": "a14e9d2fb3fa5305a9aae94eba2ae151cbb10dbb8b4a22b833a79d1e78b2a2a9",
+      "evidence": "fixtures/docx/regressions/list-markers/HtmlMarkerUnderlineThemeBase/word-evidence.json",
+      "case": "decimal-single-shade-guard",
+      "historicalGuardFlags": [
+        "modifierGuard"
+      ],
+      "family": "theme-color-policy",
+      "acceptedHtmlSha256Lf": "cccac56414483c3318b3d5cd3812f802d4f342ddfd798df9dd11b355d24e31c1",
+      "wordPaint": {
+        "glyphRgb": [
+          "000000"
+        ],
+        "strikeRgb": [
+          "000000"
+        ],
+        "underlineRgb": [
+          "008000"
+        ]
+      },
+      "htmlPaint": {
+        "glyphRgb": [
+          "000000"
+        ],
+        "strikeRgb": [
+          "000000"
+        ],
+        "underlineRgb": [
+          "008000"
+        ]
+      },
+      "classification": "accepted-boundary",
+      "disposition": "retain-tested-boundary"
+    },
+    {
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerUnderlineThemeBase/source/decimal-single-tint-guard.docx",
+      "sourceSha256": "5b0929df39783a30a92e196550801a463edde9380a12035f50c784889583afd5",
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerUnderlineThemeBase/source/decimal-single-tint-guard.pdf",
+      "wordPdfSha256": "8fd6c694be635efe075aa5911dbd5dcd11eed591eeb575ff1d417edf80197dea",
+      "evidence": "fixtures/docx/regressions/list-markers/HtmlMarkerUnderlineThemeBase/word-evidence.json",
+      "case": "decimal-single-tint-guard",
+      "historicalGuardFlags": [
+        "modifierGuard"
+      ],
+      "family": "theme-color-policy",
+      "acceptedHtmlSha256Lf": "36c43a6b7f42ef2dd53a244a20ae331c2542af5f0495e091d440a5168fd23554",
+      "wordPaint": {
+        "glyphRgb": [
+          "000000"
+        ],
+        "strikeRgb": [
+          "000000"
+        ],
+        "underlineRgb": [
+          "7FFF7F"
+        ]
+      },
+      "htmlPaint": {
+        "glyphRgb": [
+          "000000"
+        ],
+        "strikeRgb": [
+          "000000"
+        ],
+        "underlineRgb": [
+          "7FFF7F"
+        ]
+      },
+      "classification": "accepted-boundary",
+      "disposition": "retain-tested-boundary"
+    },
+    {
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerUnderlineThemeEndpoints/source/decimal-single-both-shade.docx",
+      "sourceSha256": "d43c5ed7073db6bdc12a021738c3dbf47de369e53ad7f552b3ac5bdf728bf929",
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerUnderlineThemeEndpoints/source/decimal-single-both-shade.pdf",
+      "wordPdfSha256": "d163da679a9a636cbeb7cdad8ac4fc5a0790953fd71ce2fa6554f71acd5ad6c0",
+      "evidence": "fixtures/docx/regressions/list-markers/HtmlMarkerUnderlineThemeEndpoints/word-evidence.json",
+      "case": "decimal-single-both-shade",
+      "historicalGuardFlags": [
+        "deferredGuard"
+      ],
+      "family": "theme-color-policy",
+      "acceptedHtmlSha256Lf": "896630c529a023b28ad5d725a301ca60dcb35add71593cdc68f5bf35b38699f0",
+      "wordPaint": {
+        "glyphRgb": [
+          "000000"
+        ],
+        "strikeRgb": [
+          "000000"
+        ],
+        "underlineRgb": [
+          "BFFFBF"
+        ]
+      },
+      "htmlPaint": {
+        "glyphRgb": [
+          "000000"
+        ],
+        "strikeRgb": [
+          "000000"
+        ],
+        "underlineRgb": [
+          "BFFFBF"
+        ]
+      },
+      "classification": "accepted-boundary",
+      "disposition": "retain-tested-boundary"
+    },
+    {
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerUnderlineThemeEndpoints/source/decimal-single-both-tint.docx",
+      "sourceSha256": "08b3c11f90a18e7d064cca28bdb05ea51159151643faf57e59653a1cf0858c8e",
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerUnderlineThemeEndpoints/source/decimal-single-both-tint.pdf",
+      "wordPdfSha256": "7ae906f97e53c37b54248892fa3dea9c0244fdc7a13c4d9efdfb7bd90f868932",
+      "evidence": "fixtures/docx/regressions/list-markers/HtmlMarkerUnderlineThemeEndpoints/word-evidence.json",
+      "case": "decimal-single-both-tint",
+      "historicalGuardFlags": [
+        "deferredGuard"
+      ],
+      "family": "theme-color-policy",
+      "acceptedHtmlSha256Lf": "36c43a6b7f42ef2dd53a244a20ae331c2542af5f0495e091d440a5168fd23554",
+      "wordPaint": {
+        "glyphRgb": [
+          "000000"
+        ],
+        "strikeRgb": [
+          "000000"
+        ],
+        "underlineRgb": [
+          "7FFF7F"
+        ]
+      },
+      "htmlPaint": {
+        "glyphRgb": [
+          "000000"
+        ],
+        "strikeRgb": [
+          "000000"
+        ],
+        "underlineRgb": [
+          "7FFF7F"
+        ]
+      },
+      "classification": "accepted-boundary",
+      "disposition": "retain-tested-boundary"
+    },
+    {
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerUnderlineThemeEndpoints/source/decimal-single-shade-C08040.docx",
+      "sourceSha256": "74247c9abaf4411f9738ee82cd74e06f2572abeceee6b6131ad202dd51af9407",
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerUnderlineThemeEndpoints/source/decimal-single-shade-C08040.pdf",
+      "wordPdfSha256": "a4c6a36e8097f849feaede3484f63fce70fff9f672341d9a0ca30ed6cafe72ac",
+      "evidence": "fixtures/docx/regressions/list-markers/HtmlMarkerUnderlineThemeEndpoints/word-evidence.json",
+      "case": "decimal-single-shade-C08040",
+      "historicalGuardFlags": [
+        "deferredGuard"
+      ],
+      "family": "theme-color-policy",
+      "acceptedHtmlSha256Lf": "b2edeef829a8af625da6876bfb16d345a5be3fea408568851f59f2c0e7e86303",
+      "wordPaint": {
+        "glyphRgb": [
+          "000000"
+        ],
+        "strikeRgb": [
+          "000000"
+        ],
+        "underlineRgb": [
+          "60401F"
+        ]
+      },
+      "htmlPaint": {
+        "glyphRgb": [
+          "000000"
+        ],
+        "strikeRgb": [
+          "000000"
+        ],
+        "underlineRgb": [
+          "000000"
+        ]
+      },
+      "classification": "confirmed-paint-mismatch",
+      "disposition": "deferred"
+    },
+    {
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerUnderlineThemeEndpoints/source/decimal-single-single-shade.docx",
+      "sourceSha256": "94d54f1dfe42fcd5aee9933a2fd0c587b7dea4b2ea5b55e5e4bf95e0611a5ec9",
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerUnderlineThemeEndpoints/source/decimal-single-single-shade.pdf",
+      "wordPdfSha256": "2ace7ac671f964b9f40acc028666af09d5774748f3dc9d1051a34a052c633b02",
+      "evidence": "fixtures/docx/regressions/list-markers/HtmlMarkerUnderlineThemeEndpoints/word-evidence.json",
+      "case": "decimal-single-single-shade",
+      "historicalGuardFlags": [
+        "deferredGuard"
+      ],
+      "family": "theme-color-policy",
+      "acceptedHtmlSha256Lf": "cccac56414483c3318b3d5cd3812f802d4f342ddfd798df9dd11b355d24e31c1",
+      "wordPaint": {
+        "glyphRgb": [
+          "000000"
+        ],
+        "strikeRgb": [
+          "000000"
+        ],
+        "underlineRgb": [
+          "008000"
+        ]
+      },
+      "htmlPaint": {
+        "glyphRgb": [
+          "000000"
+        ],
+        "strikeRgb": [
+          "000000"
+        ],
+        "underlineRgb": [
+          "008000"
+        ]
+      },
+      "classification": "accepted-boundary",
+      "disposition": "retain-tested-boundary"
+    },
+    {
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerUnderlineThemeEndpoints/source/decimal-single-single-tint.docx",
+      "sourceSha256": "6d43f818d5830d58a507940386de042547e286a05aeb5571253886d73d21ee61",
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerUnderlineThemeEndpoints/source/decimal-single-single-tint.pdf",
+      "wordPdfSha256": "548f0134dcd5d1f14f83ea03d7efd3f757e0421e1b18781e6eba154d0e24d111",
+      "evidence": "fixtures/docx/regressions/list-markers/HtmlMarkerUnderlineThemeEndpoints/word-evidence.json",
+      "case": "decimal-single-single-tint",
+      "historicalGuardFlags": [
+        "deferredGuard"
+      ],
+      "family": "theme-color-policy",
+      "acceptedHtmlSha256Lf": "36c43a6b7f42ef2dd53a244a20ae331c2542af5f0495e091d440a5168fd23554",
+      "wordPaint": {
+        "glyphRgb": [
+          "000000"
+        ],
+        "strikeRgb": [
+          "000000"
+        ],
+        "underlineRgb": [
+          "7FFF7F"
+        ]
+      },
+      "htmlPaint": {
+        "glyphRgb": [
+          "000000"
+        ],
+        "strikeRgb": [
+          "000000"
+        ],
+        "underlineRgb": [
+          "7FFF7F"
+        ]
+      },
+      "classification": "accepted-boundary",
+      "disposition": "retain-tested-boundary"
+    },
+    {
+      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerUnderlineThemeEndpoints/source/decimal-single-tint-C08040.docx",
+      "sourceSha256": "fa5b0314fbbb7efef6c723933915a8a26c99f3044459ad2507ccda0012f96b7b",
+      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerUnderlineThemeEndpoints/source/decimal-single-tint-C08040.pdf",
+      "wordPdfSha256": "3b90b18e90498c5fe3af2d9be831d441830233fe470bcd93e68a9cd5fbf2fd1e",
+      "evidence": "fixtures/docx/regressions/list-markers/HtmlMarkerUnderlineThemeEndpoints/word-evidence.json",
+      "case": "decimal-single-tint-C08040",
+      "historicalGuardFlags": [
+        "deferredGuard"
+      ],
+      "family": "theme-color-policy",
+      "acceptedHtmlSha256Lf": "b2edeef829a8af625da6876bfb16d345a5be3fea408568851f59f2c0e7e86303",
+      "wordPaint": {
+        "glyphRgb": [
+          "000000"
+        ],
+        "strikeRgb": [
+          "000000"
+        ],
+        "underlineRgb": [
+          "DFBF9E"
+        ]
+      },
+      "htmlPaint": {
+        "glyphRgb": [
+          "000000"
+        ],
+        "strikeRgb": [
+          "000000"
+        ],
+        "underlineRgb": [
+          "000000"
+        ]
+      },
+      "classification": "confirmed-paint-mismatch",
+      "disposition": "deferred"
+    }
+  ]
+}
