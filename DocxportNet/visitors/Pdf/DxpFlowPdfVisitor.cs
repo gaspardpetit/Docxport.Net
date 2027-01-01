@@ -243,9 +243,6 @@ public sealed class DxpFlowPdfVisitor : DxpVisitor, DxpIFieldEvalProvider, IDxpA
         _joinedClosingMarkColors = new(StringComparer.Ordinal);
     private readonly Dictionary<string, bool> _safeClosingMarkTokens = new(StringComparer.Ordinal);
     private WordprocessingDocument? _sourceWordDocument;
-    private readonly Dictionary<MigraDoc.DocumentObjectModel.Paragraph,
-        (string Color, bool TrailingSpace, bool InHeaderFooter)>
-        _coloredUnderlineParagraphs = new();
     private readonly Dictionary<MigraDoc.DocumentObjectModel.Paragraph, (string Marker, string Color, bool Double)>
         _listMarkerUnderlines = new();
     private readonly Dictionary<MigraDoc.DocumentObjectModel.Paragraph, (string Marker, string Color)>
@@ -356,6 +353,7 @@ public sealed class DxpFlowPdfVisitor : DxpVisitor, DxpIFieldEvalProvider, IDxpA
     private bool _runHasExplicitBold;
     private bool _runHasExplicitItalic;
     private bool _runHasExplicitUnderline;
+    private string? _runUnderlineColorCss;
     private bool _runRightToLeft;
     private bool _runComplexBold;
     private bool _runComplexItalic;
@@ -728,17 +726,21 @@ public sealed class DxpFlowPdfVisitor : DxpVisitor, DxpIFieldEvalProvider, IDxpA
                         word.Length > 0 && IsFullWidthCjkPunctuation(word[^1]) &&
                         IsClosingLinePunctuation(word[^1]) ? 2.6 : null;
         renderer.DocumentRenderer.UnderlineStrokeWidthFactor = 0.025;
+        renderer.DocumentRenderer.UseFontUnderlineMetrics = true;
+        var underlinePolicy = new DxpPdfUnderlinePolicy();
+        renderer.DocumentRenderer.UnderlineGeometry = underlinePolicy.GetGeometry;
+        renderer.DocumentRenderer.UnderlineBaselineOffset = underlinePolicy.GetBaselineOffset;
+        renderer.DocumentRenderer.DoubleUnderlineSeparation = underlinePolicy.GetDoubleSeparation;
+        renderer.DocumentRenderer.WavyUnderlineGeometry = underlinePolicy.GetWaveGeometry;
+        renderer.DocumentRenderer.UnderlineDashPattern = font => font.Underline switch
+        {
+            MigraDoc.DocumentObjectModel.Underline.Dotted => [1.44, 1.44],
+            MigraDoc.DocumentObjectModel.Underline.Dash => [3.96, 1.92],
+            _ => null
+        };
         renderer.DocumentRenderer.InlineImageVerticalOffset =
             image => _inlineImageOffsets.TryGetValue(image, out var offset) ? offset : null;
         renderer.DocumentRenderer.UnderlineVerticalOffsetFactor = 0.23;
-        renderer.DocumentRenderer.UnderlineGeometry =
-                font => string.Equals(font.Name, "Arial", StringComparison.OrdinalIgnoreCase)
-                    ? (0.095, 0.65) :
-                    string.Equals(font.Name, "DejaVu Sans", StringComparison.OrdinalIgnoreCase)
-                    ? (0.045, -0.15) :
-                    string.Equals(font.Name, "Aptos Display", StringComparison.OrdinalIgnoreCase) &&
-                    font.Size.Point is > 8.9 and < 9.1 ? (0.025, 0.29) :
-                    font.Size.Point >= 12 ? (0.02, 0.23) : null;
         var trackedWidths = _documentHasTrackedInsertions &&
             Environment.GetEnvironmentVariable("DOCXPORT_TRACKED_POSITIONED_LAYOUT") == "1";
         var frameWidths = _frameWidthParagraphs.Count > 0 &&
@@ -1358,7 +1360,6 @@ public sealed class DxpFlowPdfVisitor : DxpVisitor, DxpIFieldEvalProvider, IDxpA
         _textBorderRanges.Clear();
         _headerRunBorderParagraphs.Clear();
         _footerRunBorderParagraphs.Clear();
-        _coloredUnderlineParagraphs.Clear();
         _listMarkerUnderlines.Clear();
         _listMarkerStrikes.Clear();
         _borderResetParagraphs.Clear();
@@ -1686,10 +1687,9 @@ public sealed class DxpFlowPdfVisitor : DxpVisitor, DxpIFieldEvalProvider, IDxpA
                 ApplyInlineSuperscriptRise(emphasized);
                 RaiseCjkNumberedBodyText(renderer, emphasized);
                 AlignBulletBaselines(renderer, emphasized);
-                SuppressNativeColoredUnderlines(renderer, emphasized);
                 LowerMixedDisplayMathRuns(renderer, emphasized);
                 using var barred = RenderInlineMathBars(renderer, emphasized);
-                using var underlined = RenderColoredUnderlines(renderer, barred);
+                using var underlined = RenderListMarkerDecorations(renderer, barred);
                 using var justified = JustifyContinuedPageLines(renderer, underlined);
                 var finalDocument = justified ?? underlined;
                 WidenBalancedFooterFieldSpaces(finalDocument);
@@ -1737,10 +1737,9 @@ public sealed class DxpFlowPdfVisitor : DxpVisitor, DxpIFieldEvalProvider, IDxpA
                 ApplyInlineSuperscriptRise(emphasized);
                 RaiseCjkNumberedBodyText(renderer, emphasized);
                 AlignBulletBaselines(renderer, emphasized);
-                SuppressNativeColoredUnderlines(renderer, emphasized);
                 LowerMixedDisplayMathRuns(renderer, emphasized);
                 using var barred = RenderInlineMathBars(renderer, emphasized);
-                using var underlined = RenderColoredUnderlines(renderer, barred);
+                using var underlined = RenderListMarkerDecorations(renderer, barred);
                 using var justified = JustifyContinuedPageLines(renderer, underlined);
                 var finalDocument = justified ?? underlined;
                 WidenBalancedFooterFieldSpaces(finalDocument);
@@ -1794,10 +1793,9 @@ public sealed class DxpFlowPdfVisitor : DxpVisitor, DxpIFieldEvalProvider, IDxpA
             ApplyInlineSuperscriptRise(emphasizedCombined);
             RaiseCjkNumberedBodyText(renderer, emphasizedCombined);
             AlignBulletBaselines(renderer, emphasizedCombined);
-            SuppressNativeColoredUnderlines(renderer, emphasizedCombined);
             LowerMixedDisplayMathRuns(renderer, emphasizedCombined);
             using var barredCombined = RenderInlineMathBars(renderer, emphasizedCombined);
-            using var underlinedCombined = RenderColoredUnderlines(renderer, barredCombined);
+            using var underlinedCombined = RenderListMarkerDecorations(renderer, barredCombined);
             using var justifiedCombined = JustifyContinuedPageLines(renderer, underlinedCombined);
             var finalCombined = justifiedCombined ?? underlinedCombined;
             WidenBalancedFooterFieldSpaces(finalCombined);
@@ -2661,6 +2659,7 @@ public sealed class DxpFlowPdfVisitor : DxpVisitor, DxpIFieldEvalProvider, IDxpA
         var previousBold = _runHasExplicitBold;
         var previousItalic = _runHasExplicitItalic;
         var previousUnderline = _runHasExplicitUnderline;
+        var previousUnderlineColor = _runUnderlineColorCss;
         var previousHighlight = _runHighlight;
         var previousShading = _runShading;
         _container = null;
@@ -2674,6 +2673,7 @@ public sealed class DxpFlowPdfVisitor : DxpVisitor, DxpIFieldEvalProvider, IDxpA
             _runHasExplicitBold = previousBold;
             _runHasExplicitItalic = previousItalic;
             _runHasExplicitUnderline = previousUnderline;
+            _runUnderlineColorCss = previousUnderlineColor;
             _runHighlight = previousHighlight;
             _runShading = previousShading;
         });
@@ -6403,6 +6403,61 @@ public sealed class DxpFlowPdfVisitor : DxpVisitor, DxpIFieldEvalProvider, IDxpA
         }
     }
 
+    internal static void TranslateCharacterMetricUnderlines(string[] lines,
+        IReadOnlyList<(int EndIndex, double StartX, double Baseline, double Horizontal, double Vertical,
+            double FontSize)> placements)
+    {
+        foreach (var placement in placements)
+        {
+            for (var index = placement.EndIndex + 1;
+                 index + 2 < lines.Length && index < placement.EndIndex + 30; index++)
+            {
+                if (lines[index] == "BT") break;
+                if (lines[index] == "q" && index + 6 < lines.Length && lines[index + 6] == "W* n")
+                {
+                    for (var waveStart = index + 7; waveStart + 1 < lines.Length; waveStart++)
+                    {
+                        if (lines[waveStart] is "BT" or "Q") break;
+                        var start = Regex.Match(lines[waveStart], @"^(-?\d+(?:\.\d+)?) (-?\d+(?:\.\d+)?) m$");
+                        if (!start.Success || !lines[waveStart + 1].EndsWith(" c", StringComparison.Ordinal))
+                            continue;
+                        var waveLeft = double.Parse(start.Groups[1].Value, CultureInfo.InvariantCulture);
+                        var waveBaseline = double.Parse(start.Groups[2].Value, CultureInfo.InvariantCulture);
+                        var waveEnd = waveStart + 1;
+                        while (waveEnd < lines.Length && lines[waveEnd].EndsWith(" c", StringComparison.Ordinal))
+                            waveEnd++;
+                        if (waveEnd + 1 < lines.Length && lines[waveEnd] == "S" && lines[waveEnd + 1] == "Q" &&
+                            waveLeft >= placement.StartX - 0.25 && placement.Baseline - waveBaseline >= 0.2 &&
+                            placement.Baseline - waveBaseline <= Math.Max(4, placement.FontSize * 0.8))
+                        {
+                            lines[index] = "q\n1 0 0 1 " +
+                                placement.Horizontal.ToString("0.####", CultureInfo.InvariantCulture) + " " +
+                                (-placement.Vertical).ToString("0.####", CultureInfo.InvariantCulture) + " cm";
+                            index = waveEnd + 1;
+                        }
+                        break;
+                    }
+                    continue;
+                }
+                var first = Regex.Match(lines[index], @"^(-?\d+(?:\.\d+)?) (-?\d+(?:\.\d+)?) m$");
+                var last = Regex.Match(lines[index + 1], @"^(-?\d+(?:\.\d+)?) (-?\d+(?:\.\d+)?) l$");
+                if (!first.Success || !last.Success || lines[index + 2] != "S") continue;
+                var left = double.Parse(first.Groups[1].Value, CultureInfo.InvariantCulture);
+                var right = double.Parse(last.Groups[1].Value, CultureInfo.InvariantCulture);
+                var baseline = double.Parse(first.Groups[2].Value, CultureInfo.InvariantCulture);
+                var endBaseline = double.Parse(last.Groups[2].Value, CultureInfo.InvariantCulture);
+                if (right <= left || left < placement.StartX - 0.25 ||
+                    Math.Abs(baseline - endBaseline) > 0.01 ||
+                    placement.Baseline - baseline is < 0.2 ||
+                    placement.Baseline - baseline > Math.Max(4, placement.FontSize * 0.8)) continue;
+                lines[index] = $"{(left + placement.Horizontal).ToString("0.####", CultureInfo.InvariantCulture)} " +
+                    $"{(baseline - placement.Vertical).ToString("0.####", CultureInfo.InvariantCulture)} m";
+                lines[index + 1] = $"{(right + placement.Horizontal).ToString("0.####", CultureInfo.InvariantCulture)} " +
+                    $"{(endBaseline - placement.Vertical).ToString("0.####", CultureInfo.InvariantCulture)} l";
+            }
+        }
+    }
+
     private void ApplyCharacterMetrics(PdfDocumentRenderer renderer, PdfDocument document,
         UglyToad.PdfPig.PdfDocument parsed)
     {
@@ -6420,7 +6475,7 @@ public sealed class DxpFlowPdfVisitor : DxpVisitor, DxpIFieldEvalProvider, IDxpA
                 PartialFitMetric[]? Groups, bool GridGlyph, bool GridGlyphRise, bool PackedGrid, bool SnapGrid,
                 bool WordBoundaryTracking, double Right, bool OversizedGridLatin,
                 bool OversizedStoryLatin, bool GridBoundary, bool FittedTwelvePointTracking,
-                bool InheritedTimesTracking, bool MixedCjkFitBody)>();
+                bool InheritedTimesTracking, bool MixedCjkFitBody, bool TextBorder)>();
             var bodyBorderIndex = 0;
             foreach (var (info, offset) in GetPageStoryRenderInfos(renderer, index, null))
             {
@@ -6516,7 +6571,7 @@ public sealed class DxpFlowPdfVisitor : DxpVisitor, DxpIFieldEvalProvider, IDxpA
                         _oversizedStoryLatinParagraphs.Contains(paragraph),
                         _gridBoundaryParagraphs.Contains(paragraph), fittedTwelvePointTracking,
                         inheritedTimesTracking,
-                        HasInheritedParagraphFlag(_mixedCjkFitBodyParagraphs, paragraph)));
+                        HasInheritedParagraphFlag(_mixedCjkFitBodyParagraphs, paragraph), border != null));
                     if (TryGetInheritedParagraphValue(_topAlignedFontSizes, paragraph, out var alignedSize))
                         foreach (var line in page.Letters.Where(candidate =>
                                 candidate.StartBaseLine.Y < letter.StartBaseLine.Y - 0.5 &&
@@ -6535,7 +6590,7 @@ public sealed class DxpFlowPdfVisitor : DxpVisitor, DxpIFieldEvalProvider, IDxpA
                                     area.X.Point + area.Width.Point,
                                     _oversizedGridLatinParagraphs.Contains(paragraph),
                                     _oversizedStoryLatinParagraphs.Contains(paragraph), false, false, false,
-                                    false));
+                                    false, false));
                         }
                 }
             }
@@ -6578,6 +6633,8 @@ public sealed class DxpFlowPdfVisitor : DxpVisitor, DxpIFieldEvalProvider, IDxpA
                 var commands = Encoding.Latin1.GetString(content.Stream.Value);
                 var lines = commands.Split('\n');
                 var trackedUnderlines = new Dictionary<int, (double Baseline, double EndShift)>();
+                var translatedUnderlines = new List<(int EndIndex, double StartX, double Baseline,
+                    double Horizontal, double Vertical, double FontSize)>();
                 var originalX = 0.0;
                 var originalY = 0.0;
                 var actualX = 0.0;
@@ -6611,6 +6668,7 @@ public sealed class DxpFlowPdfVisitor : DxpVisitor, DxpIFieldEvalProvider, IDxpA
                 var fittedTwelvePointTracking = false;
                 var inheritedTimesTracking = false;
                 var mixedCjkFitBody = false;
+                var textBorder = false;
                 var fittedWordGaps = 0;
                 var gridBoundaryShift = 0.0;
                 var mixedCjkAdvanceShift = 0.0;
@@ -6621,6 +6679,11 @@ public sealed class DxpFlowPdfVisitor : DxpVisitor, DxpIFieldEvalProvider, IDxpA
                     if (lines[lineIndex] == "ET" && wordBoundaryTracking && spacing != 0 &&
                         Math.Abs(scale - 100) < 0.001 && fitGroups == null && characterCount > 0)
                         trackedUnderlines[lineIndex] = (originalY, characterCount * spacing);
+                    if (lines[lineIndex] == "ET" && textBorder && Math.Abs(scale - 100) < 0.001 &&
+                        Math.Abs(spacing) < 0.001 && fitGroups == null &&
+                        (Math.Abs(horizontalShift) > 0.001 || Math.Abs(verticalShift) > 0.001))
+                        translatedUnderlines.Add((lineIndex, paragraphX, originalY, horizontalShift,
+                            verticalShift, currentFontSize));
                     if (lines[lineIndex] == "BT")
                     {
                         if (wordBoundaryTracking && characterCount > 0)
@@ -6744,6 +6807,7 @@ public sealed class DxpFlowPdfVisitor : DxpVisitor, DxpIFieldEvalProvider, IDxpA
                         fittedTwelvePointTracking = metrics.FittedTwelvePointTracking;
                         inheritedTimesTracking = metrics.InheritedTimesTracking;
                         mixedCjkFitBody = metrics.MixedCjkFitBody;
+                        textBorder = metrics.TextBorder;
                         fittedWordGaps = 0;
                         if ((fittedTwelvePointTracking || mixedCjkFitBody) &&
                             currentFontSize == 11 && lastFontLine >= 0)
@@ -6853,6 +6917,7 @@ public sealed class DxpFlowPdfVisitor : DxpVisitor, DxpIFieldEvalProvider, IDxpA
                     }
                 }
                 AdjustTrackedUnderlines(lines, trackedUnderlines);
+                TranslateCharacterMetricUnderlines(lines, translatedUnderlines);
                 content.Stream.Value = Encoding.Latin1.GetBytes(string.Join('\n', lines));
             }
         }
@@ -6900,45 +6965,6 @@ public sealed class DxpFlowPdfVisitor : DxpVisitor, DxpIFieldEvalProvider, IDxpA
 
     private sealed record PartialFitMetric(int StartCount, double StartX, double TargetOffset,
         double Spacing, double GlyphSpacing);
-
-    private void SuppressNativeColoredUnderlines(PdfDocumentRenderer renderer, PdfDocument document)
-    {
-        if (_coloredUnderlineParagraphs.Count == 0) return;
-        for (var pageIndex = 0; pageIndex < renderer.PageCount; pageIndex++)
-        {
-            var areas = GetPageStoryRenderInfos(renderer, pageIndex, document)
-                .Where(entry => entry.Info.DocumentObject is MigraDoc.DocumentObjectModel.Paragraph paragraph &&
-                    _coloredUnderlineParagraphs.ContainsKey(paragraph) &&
-                    entry.Info.LayoutInfo.ContentArea != null)
-                .Select(entry => (Area: entry.Info.LayoutInfo.ContentArea!, entry.Offset))
-                .ToArray();
-            if (areas.Length == 0) continue;
-            var page = document.Pages[pageIndex];
-            foreach (var reference in page.Contents.Elements.OfType<PdfSharp.Pdf.Advanced.PdfReference>())
-            {
-                if (reference.Value is not PdfSharp.Pdf.Advanced.PdfContent content ||
-                    content.Stream == null) continue;
-                var source = Encoding.Latin1.GetString(content.Stream.UnfilteredValue);
-                var updated = Regex.Replace(source,
-                    @"(?m)(?<x1>-?[\d.]+) (?<y1>-?[\d.]+) m\s+(?<x2>-?[\d.]+) (?<y2>-?[\d.]+) l\s+S(?=\s|$)",
-                    match =>
-                    {
-                        var x1 = double.Parse(match.Groups["x1"].Value, CultureInfo.InvariantCulture);
-                        var x2 = double.Parse(match.Groups["x2"].Value, CultureInfo.InvariantCulture);
-                        var y1 = double.Parse(match.Groups["y1"].Value, CultureInfo.InvariantCulture);
-                        var y2 = double.Parse(match.Groups["y2"].Value, CultureInfo.InvariantCulture);
-                        if (Math.Abs(y1 - y2) > 0.1 || x2 - x1 < 10) return match.Value;
-                        var top = page.Height.Point - y1;
-                        return areas.Any(item => top >= item.Area.Y.Point + item.Offset - 6 &&
-                                top <= item.Area.Y.Point + item.Offset + item.Area.Height.Point + 6 &&
-                                x1 >= item.Area.X.Point - 3 &&
-                                x2 <= item.Area.X.Point + item.Area.Width.Point + 3)
-                            ? match.Value[..^1] + "n" : match.Value;
-                    });
-                if (updated != source) content.Stream.Value = Encoding.Latin1.GetBytes(updated);
-            }
-        }
-    }
 
     private PdfDocument RenderInlineMathBars(PdfDocumentRenderer renderer, PdfDocument document)
     {
@@ -7325,10 +7351,9 @@ public sealed class DxpFlowPdfVisitor : DxpVisitor, DxpIFieldEvalProvider, IDxpA
             new InlineMathTerm(null, first, second, Math.Max(first.Width, second.Width) + 1.4);
     }
 
-    private PdfDocument RenderColoredUnderlines(PdfDocumentRenderer renderer, PdfDocument document)
+    private PdfDocument RenderListMarkerDecorations(PdfDocumentRenderer renderer, PdfDocument document)
     {
-        if (_coloredUnderlineParagraphs.Count == 0 && _listMarkerUnderlines.Count == 0 &&
-            _listMarkerStrikes.Count == 0) return document;
+        if (_listMarkerUnderlines.Count == 0 && _listMarkerStrikes.Count == 0) return document;
         using var stream = new MemoryStream();
         document.Save(stream, false);
         var bytes = stream.ToArray();
@@ -7391,38 +7416,6 @@ public sealed class DxpFlowPdfVisitor : DxpVisitor, DxpIFieldEvalProvider, IDxpA
                         strikeGraphics.DrawRectangle(strikeBrush, firstLetter.StartBaseLine.X,
                             baseline - 4.32, lastLetter.EndBaseLine.X - firstLetter.StartBaseLine.X, 0.6);
                     }
-                }
-                if (!_coloredUnderlineParagraphs.TryGetValue(paragraph, out var underline) ||
-                    !int.TryParse(underline.Color, NumberStyles.HexNumber,
-                        CultureInfo.InvariantCulture, out var rgb)) continue;
-                var letters = page.Letters.Where(letter =>
-                    !string.IsNullOrWhiteSpace(letter.Value) &&
-                    letter.StartBaseLine.X >= area.X.Point - 2 &&
-                    letter.StartBaseLine.X <= area.X.Point + area.Width.Point + 2 &&
-                    page.Height - letter.StartBaseLine.Y >= top - 5 &&
-                    page.Height - letter.StartBaseLine.Y <= top + area.Height.Point + 5).ToArray();
-                if (letters.Length == 0) continue;
-                using var graphics = XGraphics.FromPdfPage(underlined.Pages[index]);
-                var brush = new XSolidBrush(XColor.FromArgb((rgb >> 16) & 255,
-                    (rgb >> 8) & 255, rgb & 255));
-                foreach (var line in letters.GroupBy(letter => Math.Round(letter.StartBaseLine.Y, 1)))
-                {
-                    var first = line.OrderBy(letter => letter.StartBaseLine.X).First();
-                    var last = line.OrderByDescending(letter => letter.EndBaseLine.X).First();
-                    var body = _bodyParagraphs.Contains(paragraph);
-                    var compactBody = HasInheritedParagraphFlag(_compactArialBodyParagraphs, paragraph);
-                    var aptosStory = underline.InHeaderFooter &&
-                        first.FontName.Contains("Aptos", StringComparison.OrdinalIgnoreCase);
-                    var bodyExtension = _characterSpacings.ContainsKey(paragraph) ? 2 : 0;
-                    var right = last.EndBaseLine.X +
-                        (body ? bodyExtension : aptosStory ? 0 : 4) +
-                        (underline.TrailingSpace ? last.PointSize * 0.35 : 0);
-                    graphics.DrawRectangle(brush, first.StartBaseLine.X,
-                        page.Height - first.GlyphRectangle.Bottom +
-                            (body ? compactBody ? -1 : 0.75 : aptosStory ? 0.6 : 1.2) +
-                            (compactBody ? 2.1 : 0),
-                        right - first.StartBaseLine.X,
-                        body && !compactBody || aptosStory ? 0.25 : 1);
                 }
             }
         }
@@ -9587,12 +9580,6 @@ public sealed class DxpFlowPdfVisitor : DxpVisitor, DxpIFieldEvalProvider, IDxpA
             };
             if (rise > 0) _bulletBaselineParagraphs[_paragraph] = ("Aptos", rise);
         }
-        var underlinedRuns = paragraph.Descendants<Run>()
-            .Where(run => run.Descendants<DocumentFormat.OpenXml.Wordprocessing.Text>().Any())
-            .Select(run => ResolveRunUnderlineColor(paragraph, run, context)).Distinct().ToArray();
-        if (underlinedRuns is [{ } underlineColor])
-            _coloredUnderlineParagraphs[_paragraph] = (underlineColor,
-                paragraph.InnerText.EndsWith(" ", StringComparison.Ordinal), _container is HeaderFooter);
         if (doubleBorderInset > 0) _firstBodyDoubleBorderInset[_paragraph] = doubleBorderInset;
         if (_container is Section)
         {
@@ -11867,6 +11854,9 @@ public sealed class DxpFlowPdfVisitor : DxpVisitor, DxpIFieldEvalProvider, IDxpA
         _runHasExplicitBold = run.RunProperties?.Bold != null;
         _runHasExplicitItalic = run.RunProperties?.Italic != null;
         _runHasExplicitUnderline = run.RunProperties?.Underline != null;
+        _runUnderlineColorCss = run.Ancestors<DocumentFormat.OpenXml.Wordprocessing.Paragraph>()
+            .FirstOrDefault() is { } underlineParagraph
+            ? ResolveRunUnderlineColor(underlineParagraph, run, context) : null;
         _tocHyperlinkRun = run.Ancestors<DocumentFormat.OpenXml.Wordprocessing.Hyperlink>().Any() &&
             run.Ancestors<DocumentFormat.OpenXml.Wordprocessing.Paragraph>().FirstOrDefault()?
                 .ParagraphProperties?.ParagraphStyleId?.Val?.Value is string paragraphStyle &&
@@ -11890,6 +11880,7 @@ public sealed class DxpFlowPdfVisitor : DxpVisitor, DxpIFieldEvalProvider, IDxpA
             _runHasExplicitBold = false;
             _runHasExplicitItalic = false;
             _runHasExplicitUnderline = false;
+            _runUnderlineColorCss = null;
             _runRightToLeft = false;
             _runComplexBold = false;
             _runComplexItalic = false;
@@ -13253,7 +13244,22 @@ public sealed class DxpFlowPdfVisitor : DxpVisitor, DxpIFieldEvalProvider, IDxpA
             span.Color = MigraDoc.DocumentObjectModel.Color.FromArgb(0, 0, 0, 0);
         span.Underline = (!_tocHyperlinkRun || _runHasExplicitUnderline) &&
             (_runStyle.Underline || (!_runHasExplicitUnderline && _cellStyle?.ConditionalUnderline == true))
-            ? MigraDoc.DocumentObjectModel.Underline.Single : MigraDoc.DocumentObjectModel.Underline.None;
+            ? _runStyle.UnderlineValue == UnderlineValues.Thick
+                ? MigraDoc.DocumentObjectModel.Underline.Thick
+                : _runStyle.UnderlineValue == UnderlineValues.Double
+                    ? MigraDoc.DocumentObjectModel.Underline.Double
+                : _runStyle.UnderlineValue == UnderlineValues.Dotted
+                    ? MigraDoc.DocumentObjectModel.Underline.Dotted
+                : _runStyle.UnderlineValue == UnderlineValues.Dash
+                    ? MigraDoc.DocumentObjectModel.Underline.Dash
+                : _runStyle.UnderlineValue == UnderlineValues.Wave
+                    ? MigraDoc.DocumentObjectModel.Underline.Wavy
+                : MigraDoc.DocumentObjectModel.Underline.Single
+            : MigraDoc.DocumentObjectModel.Underline.None;
+        if (span.Underline != MigraDoc.DocumentObjectModel.Underline.None &&
+            ParseColor(_runUnderlineColorCss is { } underlineHex ? "#" + underlineHex : null) is
+                { } underlineColor)
+            span.Font.UnderlineColor = underlineColor;
         if (_paragraphInheritsFitText && _paragraph!.Format.Font.Size.Point < 11.5 &&
             _runStyle.FontSizeHalfPoints == null &&
             !_runStyle.Superscript && !_runStyle.Subscript)
@@ -13802,8 +13808,6 @@ public sealed class DxpFlowPdfVisitor : DxpVisitor, DxpIFieldEvalProvider, IDxpA
                         _characterScales[next] = scale;
                     if (_tabbedRunShadings.TryGetValue(current, out var tabShading))
                         _tabbedRunShadings[next] = tabShading;
-                    if (_coloredUnderlineParagraphs.TryGetValue(current, out var underline))
-                        _coloredUnderlineParagraphs[next] = underline;
                     if (_layoutWidthParagraphs.Contains(current))
                         _layoutWidthParagraphs.Add(next);
                     _paragraphFragments.RegisterContinuation(current, next, _paragraphTextLength);

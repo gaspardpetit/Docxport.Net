@@ -28,6 +28,7 @@ public sealed record DxpStyleEffectiveRunStyle(
     public bool Hidden { get; init; }
     public string? ColorCss { get; init; }
     public string? Ligatures { get; init; }
+    public UnderlineValues? UnderlineValue { get; init; }
 }
 
 

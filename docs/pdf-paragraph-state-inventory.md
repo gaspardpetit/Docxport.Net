@@ -1,6 +1,6 @@
 # PDF paragraph state inventory
 
-`DxpFlowPdfVisitor` declares 94 MigraDoc-paragraph-keyed collections, including the separate footnote-split map. This inventory covers those collections, not paragraph-valued reverse maps or lists of render records. A manual page break creates a new MigraDoc paragraph for the same OOXML paragraph. A dictionary lookup against that new paragraph is not automatically equivalent to a lookup against the source fragment.
+The paragraph-state audit catalogued 94 MigraDoc-paragraph-keyed collections, including the separate footnote-split map. `_coloredUnderlineParagraphs` has since been retired in favor of native per-run underline color. This inventory covers those collections, not paragraph-valued reverse maps or lists of render records. A manual page break creates a new MigraDoc paragraph for the same OOXML paragraph. A dictionary lookup against that new paragraph is not automatically equivalent to a lookup against the source fragment.
 
 The registry's flag lookup accepts membership on either the fragment itself or its root. A local-membership regression failed before this change. A full-corpus rescore found unchanged pagination and one 0.000003 smoothed-RMSE improvement (`ruby-raise-probe__ruby-exact-raise-0.docx`); milestone failure counts were unchanged.
 
@@ -41,7 +41,7 @@ The full 1,156-document rerun after this migration had no pagination changes. Of
 
 **Materialized on a physical transition or by `AddParagraph`:**
 
-`_sourceBodyParagraphs`, `_sourceCellParagraphs`, `_suppressedLineNumberParagraphs`, `_paragraphShades`, `_manualParagraphShades`, `_characterScales`, `_characterSpacings`, `_tabbedRunShadings`, `_coloredUnderlineParagraphs`, `_bodyParagraphs`, `_mirroredParagraphs`, `_layoutWidthParagraphs`, `_compressedBodyParagraphs`.
+`_sourceBodyParagraphs`, `_sourceCellParagraphs`, `_suppressedLineNumberParagraphs`, `_paragraphShades`, `_manualParagraphShades`, `_characterScales`, `_characterSpacings`, `_tabbedRunShadings`, `_bodyParagraphs`, `_mirroredParagraphs`, `_layoutWidthParagraphs`, `_compressedBodyParagraphs`.
 
 **Fragment-local; do not inherit wholesale:**
 
@@ -55,7 +55,7 @@ After this transfer, all 64 focused flow tests pass. The 1,156-document rerun re
 
 The following 1,156-document rerun had no pagination changes. Among 1,155 nonempty PDFs, 1,151 were pixel-identical to the previous run at the scorer's 400×520 resolution; the other four retained identical Word-reference smoothed RMSE to six decimals on focused rescore. The pre-existing empty export was unchanged.
 
-`_compactArialBodyParagraphs` is assigned from paragraph formatting and read by underline/border overlays. A two-page underline probe showed different rectangle heights (1 versus 0.25 points) before root lookup; the same geometry follows both fragments afterward. A second full-corpus pass found no changed pagination or smoothed RMSE among 1,155 scored documents. List-marker and math collections cannot be inferred from their names alone because the relevant glyphs or objects may occur on only one fragment.
+`_compactArialBodyParagraphs` is assigned from paragraph formatting and read by border overlays. Run underlines now carry native geometry and color; the two-page underline regression asserts matching strokes across fragments. Before native underlines, this probe showed different repaint rectangle heights (1 versus 0.25 points) until root lookup was added. That earlier change retained pagination and smoothed RMSE among 1,155 scored documents. List-marker and math collections cannot be inferred from their names alone because the relevant glyphs or objects may occur on only one fragment.
 
 `_directBorderParagraphs` maps only paragraphs with direct OOXML borders to their source. The footnote post-layout split keeps its physical transfer; manual page-break fragments resolve the mapping through the root. A two-page, two-paragraph red-side-border probe had a 6-point gap on both sides before root lookup; the continuation now supplies both bridge strokes. The 1,155 scored corpus documents had unchanged pagination and smoothed RMSE after this change.
 

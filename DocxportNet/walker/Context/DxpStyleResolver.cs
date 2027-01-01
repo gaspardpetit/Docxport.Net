@@ -15,6 +15,7 @@ public struct DxpEffectiveRunStyleBuilder
     public bool? Bold;
     public bool? Italic;
     public bool? Underline;
+    public UnderlineValues? UnderlineValue;
     public bool? Strike;
     public bool? DoubleStrike;
     public bool? Superscript;
@@ -43,7 +44,8 @@ public struct DxpEffectiveRunStyleBuilder
     ) {
         Hidden = Hidden ?? false,
         ColorCss = ColorCss,
-        Ligatures = Ligatures
+        Ligatures = Ligatures,
+        UnderlineValue = UnderlineValue
     };
 
     public static DxpEffectiveRunStyleBuilder FromDefaults(RunPropertiesBaseStyle? defaults, Func<string, string?>? themeFontResolver = null)
@@ -117,7 +119,10 @@ public struct DxpEffectiveRunStyleBuilder
             acc.Italic = IsOn(italic.Val);
 
         if (underline != null)
+        {
             acc.Underline = underline.Val != null && underline.Val != UnderlineValues.None;
+            acc.UnderlineValue = underline.Val?.Value;
+        }
 
         if (strike != null)
             acc.Strike = IsOn(strike.Val);

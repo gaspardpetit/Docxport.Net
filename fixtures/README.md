@@ -67,3 +67,9 @@ Nested alternatives test fallback selection. It can be reused by all exporters. 
 `PAGE` fields with multiple cached text runs and unlocked controls on two pages.
 Regenerate it with
 `scripts/generate-shared-export-probes.ps1 -ProbeFilter shared-locked-page-fields.docx`.
+
+`docx/probes/shared-underline-styles.docx` combines single, thick, double, dotted,
+dashed, and wavy underlines with independent colors, repeated spaces, plain gaps,
+text borders, and a manual page continuation. It is reusable by all exporters.
+Regenerate it with
+`scripts/generate-shared-export-probes.ps1 -ProbeFilter shared-underline-styles.docx`.

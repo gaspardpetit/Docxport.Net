@@ -142,6 +142,7 @@ public sealed class DxpContextMiddleware : DxpLoggingMiddleware
                 Bold = style.Bold,
                 Italic = style.Italic,
                 Underline = style.Underline,
+                UnderlineValue = style.UnderlineValue,
                 Strike = style.Strike,
                 DoubleStrike = style.DoubleStrike,
                 Superscript = style.Superscript,
