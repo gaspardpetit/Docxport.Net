@@ -1920,21 +1920,14 @@ public sealed class PdfFlowExportTests
 
         var result = DxpExport.ExportToBytes(source.ToArray(), new DxpFlowPdfVisitor());
 
-        using var pdf = PdfReader.Open(new MemoryStream(result), PdfDocumentOpenMode.Import);
-        Assert.Equal(2, pdf.PageCount);
-        var rectangles = Enumerable.Range(0, pdf.PageCount).Select(index => pdf.Pages[index].Contents.Elements
-            .OfType<PdfSharp.Pdf.Advanced.PdfReference>()
-            .Where(reference => reference.Value is PdfSharp.Pdf.Advanced.PdfContent)
-            .Select(reference => (PdfSharp.Pdf.Advanced.PdfContent)reference.Value)
-            .Where(content => content.Stream != null)
-            .SelectMany(content => System.Text.RegularExpressions.Regex.Matches(
-                System.Text.Encoding.Latin1.GetString(content.Stream!.UnfilteredValue),
-                @"(-?[\d.]+) (-?[\d.]+) (-?[\d.]+) (-?[\d.]+) re")
-                .Select(match => match.Value)).ToArray()).ToArray();
-        var first = Assert.Single(rectangles[0]).Split(' ');
-        var second = Assert.Single(rectangles[1]).Split(' ');
-        Assert.Equal(first[3], second[3]);
-        Assert.Equal(first[1], second[1]);
+        using var pdf = UglyToad.PdfPig.PdfDocument.Open(result);
+        Assert.Equal(2, pdf.NumberOfPages);
+        var first = Assert.Single(pdf.GetPage(1).Paths.Where(path => path.IsStroked));
+        var second = Assert.Single(pdf.GetPage(2).Paths.Where(path => path.IsStroked));
+        Assert.Equal(first.LineWidth, second.LineWidth);
+        Assert.Equal(first.GetBoundingRectangle(), second.GetBoundingRectangle());
+        Assert.Equal((1.0, 0.0, 0.0), first.StrokeColor.ToRGBValues());
+        Assert.Equal(first.StrokeColor, second.StrokeColor);
     }
 
     [Fact]

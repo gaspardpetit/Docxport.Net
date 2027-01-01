@@ -60,6 +60,13 @@ Write-Probe 'shared-line-number-continuous-sections.docx' ($prefix + '<w:p><w:pP
 
 Write-Probe 'shared-text-space-boundaries.docx' ($prefix + '<w:p><w:r><w:t xml:space="preserve">Preserved source words keep  two and    four spaces </w:t></w:r><w:r><w:rPr><w:b/></w:rPr><w:t xml:space="preserve">  across styled runs</w:t></w:r><w:r><w:t xml:space="preserve"> for a neutral exporter comparison paragraph.</w:t></w:r></w:p><w:p><w:r><w:t>  DefaultEdges  </w:t></w:r><w:r><w:t xml:space="preserve">   Three spaces follow the first word while unpreserved edge padding is ignored for this neutral paragraph.</w:t></w:r></w:p><w:p><w:r><w:t xml:space="preserve">Distinct separators include a nonbreaking&#xA0;space and a narrow&#x202F;space plus an explicit</w:t><w:tab/><w:t xml:space="preserve">tab before these final neutral words.</w:t></w:r></w:p>' + $suffix) @{}
 
+$underlineRows = foreach ($underlineStyle in @('single', 'thick', 'double', 'dotted', 'dash', 'wave')) {
+    '<w:p><w:r><w:rPr><w:rFonts w:ascii="Arial"/><w:sz w:val="24"/><w:u w:val="' + $underlineStyle + '" w:color="FF0000"/></w:rPr><w:t xml:space="preserve">' + $underlineStyle + ' words  across spaces</w:t></w:r><w:r><w:t xml:space="preserve"> plain gap </w:t></w:r><w:r><w:rPr><w:u w:val="' + $underlineStyle + '" w:color="0000FF"/></w:rPr><w:t>blue</w:t></w:r></w:p>'
+}
+$borderedUnderline = '<w:p><w:r><w:rPr><w:rFonts w:ascii="Arial"/><w:sz w:val="24"/><w:u w:val="wave" w:color="FF0000"/><w:bdr w:val="single" w:color="0000FF" w:sz="12"/></w:rPr><w:t>Bordered waves stay with their words</w:t></w:r></w:p>'
+$continuedUnderline = '<w:p><w:r><w:rPr><w:u w:val="double" w:color="008000"/></w:rPr><w:t>Before page break</w:t><w:br w:type="page"/><w:t>After page break</w:t></w:r></w:p>'
+Write-Probe 'shared-underline-styles.docx' ($prefix + ($underlineRows -join '') + $borderedUnderline + $continuedUnderline + $suffix) @{}
+
 $referenceFields = @'
 <w:p><w:bookmarkStart w:id="1" w:name="EarlierTarget"/><w:r><w:t>Earlier target</w:t></w:r><w:bookmarkEnd w:id="1"/></w:p>
 <w:p><w:fldSimple w:instr=" REF EarlierTarget \h "><w:r><w:t>Earlier target</w:t></w:r></w:fldSimple><w:r><w:t xml:space="preserve"> after linked reference</w:t></w:r></w:p>
