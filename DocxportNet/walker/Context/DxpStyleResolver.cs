@@ -744,13 +744,15 @@ public sealed class DxpStyleResolver : DxpIStyleResolver
             if (_byIdType.TryGetValue((id!, StyleValues.Paragraph), out var paragraphStyle)) return paragraphStyle;
             return _byIdType.TryGetValue((id!, null), out var untypedStyle) ? untypedStyle : null;
         }
-        Color? ReadNormalConflictColor(Style? candidate)
+        Color? ReadNormalConflictColor(Style? candidate, bool repairConflictingId = false)
         {
             if (ReadStyleColor(candidate) is { } ownColor) return ownColor;
-            if (string.IsNullOrWhiteSpace(candidate?.StyleId?.Value)) return null;
+            if (string.IsNullOrWhiteSpace(candidate?.StyleId?.Value) && !repairConflictingId) return null;
             var ancestry = new List<Style>();
             var ancestryIds = new HashSet<string>(StringComparer.Ordinal);
-            for (var style = candidate; style != null; style = Find(style.BasedOn?.Val?.Value))
+            for (var style = candidate; style != null; style = repairConflictingId &&
+                style.BasedOn?.Val?.Value == DxpWordBuiltInStyleId.wdStyleNormal
+                    ? candidate : Find(style.BasedOn?.Val?.Value))
             {
                 // Word discards cyclic Normal ancestry before applying usable document defaults.
                 if (!ancestryIds.Add(style.StyleId?.Value ?? "")) return Read(_docDefaultRunProps);
@@ -950,7 +952,17 @@ public sealed class DxpStyleResolver : DxpIStyleResolver
                 var namedNormal = _styles?.Elements<Style>().FirstOrDefault(style =>
                     (style.Type == null || style.Type.Value == StyleValues.Paragraph) &&
                     string.Equals(style.StyleName?.Val?.Value, DxpWordBuiltInStyleId.wdStyleNormal, StringComparison.OrdinalIgnoreCase));
-                var namedColor = ReadNormalConflictColor(namedNormal);
+                var definitionsForRepair = _styles?.Elements<Style>().ToArray() ?? Array.Empty<Style>();
+                var repairConflictingId = namedNormal != null && string.IsNullOrEmpty(namedNormal.StyleId?.Value) &&
+                    definitionsForRepair.Count(style => string.Equals(style.StyleName?.Val?.Value?.Trim(),
+                        DxpWordBuiltInStyleId.wdStyleNormal, StringComparison.OrdinalIgnoreCase)) == 1 &&
+                    definitionsForRepair.Count(style => string.Equals(style.StyleId?.Value?.Trim(),
+                        DxpWordBuiltInStyleId.wdStyleNormal, StringComparison.OrdinalIgnoreCase)) == 1 &&
+                    !definitionsForRepair.Any(style => (style.Type == null || style.Type.InnerText == "paragraph") &&
+                        style.Default is { } flag && flag.InnerText is not ("0" or "false" or "off" or "1" or "true" or "on"));
+                // Word assigns the missing named Normal identity before following
+                // ancestry, so exact Normal references close back to that style.
+                var namedColor = ReadNormalConflictColor(namedNormal, repairConflictingId);
                 if (namedColor != null &&
                     (namedColor.ThemeColor != null ? ResolveMarkerGlyphThemeColor(namedColor) != null :
                      namedColor.Val?.Value is { Length: 6 } rgb &&
@@ -963,8 +975,8 @@ public sealed class DxpStyleResolver : DxpIStyleResolver
                 {
                     var definitions = _styles?.Elements<Style>().ToArray() ?? Array.Empty<Style>();
                     var id = namedNormal.StyleId?.Value;
-                    if (!string.IsNullOrWhiteSpace(id) && id == id!.Trim() &&
-                        definitions.Count(style => string.Equals(style.StyleId?.Value, id, StringComparison.OrdinalIgnoreCase)) == 1 &&
+                    if ((repairConflictingId || (!string.IsNullOrWhiteSpace(id) && id == id!.Trim() &&
+                        definitions.Count(style => string.Equals(style.StyleId?.Value, id, StringComparison.OrdinalIgnoreCase)) == 1)) &&
                         definitions.Count(style => string.Equals(style.StyleId?.Value,
                             DxpWordBuiltInStyleId.wdStyleNormal, StringComparison.OrdinalIgnoreCase)) == 1 &&
                         definitions.Count(style => string.Equals(style.StyleName?.Val?.Value?.Trim(),
