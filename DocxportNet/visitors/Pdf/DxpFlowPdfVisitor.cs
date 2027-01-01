@@ -13242,24 +13242,7 @@ public sealed class DxpFlowPdfVisitor : DxpVisitor, DxpIFieldEvalProvider, IDxpA
         if (_runEffect == TextEffectKind.ShadowOutline && !_runHasExplicitColor &&
             _runStyle.ColorCss == null)
             span.Color = MigraDoc.DocumentObjectModel.Color.FromArgb(0, 0, 0, 0);
-        span.Underline = (!_tocHyperlinkRun || _runHasExplicitUnderline) &&
-            (_runStyle.Underline || (!_runHasExplicitUnderline && _cellStyle?.ConditionalUnderline == true))
-            ? _runStyle.UnderlineValue == UnderlineValues.Thick
-                ? MigraDoc.DocumentObjectModel.Underline.Thick
-                : _runStyle.UnderlineValue == UnderlineValues.Double
-                    ? MigraDoc.DocumentObjectModel.Underline.Double
-                : _runStyle.UnderlineValue == UnderlineValues.Dotted
-                    ? MigraDoc.DocumentObjectModel.Underline.Dotted
-                : _runStyle.UnderlineValue == UnderlineValues.Dash
-                    ? MigraDoc.DocumentObjectModel.Underline.Dash
-                : _runStyle.UnderlineValue == UnderlineValues.Wave
-                    ? MigraDoc.DocumentObjectModel.Underline.Wavy
-                : MigraDoc.DocumentObjectModel.Underline.Single
-            : MigraDoc.DocumentObjectModel.Underline.None;
-        if (span.Underline != MigraDoc.DocumentObjectModel.Underline.None &&
-            ParseColor(_runUnderlineColorCss is { } underlineHex ? "#" + underlineHex : null) is
-                { } underlineColor)
-            span.Font.UnderlineColor = underlineColor;
+        ApplyRunUnderline(span, _runStyle);
         if (_paragraphInheritsFitText && _paragraph!.Format.Font.Size.Point < 11.5 &&
             _runStyle.FontSizeHalfPoints == null &&
             !_runStyle.Superscript && !_runStyle.Subscript)
@@ -14026,6 +14009,28 @@ public sealed class DxpFlowPdfVisitor : DxpVisitor, DxpIFieldEvalProvider, IDxpA
         return DxpListMarkerFormatter.FormatNumber(index - sectionIndex + start, format);
     }
 
+    private void ApplyRunUnderline(FormattedText span, DxpStyleEffectiveRunStyle runStyle)
+    {
+        span.Underline = (!_tocHyperlinkRun || _runHasExplicitUnderline) &&
+            (runStyle.Underline || (!_runHasExplicitUnderline && _cellStyle?.ConditionalUnderline == true))
+            ? runStyle.UnderlineValue == UnderlineValues.Thick
+                ? MigraDoc.DocumentObjectModel.Underline.Thick
+                : runStyle.UnderlineValue == UnderlineValues.Double
+                    ? MigraDoc.DocumentObjectModel.Underline.Double
+                : runStyle.UnderlineValue == UnderlineValues.Dotted
+                    ? MigraDoc.DocumentObjectModel.Underline.Dotted
+                : runStyle.UnderlineValue == UnderlineValues.Dash
+                    ? MigraDoc.DocumentObjectModel.Underline.Dash
+                : runStyle.UnderlineValue == UnderlineValues.Wave
+                    ? MigraDoc.DocumentObjectModel.Underline.Wavy
+                : MigraDoc.DocumentObjectModel.Underline.Single
+            : MigraDoc.DocumentObjectModel.Underline.None;
+        if (span.Underline != MigraDoc.DocumentObjectModel.Underline.None &&
+            ParseColor(_runUnderlineColorCss is { } underlineHex ? "#" + underlineHex : null) is
+                { } underlineColor)
+            span.Font.UnderlineColor = underlineColor;
+    }
+
     public override void VisitComplexFieldCachedResultText(string text, DxpIDocumentContext context)
     {
         if (_hiddenRun) return;
@@ -14058,8 +14063,7 @@ public sealed class DxpFlowPdfVisitor : DxpVisitor, DxpIFieldEvalProvider, IDxpA
                 {
                     fieldSpan.Bold = runStyle.Bold;
                     fieldSpan.Italic = runStyle.Italic;
-                    fieldSpan.Underline = runStyle.Underline
-                        ? MigraDoc.DocumentObjectModel.Underline.Single : MigraDoc.DocumentObjectModel.Underline.None;
+                    ApplyRunUnderline(fieldSpan, runStyle);
                     if (ParseColor(runStyle.ColorCss) is { } color) fieldSpan.Color = color;
                     if (runStyle.FontSizeHalfPoints is > 0)
                         fieldSpan.Size = Unit.FromPoint(runStyle.FontSizeHalfPoints.Value / 2.0);

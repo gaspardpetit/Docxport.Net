@@ -2,6 +2,7 @@ using DocumentFormat.OpenXml;
 using DocumentFormat.OpenXml.Packaging;
 using DocumentFormat.OpenXml.Wordprocessing;
 using DocxportNet.Visitors.Pdf;
+using DocxportNet.Fields;
 using PdfSharp.Fonts;
 using UglyToad.PdfPig.Graphics;
 
@@ -89,6 +90,64 @@ public sealed class PdfUnderlineTests
         Assert.Empty(pdf.GetPage(1).Paths.Where(path => path.IsStroked));
     }
 
+    public static IEnumerable<object[]> FieldCases()
+    {
+        foreach (var mode in new[] { DxpFieldEvalExportMode.None, DxpFieldEvalExportMode.Cache, DxpFieldEvalExportMode.Evaluate })
+            foreach (var simple in new[] { false, true })
+                foreach (var reference in new[] { false, true })
+                    foreach (var style in new[] { "single", "thick", "double", "dotted", "dash", "wave", "none" })
+                        yield return new object[] { mode, simple, reference, style };
+    }
+
+    [Theory]
+    [MemberData(nameof(FieldCases))]
+    public void DynamicPageFieldsKeepUnderlineStyleAndColor(DxpFieldEvalExportMode mode,
+        bool simple, bool reference, string style)
+    {
+        GlobalFontSettings.FontResolver = PdfTextExportTests.FontResolver;
+        using var source = new MemoryStream();
+        using (var document = WordprocessingDocument.Create(source, WordprocessingDocumentType.Document, true))
+        {
+            var paragraph = new Paragraph();
+            var instruction = reference ? " PAGEREF UnderlineTarget \\h " : " PAGE ";
+            var result = Styled("99", style, "FF0000");
+            if (simple)
+                paragraph.Append(new SimpleField(result) { Instruction = instruction });
+            else
+                paragraph.Append(new Run(new FieldChar { FieldCharType = FieldCharValues.Begin }),
+                    new Run(new FieldCode(instruction)),
+                    new Run(new FieldChar { FieldCharType = FieldCharValues.Separate }), result,
+                    new Run(new FieldChar { FieldCharType = FieldCharValues.End }));
+            var main = document.AddMainDocumentPart();
+            main.Document = new Document(new Body(paragraph,
+                new Paragraph(new ParagraphProperties(new PageBreakBefore()),
+                    new BookmarkStart { Id = "1", Name = "UnderlineTarget" },
+                    new Run(new Text("Target")), new BookmarkEnd { Id = "1" })));
+        }
+        using var pdf = UglyToad.PdfPig.PdfDocument.Open(DxpExport.ExportToBytes(source.ToArray(),
+            new DxpFlowPdfVisitor(), new DxpExportOptions { FieldEvalMode = mode }));
+        var page = pdf.GetPage(1);
+        Assert.Equal(reference ? "2" : "1", page.Text.Trim());
+        var strokes = page.Paths.Where(path => path.IsStroked).ToArray();
+        Assert.Equal(style == "none" ? 0 : style == "double" ? 2 : 1, strokes.Length);
+        Assert.All(strokes, stroke =>
+        {
+            Assert.Equal((1.0, 0.0, 0.0), stroke.StrokeColor.ToRGBValues());
+            Assert.Equal(style == "wave", stroke.GetBoundingRectangle()!.Value.Height > 0.01);
+            if (style is "dotted" or "dash")
+                Assert.Equal(style == "dotted" ? new[] { 1.44, 1.44 } : new[] { 3.96, 1.92 },
+                    stroke.LineDashPattern!.Value.Array);
+        });
+        if (style == "thick")
+        {
+            using var single = Render("single", 12, inherited: false);
+            Assert.True(strokes[0].LineWidth > Assert.Single(single.GetPage(1).Paths.Where(path => path.IsStroked)).LineWidth);
+        }
+        if (reference)
+            Assert.Equal(2, Assert.IsType<UglyToad.PdfPig.Actions.GoToAction>(
+                Assert.Single(page.GetAnnotations()).Action).Destination.PageNumber);
+    }
+
     [Theory]
     [InlineData("single")]
     [InlineData("thick")]
@@ -130,6 +189,7 @@ public sealed class PdfUnderlineTests
             "../../../..", "fixtures", "docx", "probes", "shared-underline-styles.docx"));
         using var pdf = UglyToad.PdfPig.PdfDocument.Open(DxpExport.ExportToBytes(source, new DxpFlowPdfVisitor()));
         Assert.Equal(2, pdf.NumberOfPages);
+        Assert.Contains("Underlinedfields:1,2", string.Concat(pdf.GetPage(1).Text.Where(character => !char.IsWhiteSpace(character))));
         var strokes = pdf.GetPage(1).Paths.Where(path => path.IsStroked).ToArray();
         Assert.Contains(strokes, path => path.LineDashPattern?.Array.SequenceEqual(new[] { 1.44, 1.44 }) == true);
         Assert.Contains(strokes, path => path.LineDashPattern?.Array.SequenceEqual(new[] { 3.96, 1.92 }) == true);
