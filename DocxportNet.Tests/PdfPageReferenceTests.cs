@@ -102,6 +102,49 @@ public sealed class PdfPageReferenceTests
         Assert.Contains("BeforeRef=SavedPage;AfterRef", pdf.GetPage(1).Text);
     }
 
+    public static IEnumerable<object[]> SuppressedTargetCases()
+    {
+        foreach (var mode in Modes)
+            foreach (var simple in new[] { false, true })
+                foreach (var forward in new[] { false, true })
+                    foreach (var suppression in new[] { "hiddenMark", "deletedEmptyMark",
+                        "numberedEmptySection", "trailingNestedTable" })
+                        yield return new object[] { mode, simple, forward, suppression };
+    }
+
+    [Theory]
+    [MemberData(nameof(SuppressedTargetCases))]
+    public void SuppressedDestinationsKeepCachedTextAndFormatting(DxpFieldEvalExportMode mode,
+        bool simple, bool forward, string suppression)
+    {
+        using var actual = UglyToad.PdfPig.PdfDocument.Open(Render(Create(" PAGEREF _RefTarget ",
+            simple, locked: false, forward, targetVisibility: suppression), mode));
+        using var cached = UglyToad.PdfPig.PdfDocument.Open(Render(Create(" PAGEREF _RefTarget ",
+            simple, locked: true, forward, targetVisibility: suppression), mode));
+
+        Assert.Contains(actual.GetPages(), page => page.Text.Contains("BeforeRef=SavedPage;AfterRef"));
+        Assert.Equal(cached.NumberOfPages, actual.NumberOfPages);
+        for (var pageNumber = 1; pageNumber <= actual.NumberOfPages; pageNumber++)
+            Assert.Equal(cached.GetPage(pageNumber).Letters.Select(letter =>
+                    (letter.Value, FontFace(letter.FontName), letter.PointSize, letter.StartBaseLine, letter.GlyphRectangle)),
+                actual.GetPage(pageNumber).Letters.Select(letter =>
+                    (letter.Value, FontFace(letter.FontName), letter.PointSize, letter.StartBaseLine, letter.GlyphRectangle)));
+    }
+
+    [Theory]
+    [InlineData("visibleHiddenMark")]
+    [InlineData("visibleDeletedMark")]
+    public void VisibleParagraphMarkExceptionsStillRefresh(string visibility)
+    {
+        foreach (var mode in Modes)
+        {
+            using var pdf = UglyToad.PdfPig.PdfDocument.Open(Render(Create(" PAGEREF _RefTarget ",
+                simple: false, locked: false, forward: true, targetVisibility: visibility), mode));
+
+            Assert.Contains("BeforeRef=2;AfterRef", pdf.GetPage(1).Text);
+        }
+    }
+
     [Theory]
     [InlineData(@" PAGEREF _RefTarget \* MERGEFORMAT ")]
     [InlineData(@" pageref ""_RefTarget"" \H ")]
@@ -168,8 +211,12 @@ public sealed class PdfPageReferenceTests
 
         Assert.DoesNotContain("99", text);
         Assert.Contains("77", text);
+        Assert.Contains("HiddenCached", text);
         Assert.Contains("onpage2", string.Concat(text.Where(character => !char.IsWhiteSpace(character))));
     }
+
+    private static string FontFace(string? name) =>
+        name != null && name.Length > 7 && name[6] == '+' ? name[7..] : name ?? string.Empty;
 
     private static byte[] Render(byte[] source, DxpFieldEvalExportMode mode)
     {
@@ -179,7 +226,8 @@ public sealed class PdfPageReferenceTests
     }
 
     private static byte[] Create(string instruction, bool simple, bool locked, bool forward,
-        string? numbering = null, bool emptyTarget = false, string? story = null)
+        string? numbering = null, bool emptyTarget = false, string? story = null,
+        string? targetVisibility = null)
     {
         using var stream = new MemoryStream();
         using (var document = WordprocessingDocument.Create(stream, WordprocessingDocumentType.Document, true))
@@ -212,9 +260,33 @@ public sealed class PdfPageReferenceTests
             }
             else
                 (forward ? target : reference).PrependChild(new ParagraphProperties(new PageBreakBefore()));
+            OpenXmlElement targetBlock = target;
+            if (targetVisibility != null)
+            {
+                var properties = target.ParagraphProperties ?? target.PrependChild(new ParagraphProperties());
+                if (targetVisibility is "hiddenMark" or "visibleHiddenMark")
+                    properties.Append(new ParagraphMarkRunProperties(new Vanish
+                        { Val = targetVisibility == "hiddenMark" }));
+                if (targetVisibility is "deletedEmptyMark" or "visibleDeletedMark")
+                    properties.Append(new ParagraphMarkRunProperties(new Deleted { Id = "1", Author = "Fixture" }));
+                if (targetVisibility == "numberedEmptySection")
+                    properties.Append(new NumberingProperties(new NumberingId { Val = 0 }),
+                        new SectionProperties());
+                if (targetVisibility is "deletedEmptyMark" or "numberedEmptySection" or "trailingNestedTable")
+                    target.GetFirstChild<Run>()!.Remove();
+                if (targetVisibility == "trailingNestedTable")
+                {
+                    target.ParagraphProperties = null;
+                    targetBlock = new Table(new TableRow(new TableCell(
+                        new Table(new TableRow(new TableCell(new Paragraph(new Run(new Text("Nested table")))))),
+                        target)));
+                }
+                foreach (var text in reference.Descendants<Text>().Where(text => text.Text is "Saved" or "Page"))
+                    text.Parent!.PrependChild(new RunProperties(text.Text == "Saved" ? new Bold() : new Italic()));
+            }
             var bodyReference = story == null ? reference : new Paragraph(new Run(new Text("Reference story body")));
-            main.Document = new Document(new Body(forward ? bodyReference : target,
-                forward ? target : bodyReference, finalProperties));
+            main.Document = new Document(new Body(forward ? bodyReference : targetBlock,
+                forward ? targetBlock : bodyReference, finalProperties));
             if (story == "header")
             {
                 var header = main.AddNewPart<HeaderPart>();

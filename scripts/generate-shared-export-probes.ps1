@@ -67,7 +67,9 @@ $referenceFields = @'
 <w:p><w:fldSimple w:instr=" REF EarlierTarget "><w:r><w:t>Unlinked cached reference</w:t></w:r></w:fldSimple></w:p>
 <w:p><w:r><w:t xml:space="preserve">Locked page reference: </w:t></w:r><w:fldSimple w:instr=" PAGEREF LaterTarget " w:fldLock="true"><w:r><w:t>77</w:t></w:r></w:fldSimple></w:p>
 <w:p><w:r><w:t xml:space="preserve">Relative page reference: </w:t></w:r><w:fldSimple w:instr=" PAGEREF LaterTarget \p "><w:r><w:t>on page 2</w:t></w:r></w:fldSimple></w:p>
+<w:p><w:r><w:t xml:space="preserve">Suppressed destination: </w:t></w:r><w:fldSimple w:instr=" PAGEREF HiddenTarget "><w:r><w:rPr><w:b/></w:rPr><w:t>Hidden</w:t></w:r><w:r><w:rPr><w:i/></w:rPr><w:t>Cached</w:t></w:r></w:fldSimple></w:p>
 <w:p><w:pPr><w:pageBreakBefore/></w:pPr><w:bookmarkStart w:id="2" w:name="LaterTarget"/><w:r><w:t>Later target</w:t></w:r><w:bookmarkEnd w:id="2"/></w:p>
+<w:p><w:pPr><w:rPr><w:vanish/></w:rPr></w:pPr><w:bookmarkStart w:id="3" w:name="HiddenTarget"/><w:r><w:t>Suppressed target text</w:t></w:r><w:bookmarkEnd w:id="3"/></w:p>
 '@
 Write-Probe 'shared-reference-field-hyperlinks.docx' ($prefix + $referenceFields + $suffix) @{}
 

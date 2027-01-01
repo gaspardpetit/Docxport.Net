@@ -9224,12 +9224,7 @@ public sealed class DxpFlowPdfVisitor : DxpVisitor, DxpIFieldEvalProvider, IDxpA
             paragraph.PreviousSibling() is DocumentFormat.OpenXml.Wordprocessing.Paragraph previousFooter &&
             previousFooter.Descendants<TabChar>().Any())
             _section.PageSetup.FooterDistance = Unit.FromPoint(_section.PageSetup.FooterDistance.Point + 1.87);
-        if ((paragraph.ParagraphProperties?.ParagraphMarkRunProperties?.GetFirstChild<Deleted>() != null ||
-             paragraph.ParagraphProperties?.SectionProperties != null &&
-             paragraph.ParagraphProperties.NumberingProperties != null) &&
-            !paragraph.Descendants<DocumentFormat.OpenXml.Wordprocessing.Text>().Any() &&
-            !(_includeRevisionMarkup && paragraph.Descendants<DeletedText>().Any()) &&
-            !paragraph.Descendants<Drawing>().Any() && !paragraph.Descendants<Picture>().Any())
+        if (IsSuppressedEmptyParagraph(paragraph))
         {
             _paragraph = null;
             return DxpDisposable.Empty;
@@ -9280,8 +9275,7 @@ public sealed class DxpFlowPdfVisitor : DxpVisitor, DxpIFieldEvalProvider, IDxpA
                 _paragraphStyles.TryGetValue(entry.StyleId, out var definition) &&
                 definition.StyleRunProperties?.Languages?.EastAsia?.Value?.StartsWith("zh-",
                     StringComparison.OrdinalIgnoreCase) == true);
-        if (_container is Cell && paragraph.PreviousSibling() is DocumentFormat.OpenXml.Wordprocessing.Table &&
-            paragraph.NextSibling() == null && string.IsNullOrEmpty(paragraph.InnerText))
+        if (_container is Cell && IsTrailingEmptyTableParagraph(paragraph))
         {
             _paragraph = null;
             return DxpDisposable.Empty;
@@ -14088,6 +14082,18 @@ public sealed class DxpFlowPdfVisitor : DxpVisitor, DxpIFieldEvalProvider, IDxpA
         format == NumberFormatValues.UpperLetter ? "ALPHABETIC" :
         format == NumberFormatValues.LowerLetter ? "alphabetic" : null;
 
+    private bool IsSuppressedEmptyParagraph(DocumentFormat.OpenXml.Wordprocessing.Paragraph paragraph) =>
+        (paragraph.ParagraphProperties?.ParagraphMarkRunProperties?.GetFirstChild<Deleted>() != null ||
+         paragraph.ParagraphProperties?.SectionProperties != null &&
+         paragraph.ParagraphProperties.NumberingProperties != null) &&
+        !paragraph.Descendants<DocumentFormat.OpenXml.Wordprocessing.Text>().Any() &&
+        !(_includeRevisionMarkup && paragraph.Descendants<DeletedText>().Any()) &&
+        !paragraph.Descendants<Drawing>().Any() && !paragraph.Descendants<Picture>().Any();
+
+    private static bool IsTrailingEmptyTableParagraph(DocumentFormat.OpenXml.Wordprocessing.Paragraph paragraph) =>
+        paragraph.PreviousSibling() is DocumentFormat.OpenXml.Wordprocessing.Table &&
+        paragraph.NextSibling() == null && string.IsNullOrEmpty(paragraph.InnerText);
+
     private void ReadPageReferenceFormats(WordprocessingDocument document)
     {
         _pageReferenceFormats.Clear();
@@ -14100,8 +14106,18 @@ public sealed class DxpFlowPdfVisitor : DxpVisitor, DxpIFieldEvalProvider, IDxpA
             if (format != null && format != NumberFormatValues.Decimal && nativeFormat == null)
                 continue;
             foreach (var bookmark in section.Blocks.SelectMany(block => block.Descendants<BookmarkStart>()))
-                if (bookmark.Name?.Value is { Length: > 0 } name)
-                    _pageReferenceFormats[name] = nativeFormat;
+            {
+                if (bookmark.Name?.Value is not { Length: > 0 } name ||
+                    bookmark.Ancestors<DocumentFormat.OpenXml.Wordprocessing.Paragraph>().FirstOrDefault() is not { } paragraph ||
+                    IsSuppressedEmptyParagraph(paragraph) ||
+                    IsHidden(paragraph.ParagraphProperties?.ParagraphMarkRunProperties?.GetFirstChild<Vanish>()))
+                    continue;
+                var inCell = paragraph.Ancestors().FirstOrDefault(ancestor =>
+                    ancestor is TableCell or TextBoxContent or Body) is TableCell;
+                if (inCell && IsTrailingEmptyTableParagraph(paragraph))
+                    continue;
+                _pageReferenceFormats[name] = nativeFormat;
+            }
         }
     }
 
