@@ -103,3 +103,5 @@ Recent HTML marker color/cycle groups retain their own Word evidence:
 | [HtmlMarkerPaddedNormalCycleFallback](HtmlMarkerPaddedNormalCycleFallback/) | Unambiguous ASCII-space-padded paragraph Normal |
 | [HtmlMarkerNonParagraphNormalCycleDefaults](HtmlMarkerNonParagraphNormalCycleDefaults/) | Reserved Normal IDs on table/numbering styles |
 | [HtmlMarkerOrdinaryCycleImportColor](HtmlMarkerOrdinaryCycleImportColor/) | Native Word cycle cut points, including selected-in-cycle styles |
+
+- [HtmlMarkerNormalConflictAutomaticColor](HtmlMarkerNormalConflictAutomaticColor/): focused follow-up for automatic/absent named-Normal color over a conflicting reserved ID, preserving already-correct black paint.

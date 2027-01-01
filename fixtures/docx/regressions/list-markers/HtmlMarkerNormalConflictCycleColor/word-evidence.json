@@ -1446,8 +1446,8 @@
       "case": "auto",
       "source": "fixtures/docx/regressions/list-markers/HtmlMarkerNormalConflictCycleColor/source/auto.docx",
       "sourceSha256": "092f6354cb05a38708e7ffb6d70c0ffb06828ed831e6efac8970af97be50fc10",
-      "expectedCssColor": "#0000FF",
-      "wordGuard": true,
+      "expectedCssColor": null,
+      "wordGuard": false,
       "wordCompatibleStyleMark": false,
       "expectedVisibleLabels": [
         "a1b",
@@ -1571,14 +1571,15 @@
             ]
           }
         }
-      }
+      },
+      "evidenceStatus": "Named-Normal automatic/absent conflict fallback now matches retained Word capture; prior CLI/browser output and guard totals are historical. See HtmlMarkerNormalConflictAutomaticColor."
     },
     {
       "case": "absent",
       "source": "fixtures/docx/regressions/list-markers/HtmlMarkerNormalConflictCycleColor/source/absent.docx",
       "sourceSha256": "2d4f45606b9a647c7f64f22f60dfa3381f9bbc69138312e141a0fdf0ea26d66b",
-      "expectedCssColor": "#0000FF",
-      "wordGuard": true,
+      "expectedCssColor": null,
+      "wordGuard": false,
       "wordCompatibleStyleMark": false,
       "expectedVisibleLabels": [
         "a1b",
@@ -1702,7 +1703,8 @@
             ]
           }
         }
-      }
+      },
+      "evidenceStatus": "Named-Normal automatic/absent conflict fallback now matches retained Word capture; prior CLI/browser output and guard totals are historical. See HtmlMarkerNormalConflictAutomaticColor."
     },
     {
       "case": "theme-base",
@@ -2494,8 +2496,8 @@
       "case": "own-auto",
       "source": "fixtures/docx/regressions/list-markers/HtmlMarkerNormalConflictCycleColor/source/own-auto.docx",
       "sourceSha256": "77898a43508002473138e09bbdb15a06ce4ef515b888d3ef2b347b059cfd1c89",
-      "expectedCssColor": "#0000FF",
-      "wordGuard": true,
+      "expectedCssColor": null,
+      "wordGuard": false,
       "wordCompatibleStyleMark": false,
       "expectedVisibleLabels": [
         "a1b",
@@ -2619,7 +2621,8 @@
             ]
           }
         }
-      }
+      },
+      "evidenceStatus": "Named-Normal automatic/absent conflict fallback now matches retained Word capture; prior CLI/browser output and guard totals are historical. See HtmlMarkerNormalConflictAutomaticColor."
     },
     {
       "case": "flag-off",

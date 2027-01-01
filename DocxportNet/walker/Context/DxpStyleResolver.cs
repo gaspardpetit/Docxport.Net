@@ -904,12 +904,36 @@ public sealed class DxpStyleResolver : DxpIStyleResolver
                 var namedNormal = _styles?.Elements<Style>().FirstOrDefault(style =>
                     (style.Type == null || style.Type.Value == StyleValues.Paragraph) &&
                     string.Equals(style.StyleName?.Val?.Value, DxpWordBuiltInStyleId.wdStyleNormal, StringComparison.OrdinalIgnoreCase));
-                // Do not erase usable ID fallback paint for auto or unsupported colors.
-                if (ReadNormalConflictColor(namedNormal) is { } namedColor &&
+                var namedColor = ReadNormalConflictColor(namedNormal);
+                if (namedColor != null &&
                     (namedColor.ThemeColor != null ? ResolveMarkerGlyphThemeColor(namedColor) != null :
                      namedColor.Val?.Value is { Length: 6 } rgb &&
                      uint.TryParse(rgb, NumberStyles.AllowHexSpecifier, CultureInfo.InvariantCulture, out _)))
                     return namedColor;
+                // Auto or exhausted ancestry still selects named Normal in Word.
+                // Keep unsupported colors and ambiguous import identities on their old path.
+                if (namedNormal != null && (namedColor == null ||
+                    (namedColor.ThemeColor == null && namedColor.Val?.Value == "auto")))
+                {
+                    var definitions = _styles?.Elements<Style>().ToArray() ?? Array.Empty<Style>();
+                    var id = namedNormal.StyleId?.Value;
+                    if (!string.IsNullOrWhiteSpace(id) && id == id!.Trim() &&
+                        definitions.Count(style => string.Equals(style.StyleId?.Value, id, StringComparison.OrdinalIgnoreCase)) == 1 &&
+                        definitions.Count(style => string.Equals(style.StyleId?.Value,
+                            DxpWordBuiltInStyleId.wdStyleNormal, StringComparison.OrdinalIgnoreCase)) == 1 &&
+                        definitions.Count(style => string.Equals(style.StyleName?.Val?.Value?.Trim(),
+                            DxpWordBuiltInStyleId.wdStyleNormal, StringComparison.OrdinalIgnoreCase)) == 1 &&
+                        !definitions.Any(style => (style.Type == null || style.Type.InnerText == "paragraph") &&
+                            style.Default is { } flag && flag.InnerText is not ("0" or "false" or "off" or "1" or "true" or "on")))
+                    {
+                        var existingColor = ReadStyleColor(fallback);
+                        if (string.Equals(existingColor?.ThemeColor != null ?
+                            ResolveMarkerGlyphThemeColor(existingColor) : "#" + existingColor?.Val?.Value,
+                            "#000000", StringComparison.OrdinalIgnoreCase))
+                            return existingColor;
+                        return namedColor;
+                    }
+                }
             }
             if (fallback == null ||
                 !(string.Equals(fallback.StyleId?.Value, DxpWordBuiltInStyleId.wdStyleNormal, StringComparison.Ordinal) ||
