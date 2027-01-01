@@ -936,10 +936,29 @@ public sealed class DxpStyleResolver : DxpIStyleResolver
                     return Read(_docDefaultRunProps);
                 }
                 if (normals.Length != 1 ||
-                    (normals[0].Type is { } normalType && normalType.InnerText != "paragraph") ||
-                    definitions.Any(style => !ReferenceEquals(style, normals[0]) && string.Equals(
-                        style.StyleId?.Value, DxpWordBuiltInStyleId.wdStyleNormal, StringComparison.OrdinalIgnoreCase)))
+                    (normals[0].Type is { } normalType && normalType.InnerText != "paragraph"))
                     return null;
+                if (definitions.Any(style => !ReferenceEquals(style, normals[0]) && string.Equals(
+                    style.StyleId?.Value, DxpWordBuiltInStyleId.wdStyleNormal, StringComparison.OrdinalIgnoreCase)))
+                {
+                    var normal = normals[0];
+                    var id = normal.StyleId?.Value;
+                    var conflicts = definitions.Where(style => string.Equals(style.StyleId?.Value?.Trim(),
+                        DxpWordBuiltInStyleId.wdStyleNormal, StringComparison.OrdinalIgnoreCase)).ToArray();
+                    var rgb = MarkerRgb(ReadNormalConflictColor(normal));
+                    // An ordinary repaired cycle can still use named Normal's
+                    // usable color. Preserve black output and other import boundaries.
+                    if (!ordinaryCycle || string.IsNullOrWhiteSpace(id) || id != id!.Trim() ||
+                        definitions.Count(style => string.Equals(style.StyleId?.Value, id, StringComparison.OrdinalIgnoreCase)) != 1 ||
+                        definitions.Count(style => string.Equals(style.StyleName?.Val?.Value?.Trim(),
+                            DxpWordBuiltInStyleId.wdStyleNormal, StringComparison.OrdinalIgnoreCase)) != 1 ||
+                        conflicts.Length != 1 || conflicts[0].StyleId?.Value != DxpWordBuiltInStyleId.wdStyleNormal ||
+                        (conflicts[0].Type is { } conflictType && conflictType.InnerText != "paragraph") ||
+                        conflicts[0].Default?.InnerText is not ("1" or "true" or "on") ||
+                        string.IsNullOrWhiteSpace(conflicts[0].StyleName?.Val?.Value) ||
+                        rgb == null || rgb == "#000000")
+                        return null;
+                }
             }
             // Share the existing Normal fallback policy with a colorless prefix.
             var fallback = _styles?.Elements<Style>().FirstOrDefault(style =>

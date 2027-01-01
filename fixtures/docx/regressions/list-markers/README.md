@@ -109,3 +109,5 @@ Recent HTML marker color/cycle groups retain their own Word evidence:
 - [Implicit paragraph Normal after ordinary cycle repair](HtmlMarkerImplicitNormalCycleFallback/README.md): document-default marker paint with unrelated default and character Normal names; 21 generic Word captures and 11 retained promotions.
 
 - [Missing named Normal ID with reserved default conflict](HtmlMarkerMissingIdNormalConflict/README.md): repair missing/empty Normal identity before ancestry, keeping padded IDs and duplicate names guarded.
+
+- [Named Normal after reordered ordinary cycles](HtmlMarkerReorderedCycleNormalConflict/README.md): usable conflict fallback with reordered and selected-in-cycle styles, preserving black and import boundaries.

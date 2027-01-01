@@ -12,8 +12,8 @@ import pymupdf
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[2]
-POPULATION = 'fixtures/docx/regressions/list-markers/HtmlMarkerMissingIdNormalConflict/word-evidence.json'
-CHECKPOINT_BASE = '5791232e6ab1cd500d529e81be51eaf2023bef7f'
+POPULATION = 'fixtures/docx/regressions/list-markers/HtmlMarkerReorderedCycleNormalConflict/word-evidence.json'
+CHECKPOINT_BASE = '3ae3695f65549ad5e96b7c520b21b907853d0770'
 
 
 def sha(data):
@@ -90,7 +90,7 @@ def paint(pdf, labels=None):
 def family(source, case):
     if 'history' in case:
         return 'revision-history'
-    if any(word in source for word in ['Theme', 'Rgb', 'Modifiers']) or case in ['mixed-theme', 'near-theme']:
+    if any(word in source for word in ['Theme', 'Rgb', 'Modifiers']) or case in ['mixed-theme', 'near-theme', 'unknown-theme']:
         return 'theme-color-policy'
     return 'style-import-identity'
 
@@ -107,7 +107,7 @@ def main():
     args.exports_dir.mkdir(parents=True, exist_ok=True)
     data = read_json(ROOT/POPULATION)
     population = data['cases'] + data['promotedCases'] + data['reusedHtmlControls']
-    assert len(population) == len({v['source'] for v in population}) == 2294
+    assert len(population) == len({v['source'] for v in population}) == 2307
     cache, resolved = {}, []
     for row in population:
         source = row['source']
