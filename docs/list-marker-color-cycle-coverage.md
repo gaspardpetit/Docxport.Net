@@ -1,0 +1,112 @@
+# HTML marker color and cycle coverage checkpoint
+
+This checkpoint closes the bounded HTML list-marker color/cycle pass through
+[PR #383](https://github.com/gaspardpetit/Docxport.Net/pull/383). Word-visible output
+is the presentation oracle where it differs from a literal OOXML traversal.
+This is coverage of retained synthetic cases, not universal Word/OOXML conformance.
+The [fixture index](../fixtures/docx/regressions/list-markers/README.md) also covers
+counter, start/restart and localized formatter work; those areas are not re-audited
+by this color/paint inventory.
+
+## Supported boundaries
+
+| Area | Tested behavior | Boundary |
+| --- | --- | --- |
+| Color precedence | Direct numbering/paragraph-marker declarations, selected-style own color and pre-cycle declarations retain their tested priorities. | A paint comparison does not establish font, geometry or whole-page fidelity. |
+| Normal fallback | Captured named/inherited Normal cases, document-default tails, selected missing/empty-ID repairs and an unambiguous ASCII-space-padded paragraph Normal. | Conflicting names/IDs, other whitespace and other import repairs remain guarded. |
+| No named Normal | Document defaults can supply an implicit paragraph Normal. A lone character, table or numbering style with reserved ID Normal does not supply paragraph declarations. | Duplicate IDs, named-Normal conflicts and invalid lexical values are not generalized. |
+| Ordinary cycles | Word removes the forward basedOn link whose source is declared last. Other links can supply color to outside or selected-in-cycle styles. Retained cases cover two through six members, permutations, mixed orders and nearest/deeper/removed declarations. | Normal/default members, ambiguous IDs, padded identities and self cycles retain their separate paths. Source graphs are never rewritten. |
+| Themes and decoration paint | Retained RGB, automatic/base theme, endpoint, neutral and saturated primary modifier cases; independent glyph/strike/underline color. | Mixed-hue precision, system palette policy and combinations outside these cases remain deferred. |
+| Revision/export modes | The implementation PR compared four rich and four plain HTML revision modes, Markdown/plain Markdown and text. | This closing inventory freshly exports accepted rich HTML only. It does not establish all revision/history semantics. |
+
+The ordinary-cycle group records native Word `BaseStyle` parent names and the
+removed edge for all 67 new sources. Its 71 new/retained browser comparisons match
+Word and correct 52 visible paint mismatches. Earlier source/PDF fixtures were
+retained in their original groups; source-hash-bound reused expectations were
+updated there. Earlier evidence marked historical must not be summed with newer
+case counts or treated as an independent current verification.
+
+## Inventory and remaining work
+
+The [machine-readable inventory](list-marker-color-cycle-inventory.json) is the
+authoritative count and per-case list for this checkpoint. It binds source and
+Word PDF hashes, owner evidence, the accepted HTML corpus, and current paint
+comparisons for explicit historical guards. The six existing inline tests now
+have [explicit evidence records](../fixtures/docx/regressions/list-markers/HtmlMarkerGlyphStyleColor/inline-word-evidence.json);
+no DOCX/PDF bytes were changed or recaptured for this audit.
+
+The fresh audit resolves all 2,236 source owners and verifies their retained Word
+PDF hashes and accepted HTML hashes. Its 76 explicitly flagged examples classify as:
+
+| Family | Paint matches Word | Confirmed paint difference | Unmeasured |
+| --- | ---: | ---: | ---: |
+| Style/import identity | 3 | 40 | 0 |
+| Theme/color policy | 12 | 20 | 0 |
+| Revision history | 1 | 0 | 0 |
+| **Total guarded examples** | **16** | **60** | **0** |
+
+The 60 differences are retained examples across two families, not 60 independent
+fixes or an exhaustive bug count. For example, the custom-default guard retains
+Word's brown (`C08040`) versus HTML black; a mixed-hue tint retains Word's
+`A6BFDD` versus HTML black. The inventory links every case to its exact source,
+Word capture and current measured colors. Unflagged examples are freshly checked
+against accepted export hashes here, not newly compared with Word paint.
+
+A guard is a retained boundary, not automatically a defect. `accepted-boundary`
+means this retained capture's isolated glyph/strike/underline RGB matches Word;
+it does not remove that boundary or establish every related import pattern.
+`confirmed-paint-mismatch` records a measured difference and remains explicitly
+deferred. `unmeasured` means the comparison could not isolate the marker reliably;
+it is not a passing result. Counts apply to unique retained sources, not every
+in-memory guard test, all fixtures in the repository, or every possible input.
+
+The remaining families are deliberately outside this checkpoint:
+
+- Conflicting Normal names/IDs, ambiguous or missing-ID imports, special
+  Normal/default cycle members, and repairs outside the documented predicates.
+- General mixed-hue theme quantization, system palette/automatic-color policy,
+  and unsupported modifier combinations.
+- Broader revision histories and split-view combinations.
+- Font/script/fallback selection, shaping and bidi/native advances, decoration
+  widths/pattern geometry, picture markers, and body/DOC/PDF integration.
+- Comprehensive numbering/reference/story/compatibility conformance. This
+  accepted-HTML paint corpus supplies no such guarantee.
+
+The checkpoint can close with these limitations recorded. A later change should
+start from a named remaining case, obtain Word evidence and preserve the accepted
+corpus; discovering another malformed-import variant does not reopen an unbounded
+compliance goal automatically.
+
+## Validation and reproduction
+
+The implementation PR recorded 15,710 non-local tests passing with one existing
+skip on its stated pre-rebase base, then 2,922 marker/locked-PAGE checks passing
+after rebase. Its 852 target CLI pairs allowed 208 outer marker foreground changes
+and left 644 unchanged; 2,165 other accepted HTML controls and the local-only
+sequence/hash were unchanged. These are recorded implementation measurements,
+not a fresh full-suite claim for this documentation PR.
+
+The closing inventory validates the corpus in the exact
+[population manifest](../fixtures/docx/regressions/list-markers/HtmlMarkerOrdinaryCycleImportColor/word-evidence.json).
+Guard comparisons render isolated marker components in Arial 12pt and compare
+RGB sets with retained Word PDFs. They do not compare line endpoints, widths,
+patterns, font identity, body layout or entire pages. Captures are not regenerated.
+
+The retained hashes were captured on Windows with the checkpoint font environment.
+A different rendering environment can change export bytes; investigate such a
+difference before treating it as a regression or replacing evidence.
+
+To reproduce from the checkpoint code with Python and .NET installed:
+
+```sh
+python -m pip install -r tools/list-markers/requirements-coverage.txt
+python -m playwright install chromium
+dotnet build DocxportNet.Cli/DocxportNet.Cli.csproj
+python tools/list-markers/audit-color-cycle-coverage.py --cli DocxportNet.Cli/bin/Debug/net8.0/docxport.dll --check
+```
+
+On a machine with Edge, `--browser-channel msedge` can use it instead of installing
+Chromium. Exports and intermediate PDFs stay under `output/marker-color-cycle-coverage`.
+`--reuse-exports` skips conversion for an existing checkpoint export, but still
+checks its hash before use. Changed hashes or measurements require investigation;
+do not update the report or Word captures merely to make validation pass.

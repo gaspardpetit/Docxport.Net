@@ -92,3 +92,7 @@ Ordinary-cycle cases promoted in HtmlMarkerOrdinaryCycleImportColor
 now match their retained Word captures. Source/PDF bytes are unchanged. Earlier
 CLI/browser output and guard totals here are historical for those cases. Other
 identity, definition-order and selected-in-cycle repair paths retain prior scope.
+
+Six existing inline cases have explicit source/Word PDF hashes in
+[inline-word-evidence.json](inline-word-evidence.json). Their original captures and
+source bytes are retained; this completes metadata ownership for the closing inventory.
