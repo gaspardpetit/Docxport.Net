@@ -2564,21 +2564,11 @@ public class DxpWalker
     {
         using (v.VisitAlternateContentBegin(ac, d))
         {
-            foreach (var choice in ac.Elements<AlternateContentChoice>())
+            var selected = DxpAlternateContents.SelectBranch(ac, choice =>
+                v.AcceptAlternateContentChoice(choice, DxpAlternateContents.GetRequiredPrefixes(choice), d));
+            if (selected != null)
             {
-                var required = DxpAlternateContents.GetRequiredPrefixes(choice); // eg: ["w14","wps"]
-                                                                                 // The visitor should return true ONLY if it supports every required namespace.
-                if (v.AcceptAlternateContentChoice(choice, required, d))
-                {
-                    WalkAlternateContentSelectedContainer(choice, d, v);
-                    return;
-                }
-            }
-
-            var fallback = ac.Elements<AlternateContentFallback>().FirstOrDefault();
-            if (fallback != null)
-            {
-                WalkAlternateContentSelectedContainer(fallback, d, v);
+                WalkAlternateContentSelectedContainer(selected, d, v);
                 return;
             }
 
@@ -2688,10 +2678,8 @@ public class DxpWalker
             {
                 using (v.VisitAlternateContentBegin(alternate, d))
                 {
-                    OpenXmlElement? selected = alternate.Elements<AlternateContentChoice>()
-                        .FirstOrDefault(choice => v.AcceptAlternateContentChoice(choice,
-                            DxpAlternateContents.GetRequiredPrefixes(choice), d));
-                    selected ??= alternate.Elements<AlternateContentFallback>().FirstOrDefault();
+                    var selected = DxpAlternateContents.SelectBranch(alternate, choice =>
+                        v.AcceptAlternateContentChoice(choice, DxpAlternateContents.GetRequiredPrefixes(choice), d));
                     if (selected != null)
                         foreach (var nested in EnumerateSelectedDrawingTextBoxes(selected, d, v))
                             yield return nested;

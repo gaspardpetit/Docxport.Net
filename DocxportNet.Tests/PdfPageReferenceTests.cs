@@ -212,11 +212,111 @@ public sealed class PdfPageReferenceTests
         Assert.DoesNotContain("99", text);
         Assert.Contains("77", text);
         Assert.Contains("HiddenCached", text);
-        Assert.Contains("onpage2", string.Concat(text.Where(character => !char.IsWhiteSpace(character))));
+        Assert.Contains("UnselectedCached", text);
+        Assert.DoesNotContain("FallbackSaved", text);
+        var compactText = string.Concat(text.Where(character => !char.IsWhiteSpace(character)));
+        var compactTargetText = string.Concat(pdf.GetPage(2).Text.Where(character => !char.IsWhiteSpace(character)));
+        Assert.Contains("Selectedcompatibilitydestination:2", compactText);
+        Assert.Contains("Selectedfallbacktarget", compactTargetText);
+        Assert.DoesNotContain("Unselectedbranchtarget", compactTargetText);
+        Assert.Contains("onpage2", compactText);
     }
 
     private static string FontFace(string? name) =>
         name != null && name.Length > 7 && name[6] == '+' ? name[7..] : name ?? string.Empty;
+
+    public static IEnumerable<object[]> CompatibilityCases()
+    {
+        foreach (var mode in Modes)
+            foreach (var simple in new[] { false, true })
+                foreach (var linked in new[] { false, true })
+                    foreach (var branch in new[] { "rejectedChoice", "fallback", "noFallback",
+                        "acceptedChoice", "skippedFallback", "laterChoice", "nestedRejected",
+                        "nestedFallback", "rejectedOuter" })
+                        yield return new object[] { mode, simple, linked, branch };
+    }
+
+    [Theory]
+    [MemberData(nameof(CompatibilityCases))]
+    public void OnlySelectedCompatibilityBranchesSupplyPageTargets(DxpFieldEvalExportMode mode,
+        bool simple, bool linked, string branch)
+    {
+        var instruction = " PAGEREF _RefTarget " + (linked ? "\\h " : "");
+        using var pdf = UglyToad.PdfPig.PdfDocument.Open(Render(Create(instruction,
+            simple, locked: false, forward: true, compatibility: branch), mode));
+        var selected = branch is "fallback" or "acceptedChoice" or "nestedFallback";
+
+        Assert.Contains("BeforeRef=" + (selected ? "2" : "SavedPage") + ";AfterRef", pdf.GetPage(1).Text);
+        if (selected)
+        {
+            Assert.Equal(2, pdf.NumberOfPages);
+            Assert.Contains("Target", pdf.GetPage(2).Text);
+            if (linked)
+                Assert.Equal(2, Assert.IsType<UglyToad.PdfPig.Actions.GoToAction>(
+                    Assert.Single(pdf.GetPage(1).GetAnnotations()).Action).Destination.PageNumber);
+        }
+        else
+        {
+            Assert.DoesNotContain(pdf.GetPages(), page => page.Text.Contains("Target"));
+            using var cached = UglyToad.PdfPig.PdfDocument.Open(Render(Create(instruction,
+                simple, locked: true, forward: true, compatibility: branch), mode));
+            Assert.Equal(cached.NumberOfPages, pdf.NumberOfPages);
+            for (var pageNumber = 1; pageNumber <= pdf.NumberOfPages; pageNumber++)
+                Assert.Equal(cached.GetPage(pageNumber).Letters.Select(letter =>
+                        (letter.Value, FontFace(letter.FontName), letter.PointSize, letter.StartBaseLine)),
+                    pdf.GetPage(pageNumber).Letters.Select(letter =>
+                        (letter.Value, FontFace(letter.FontName), letter.PointSize, letter.StartBaseLine)));
+        }
+    }
+
+    private static AlternateContent CompatibilityTarget(Paragraph target, string branch)
+    {
+        const string shapeNamespace = "http://schemas.microsoft.com/office/word/2010/wordprocessingShape";
+        AlternateContentChoice Rejected(OpenXmlElement content) => new(content) { Requires = "unsupported" };
+        AlternateContentChoice Accepted(Paragraph content)
+        {
+            var hostProperties = content.ParagraphProperties?.CloneNode(true);
+            content.ParagraphProperties = null;
+            var host = new Paragraph(new Run(new Drawing($"""
+                <w:drawing xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"
+                    xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"
+                    xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"
+                    xmlns:wps="{shapeNamespace}">
+                  <wp:inline><wp:extent cx="3657600" cy="457200"/>
+                    <wp:docPr id="1" name="Compatibility textbox"/>
+                    <a:graphic><a:graphicData uri="{shapeNamespace}"><wps:wsp>
+                      <wps:txbx><w:txbxContent>{content.OuterXml}</w:txbxContent></wps:txbx>
+                      <wps:bodyPr/>
+                    </wps:wsp></a:graphicData></a:graphic>
+                  </wp:inline>
+                </w:drawing>
+                """)));
+            if (hostProperties != null)
+                host.PrependChild(hostProperties);
+            return new AlternateContentChoice(host) { Requires = "wps" };
+        }
+        Paragraph Other() => new(new ParagraphProperties(new PageBreakBefore()), new Run(new Text("Selected")));
+        var alternate = branch switch
+        {
+            "rejectedChoice" => new AlternateContent(Rejected(target), new AlternateContentFallback(Other())),
+            "fallback" => new AlternateContent(Rejected(Other()), new AlternateContentFallback(target)),
+            "noFallback" => new AlternateContent(Rejected(target)),
+            "acceptedChoice" => new AlternateContent(Rejected(Other()), Accepted(target),
+                new AlternateContentFallback(Other())),
+            "skippedFallback" => new AlternateContent(Accepted(Other()), new AlternateContentFallback(target)),
+            "laterChoice" => new AlternateContent(Accepted(Other()), Accepted(target)),
+            "nestedRejected" => new AlternateContent(Rejected(Other()),
+                new AlternateContentFallback(CompatibilityTarget(target, "rejectedChoice"))),
+            "nestedFallback" => new AlternateContent(Rejected(Other()),
+                new AlternateContentFallback(CompatibilityTarget(target, "fallback"))),
+            "rejectedOuter" => new AlternateContent(Rejected(CompatibilityTarget(target, "acceptedChoice")),
+                new AlternateContentFallback(Other())),
+            _ => throw new ArgumentOutOfRangeException(nameof(branch))
+        };
+        alternate.AddNamespaceDeclaration("wps", shapeNamespace);
+        alternate.AddNamespaceDeclaration("unsupported", "urn:unsupported-probe-extension");
+        return alternate;
+    }
 
     private static byte[] Render(byte[] source, DxpFieldEvalExportMode mode)
     {
@@ -227,7 +327,7 @@ public sealed class PdfPageReferenceTests
 
     private static byte[] Create(string instruction, bool simple, bool locked, bool forward,
         string? numbering = null, bool emptyTarget = false, string? story = null,
-        string? targetVisibility = null)
+        string? targetVisibility = null, string? compatibility = null)
     {
         using var stream = new MemoryStream();
         using (var document = WordprocessingDocument.Create(stream, WordprocessingDocumentType.Document, true))
@@ -281,9 +381,12 @@ public sealed class PdfPageReferenceTests
                         new Table(new TableRow(new TableCell(new Paragraph(new Run(new Text("Nested table")))))),
                         target)));
                 }
+            }
+            if (targetVisibility != null || compatibility != null)
                 foreach (var text in reference.Descendants<Text>().Where(text => text.Text is "Saved" or "Page"))
                     text.Parent!.PrependChild(new RunProperties(text.Text == "Saved" ? new Bold() : new Italic()));
-            }
+            if (compatibility != null)
+                targetBlock = CompatibilityTarget(target, compatibility);
             var bodyReference = story == null ? reference : new Paragraph(new Run(new Text("Reference story body")));
             main.Document = new Document(new Body(forward ? bodyReference : targetBlock,
                 forward ? targetBlock : bodyReference, finalProperties));
