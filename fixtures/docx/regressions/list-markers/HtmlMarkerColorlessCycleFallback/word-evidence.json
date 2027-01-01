@@ -6731,8 +6731,8 @@
       "case": "NamedNormalIdConflictColor-depth1-cycle2-off",
       "source": "fixtures/docx/regressions/list-markers/HtmlMarkerColorlessCycleFallback/source/NamedNormalIdConflictColor-depth1-cycle2-off.docx",
       "sourceSha256": "fefd67ca4321940b30b2bf559ce5d4ca4db5c61048eda0e41c25f2228c8cffec",
-      "expectedCssColor": null,
-      "wordGuard": true,
+      "expectedCssColor": "#FF0000",
+      "wordGuard": false,
       "path": "glyph",
       "cycleStyleIds": [
         "Loop0",
@@ -6868,7 +6868,8 @@
             ]
           }
         }
-      }
+      },
+      "evidenceStatus": "Usable named Normal conflict fallback after ordinary cycle repair now matches retained Word capture; prior CLI/browser paint and guard totals are historical. See HtmlMarkerReorderedCycleNormalConflict."
     },
     {
       "case": "NamedNormalIdConflictColor-auto",

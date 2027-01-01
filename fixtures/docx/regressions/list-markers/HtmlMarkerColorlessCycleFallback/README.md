@@ -47,3 +47,8 @@ Absent Normal cases promoted in HtmlMarkerAbsentNormalCycleDefaults
 now match their retained Word captures. Source/PDF bytes are unchanged. Earlier
 CLI/browser output and guard totals here are historical for those cases. Other
 identity, definition-order and selected-in-cycle repair paths retain prior scope.
+
+Usable named Normal conflict fallback promoted in HtmlMarkerReorderedCycleNormalConflict
+now matches its retained Word capture after ordinary cycle repair. Source/PDF bytes
+are unchanged; previous CLI/browser paint and guard totals are historical for that
+case. Other identity and special-cycle paths retain their documented boundaries.
