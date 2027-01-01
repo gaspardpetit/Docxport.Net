@@ -1,12 +1,19 @@
 # HTML marker color and cycle coverage checkpoint
 
-This checkpoint closes the bounded HTML list-marker color/cycle pass through
-[PR #383](https://github.com/gaspardpetit/Docxport.Net/pull/383). Word-visible output
+The original bounded HTML list-marker color/cycle pass through
+[PR #383](https://github.com/gaspardpetit/Docxport.Net/pull/383) closed with
+[PR #384](https://github.com/gaspardpetit/Docxport.Net/pull/384). A separately scoped
+[automatic/absent Normal-conflict follow-up](../fixtures/docx/regressions/list-markers/HtmlMarkerNormalConflictAutomaticColor/README.md)
+now adds 20 generic cases and corrects ten retained import-identity examples.
+The [original closing inventory](https://github.com/gaspardpetit/Docxport.Net/blob/0a1ee23b5423c6c771cd2cac5a656439296f9087/docs/list-marker-color-cycle-inventory.json)
+remains in history; the linked inventory below describes the follow-up corpus. Word-visible output
 is the presentation oracle where it differs from a literal OOXML traversal.
 This is coverage of retained synthetic cases, not universal Word/OOXML conformance.
 The [fixture index](../fixtures/docx/regressions/list-markers/README.md) also covers
 counter, start/restart and localized formatter work; those areas are not re-audited
-by this color/paint inventory.
+by this color/paint inventory. The current report identifies its comparison base
+and LF-normalized resolver-source hash; the base commit is not a claim that the
+follow-up implementation already existed at that commit.
 
 ## Supported boundaries
 
@@ -18,6 +25,13 @@ by this color/paint inventory.
 | Ordinary cycles | Word removes the forward basedOn link whose source is declared last. Other links can supply color to outside or selected-in-cycle styles. Retained cases cover two through six members, permutations, mixed orders and nearest/deeper/removed declarations. | Normal/default members, ambiguous IDs, padded identities and self cycles retain their separate paths. Source graphs are never rewritten. |
 | Themes and decoration paint | Retained RGB, automatic/base theme, endpoint, neutral and saturated primary modifier cases; independent glyph/strike/underline color. | Mixed-hue precision, system palette policy and combinations outside these cases remain deferred. |
 | Revision/export modes | The implementation PR compared four rich and four plain HTML revision modes, Markdown/plain Markdown and text. | This closing inventory freshly exports accepted rich HTML only. It does not establish all revision/history semantics. |
+
+The follow-up keeps automatic/absent selection distinct from unsupported themes.
+Only an unambiguous named Normal with a nonempty, unpadded unique ID can replace
+incorrect conflicting-ID paint; already-correct black declarations are retained.
+Duplicate/case-colliding selected Normal IDs, padded/duplicate names and unknown default flags keep
+their prior behavior. Historical guard flags for the ten corrected sources are
+cleared only after comparing their retained Word captures.
 
 The ordinary-cycle group records native Word `BaseStyle` parent names and the
 removed edge for all 67 new sources. Its 71 new/retained browser comparisons match
@@ -35,17 +49,17 @@ comparisons for explicit historical guards. The six existing inline tests now
 have [explicit evidence records](../fixtures/docx/regressions/list-markers/HtmlMarkerGlyphStyleColor/inline-word-evidence.json);
 no DOCX/PDF bytes were changed or recaptured for this audit.
 
-The fresh audit resolves all 2,236 source owners and verifies their retained Word
-PDF hashes and accepted HTML hashes. Its 76 explicitly flagged examples classify as:
+The current audit resolves all 2,256 source owners and verifies their retained Word
+PDF hashes and accepted HTML hashes. Its 66 explicitly flagged examples classify as:
 
 | Family | Paint matches Word | Confirmed paint difference | Unmeasured |
 | --- | ---: | ---: | ---: |
-| Style/import identity | 3 | 40 | 0 |
+| Style/import identity | 3 | 30 | 0 |
 | Theme/color policy | 12 | 20 | 0 |
 | Revision history | 1 | 0 | 0 |
-| **Total guarded examples** | **16** | **60** | **0** |
+| **Total guarded examples** | **16** | **50** | **0** |
 
-The 60 differences are retained examples across two families, not 60 independent
+The 50 differences are retained examples across two families, not 50 independent
 fixes or an exhaustive bug count. For example, the custom-default guard retains
 Word's brown (`C08040`) versus HTML black; a mixed-hue tint retains Word's
 `A6BFDD` versus HTML black. The inventory links every case to its exact source,
@@ -86,8 +100,11 @@ and left 644 unchanged; 2,165 other accepted HTML controls and the local-only
 sequence/hash were unchanged. These are recorded implementation measurements,
 not a fresh full-suite claim for this documentation PR.
 
-The closing inventory validates the corpus in the exact
-[population manifest](../fixtures/docx/regressions/list-markers/HtmlMarkerOrdinaryCycleImportColor/word-evidence.json).
+The current inventory validates the corpus in the exact
+[population manifest](../fixtures/docx/regressions/list-markers/HtmlMarkerNormalConflictAutomaticColor/word-evidence.json).
+Use revision `0a1ee23b` and its audit tool to reproduce the original closing report;
+its 2,236-source corpus and 60 deferred examples are historical, not overwritten
+or silently asserted to match the new implementation.
 Guard comparisons render isolated marker components in Arial 12pt and compare
 RGB sets with retained Word PDFs. They do not compare line endpoints, widths,
 patterns, font identity, body layout or entire pages. Captures are not regenerated.
@@ -96,7 +113,7 @@ The retained hashes were captured on Windows with the checkpoint font environmen
 A different rendering environment can change export bytes; investigate such a
 difference before treating it as a regression or replacing evidence.
 
-To reproduce from the checkpoint code with Python and .NET installed:
+To reproduce the current follow-up from this revision with Python and .NET installed:
 
 ```sh
 python -m pip install -r tools/list-markers/requirements-coverage.txt

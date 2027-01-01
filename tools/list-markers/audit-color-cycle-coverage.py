@@ -12,8 +12,8 @@ import pymupdf
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[2]
-POPULATION = 'fixtures/docx/regressions/list-markers/HtmlMarkerOrdinaryCycleImportColor/word-evidence.json'
-CHECKPOINT = '5a1cea3c7de8afc966c92715a986d09efb7dff8f'
+POPULATION = 'fixtures/docx/regressions/list-markers/HtmlMarkerNormalConflictAutomaticColor/word-evidence.json'
+CHECKPOINT_BASE = '0a1ee23b5423c6c771cd2cac5a656439296f9087'
 
 
 def sha(data):
@@ -107,7 +107,7 @@ def main():
     args.exports_dir.mkdir(parents=True, exist_ok=True)
     data = read_json(ROOT/POPULATION)
     population = data['cases'] + data['promotedCases'] + data['reusedHtmlControls']
-    assert len(population) == len({v['source'] for v in population}) == 2236
+    assert len(population) == len({v['source'] for v in population}) == 2256
     cache, resolved = {}, []
     for row in population:
         source = row['source']
@@ -177,7 +177,9 @@ def main():
     counts = {name: sum(v['classification'] == name for v in guarded) for name in ['accepted-boundary', 'confirmed-paint-mismatch', 'unmeasured']}
     aggregate = ''.join('\t'.join([s, sh, ph, expected])+'\n' for s, sh, _, ph, _, _, expected in sorted(resolved, key=lambda v: v[0]))
     report = {'scope': 'Bounded HTML marker color/cycle checkpoint. Accepted HTML hashes cover the retained corpus. Guard comparison measures isolated marker glyph/strike/underline RGB only, not geometry, font selection or universal OOXML conformance.',
-              'checkpointCommit': CHECKPOINT, 'populationManifest': POPULATION,
+              'schemaVersion': 2, 'checkpointBaseCommit': CHECKPOINT_BASE,
+              'resolverSourceSha256Lf': sha((ROOT/'DocxportNet/walker/Context/DxpStyleResolver.cs').read_bytes().replace(b'\r\n', b'\n')),
+              'populationManifest': POPULATION,
               'populationManifestSha256': sha((ROOT/POPULATION).read_bytes()),
               'sourceCount': len(resolved), 'ownerEvidenceCount': len(resolved), 'acceptedHtmlExportCount': len(exports),
               'corpusSha256Lf': sha(aggregate.encode()), 'inlineEvidenceCount': len(inline), 'guardCount': len(guarded),
