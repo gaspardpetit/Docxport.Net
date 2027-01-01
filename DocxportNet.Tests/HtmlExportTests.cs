@@ -1050,6 +1050,8 @@ public class HtmlExportTests : TestBase<HtmlExportTests>
 
     private static void ConfigureEvalContext(DxpFieldEval eval)
     {
+        // Golden exports contain DATE-derived values captured in 2026.
+        eval.Context.SetNow(() => new DateTimeOffset(2026, 2, 7, 9, 0, 0, TimeSpan.Zero));
         eval.Context.SetDocVariable("Var1", "two");
         eval.Context.SetMergeFieldAlias("GivenName", "FirstName");
         eval.Context.ValueResolver = new DxpChainedFieldValueResolver(
