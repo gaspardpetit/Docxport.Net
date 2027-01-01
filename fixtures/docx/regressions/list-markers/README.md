@@ -105,3 +105,5 @@ Recent HTML marker color/cycle groups retain their own Word evidence:
 | [HtmlMarkerOrdinaryCycleImportColor](HtmlMarkerOrdinaryCycleImportColor/) | Native Word cycle cut points, including selected-in-cycle styles |
 
 - [HtmlMarkerNormalConflictAutomaticColor](HtmlMarkerNormalConflictAutomaticColor/): focused follow-up for automatic/absent named-Normal color over a conflicting reserved ID, preserving already-correct black paint.
+
+- [Implicit paragraph Normal after ordinary cycle repair](HtmlMarkerImplicitNormalCycleFallback/README.md): document-default marker paint with unrelated default and character Normal names; 21 generic Word captures and 11 retained promotions.

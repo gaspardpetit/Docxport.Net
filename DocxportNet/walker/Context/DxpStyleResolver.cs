@@ -731,6 +731,13 @@ public sealed class DxpStyleResolver : DxpIStyleResolver
             var mark = candidate?.StyleParagraphProperties?.ChildElements.FirstOrDefault(child => child.LocalName == "rPr" && child.NamespaceUri == word);
             return Read(mark);
         }
+        string? MarkerRgb(Color? color)
+        {
+            if (color?.ThemeColor != null) return ResolveMarkerGlyphThemeColor(color);
+            return color?.Val?.Value is { Length: 6 } rgb &&
+                uint.TryParse(rgb, NumberStyles.AllowHexSpecifier, CultureInfo.InvariantCulture, out _)
+                ? "#" + rgb.ToUpperInvariant() : null;
+        }
         Style? Find(string? id)
         {
             if (string.IsNullOrEmpty(id)) return null;
@@ -830,6 +837,45 @@ public sealed class DxpStyleResolver : DxpIStyleResolver
                 }
                 for (var i = 1; i <= cut; i++)
                     if (ReadStyleColor(cycleMembers[i]) is { } color) return color;
+                var definitions = _styles?.Elements<Style>().ToArray() ?? Array.Empty<Style>();
+                var paragraphStyles = definitions.Where(style => style.Type == null || style.Type.InnerText == "paragraph").ToArray();
+                var reserved = definitions.Where(style => string.Equals(style.StyleId?.Value?.Trim(),
+                    DxpWordBuiltInStyleId.wdStyleNormal, StringComparison.OrdinalIgnoreCase)).ToArray();
+                if (!paragraphStyles.Any(style => string.Equals(style.StyleName?.Val?.Value?.Trim(),
+                        DxpWordBuiltInStyleId.wdStyleNormal, StringComparison.OrdinalIgnoreCase)) &&
+                    !definitions.Any(style => style.Type != null && style.Type.InnerText != "paragraph" &&
+                        string.Equals(style.StyleName?.Val?.Value?.Trim(), DxpWordBuiltInStyleId.wdStyleNormal,
+                            StringComparison.OrdinalIgnoreCase) &&
+                        (style.Type.InnerText != "character" || style.StyleName!.Val!.Value != "Normal" ||
+                         cycleStart == 0 || !ReferenceEquals(cycleDefinitions.FirstOrDefault(), entry))) &&
+                    paragraphStyles.All(style => !string.IsNullOrWhiteSpace(style.StyleId?.Value) &&
+                        style.StyleId!.Value == style.StyleId.Value!.Trim()) &&
+                    reserved.Length <= 1 && reserved.All(style => style.StyleId!.Value == style.StyleId.Value!.Trim()) &&
+                    !paragraphStyles.Any(style => style.Default is { } flag &&
+                        flag.InnerText is not ("0" or "false" or "off" or "1" or "true" or "on")))
+                {
+                    // Word supplies an implicit paragraph Normal from document
+                    // defaults; unrelated defaults and character names do not supply it.
+                    var implicitColor = Read(_docDefaultRunProps);
+                    var implicitRgb = MarkerRgb(implicitColor);
+                    if (implicitColor == null || implicitRgb != null ||
+                        (implicitColor.ThemeColor == null && implicitColor.Val?.Value == "auto"))
+                    {
+                        var implicitBlack = implicitRgb == null || implicitRgb == "#000000";
+                        var guardedFallback = cycleStart == 0 || !ReferenceEquals(cycleDefinitions.FirstOrDefault(), entry);
+                        if (!implicitBlack || !guardedFallback)
+                        {
+                            var previousDefault = paragraphStyles.FirstOrDefault(style =>
+                                style.Default?.InnerText is "1" or "true" or "on");
+                            var previousColor = previousDefault?.StyleId?.Value == DxpWordBuiltInStyleId.wdStyleNormal
+                                ? ReadStyleColor(previousDefault) : null;
+                            var previousRgb = MarkerRgb(previousColor);
+                            if (implicitBlack && (previousRgb == null || previousRgb == "#000000"))
+                                return previousColor;
+                            return implicitColor;
+                        }
+                    }
+                }
             }
             if (cycleStart == 0 || !ReferenceEquals(cycleDefinitions.FirstOrDefault(), entry))
             {

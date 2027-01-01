@@ -4198,8 +4198,8 @@
       "case": "custom-name-guard",
       "source": "fixtures/docx/regressions/list-markers/HtmlMarkerNormalOverCustomDefaultColor/source/custom-name-guard.docx",
       "sourceSha256": "8f9dfbddadae0b59bc5d8d0189d71b41ccea2080988c572cac0344de2e64a2f2",
-      "expectedCssColor": null,
-      "wordGuard": true,
+      "expectedCssColor": "#C08040",
+      "wordGuard": false,
       "wordCompatibleStyleMark": false,
       "expectedVisibleLabels": [
         "a1b",
@@ -4323,7 +4323,8 @@
             ]
           }
         }
-      }
+      },
+      "evidenceStatus": "Implicit Normal document-default fallback now matches retained Word capture; prior CLI/browser output and guard totals are historical. See HtmlMarkerImplicitNormalCycleFallback."
     },
     {
       "case": "no-own-color-guard",
@@ -4593,8 +4594,8 @@
       "case": "missing-name-guard",
       "source": "fixtures/docx/regressions/list-markers/HtmlMarkerNormalOverCustomDefaultColor/source/missing-name-guard.docx",
       "sourceSha256": "5a654c33f64d60c827c7d1c9bc6c9b705db27a88a052a99a4eec26cfad0127ae",
-      "expectedCssColor": null,
-      "wordGuard": true,
+      "expectedCssColor": "#C08040",
+      "wordGuard": false,
       "wordCompatibleStyleMark": false,
       "expectedVisibleLabels": [
         "a1b",
@@ -4718,14 +4719,15 @@
             ]
           }
         }
-      }
+      },
+      "evidenceStatus": "Implicit Normal document-default fallback now matches retained Word capture; prior CLI/browser output and guard totals are historical. See HtmlMarkerImplicitNormalCycleFallback."
     },
     {
       "case": "character-normal-guard",
       "source": "fixtures/docx/regressions/list-markers/HtmlMarkerNormalOverCustomDefaultColor/source/character-normal-guard.docx",
       "sourceSha256": "6e14da1889b4d9a4086d3d6b64c0e037f261cae6f1dd9fad4300af10427bdc50",
-      "expectedCssColor": null,
-      "wordGuard": true,
+      "expectedCssColor": "#C08040",
+      "wordGuard": false,
       "wordCompatibleStyleMark": false,
       "expectedVisibleLabels": [
         "a1b",
@@ -4849,7 +4851,8 @@
             ]
           }
         }
-      }
+      },
+      "evidenceStatus": "Implicit Normal document-default fallback now matches retained Word capture; prior CLI/browser output and guard totals are historical. See HtmlMarkerImplicitNormalCycleFallback."
     },
     {
       "case": "id-priority-guard",
