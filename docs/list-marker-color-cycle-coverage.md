@@ -5,9 +5,11 @@ The original bounded HTML list-marker color/cycle pass through
 [PR #384](https://github.com/gaspardpetit/Docxport.Net/pull/384). The [automatic/absent Normal-conflict follow-up](../fixtures/docx/regressions/list-markers/HtmlMarkerNormalConflictAutomaticColor/README.md)
 added 20 generic cases and corrected ten retained examples. A subsequent
 [implicit paragraph Normal follow-up](../fixtures/docx/regressions/list-markers/HtmlMarkerImplicitNormalCycleFallback/README.md)
-adds 21 generic cases and corrects eleven retained examples after ordinary cycle
-repair. The [original closing inventory](https://github.com/gaspardpetit/Docxport.Net/blob/0a1ee23b5423c6c771cd2cac5a656439296f9087/docs/list-marker-color-cycle-inventory.json)
-and [first follow-up inventory](https://github.com/gaspardpetit/Docxport.Net/blob/718cee82d7f767a194fdd7199d3f838d0300cd44/docs/list-marker-color-cycle-inventory.json)
+added 21 generic cases and corrected eleven retained examples after ordinary cycle
+repair. A [missing-ID Normal conflict follow-up](../fixtures/docx/regressions/list-markers/HtmlMarkerMissingIdNormalConflict/README.md)
+now adds 17 generic cases and corrects three retained examples. The [original closing inventory](https://github.com/gaspardpetit/Docxport.Net/blob/0a1ee23b5423c6c771cd2cac5a656439296f9087/docs/list-marker-color-cycle-inventory.json),
+the [first follow-up inventory](https://github.com/gaspardpetit/Docxport.Net/blob/718cee82d7f767a194fdd7199d3f838d0300cd44/docs/list-marker-color-cycle-inventory.json),
+and [implicit-Normal inventory](https://github.com/gaspardpetit/Docxport.Net/blob/5791232e6ab1cd500d529e81be51eaf2023bef7f/docs/list-marker-color-cycle-inventory.json)
 remain in history; the linked inventory below describes the current corpus. Word-visible output
 is the presentation oracle where it differs from a literal OOXML traversal.
 This is coverage of retained synthetic cases, not universal Word/OOXML conformance.
@@ -44,6 +46,15 @@ black CSS. Its 32 fresh/retained comparisons match Word for glyph, strike and
 underline RGB in isolated markers and complete exported HTML, correcting 27
 visible differences. Only the eleven Word-confirmed owner guard flags are cleared.
 
+The missing-ID conflict follow-up repairs one unambiguous named paragraph Normal
+before ancestry traversal. Exact Normal references close back to that repaired
+style; usable ancestors retain priority, while cyclic/exhausted ancestry uses
+document defaults. Three retained differences and twelve new ones are corrected.
+Its 18 supported cases match Word in isolated and complete-HTML paint checks;
+two new padded-ID/duplicate-name guards retain measured paint differences.
+Seven in-memory identity/theme guards retain previous behavior. Existing source
+and Word PDF bytes are unchanged for the three promoted cases.
+
 The ordinary-cycle group records native Word `BaseStyle` parent names and the
 removed edge for all 67 new sources. Its 71 new/retained browser comparisons match
 Word and correct 52 visible paint mismatches. Earlier source/PDF fixtures were
@@ -58,20 +69,21 @@ authoritative count and per-case list for this checkpoint. It binds source and
 Word PDF hashes, owner evidence, the accepted HTML corpus, and current paint
 comparisons for explicit historical guards. The six existing inline tests now
 have [explicit evidence records](../fixtures/docx/regressions/list-markers/HtmlMarkerGlyphStyleColor/inline-word-evidence.json);
-Those existing DOCX/PDF bytes are unchanged; the implicit-Normal group adds 21 new captures.
+Those existing DOCX/PDF bytes are unchanged; the follow-up groups add their own new captures.
 
-The current audit resolves all 2,277 source owners and verifies their retained Word
-PDF hashes and accepted HTML hashes. Its 55 explicitly flagged examples classify as:
+The current audit resolves all 2,294 source owners and verifies their retained Word
+PDF hashes and accepted HTML hashes. Its 54 explicitly flagged examples classify as:
 
 | Family | Paint matches Word | Confirmed paint difference | Unmeasured |
 | --- | ---: | ---: | ---: |
-| Style/import identity | 3 | 19 | 0 |
+| Style/import identity | 3 | 18 | 0 |
 | Theme/color policy | 12 | 20 | 0 |
 | Revision history | 1 | 0 | 0 |
-| **Total guarded examples** | **16** | **39** | **0** |
+| **Total guarded examples** | **16** | **38** | **0** |
 
-The 39 differences are retained examples across two families, not 39 independent
-fixes or an exhaustive bug count. For example, an ambiguous Normal identity remains deferred; a mixed-hue tint
+The 38 differences are retained examples across two families, not 38 independent
+fixes or an exhaustive bug count. Three previous differences are corrected; two
+new synthetic boundary cases add padded-ID/duplicate-name differences. For example, an ambiguous Normal identity remains deferred; a mixed-hue tint
 retains Word's `A6BFDD` versus HTML black. The inventory links every case to its exact source,
 Word capture and current measured colors. Unflagged examples are freshly checked
 against accepted export hashes here, not newly compared with Word paint.

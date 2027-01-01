@@ -3807,8 +3807,8 @@
       "case": "missing-id-control",
       "source": "fixtures/docx/regressions/list-markers/HtmlMarkerNormalConflictCycleColor/source/missing-id-control.docx",
       "sourceSha256": "b124c9cffbf438360d50f9f2b27bc582396c54ad544923d0812110aba72eefdc",
-      "expectedCssColor": "#0000FF",
-      "wordGuard": true,
+      "expectedCssColor": "#000000",
+      "wordGuard": false,
       "wordCompatibleStyleMark": false,
       "expectedVisibleLabels": [
         "a1b",
@@ -3932,7 +3932,8 @@
             ]
           }
         }
-      }
+      },
+      "evidenceStatus": "Missing/empty named Normal identity repair now matches retained Word capture; prior CLI/browser output and guard totals are historical. See HtmlMarkerMissingIdNormalConflict."
     },
     {
       "case": "reverse-guard",

@@ -92,9 +92,8 @@ public sealed class HtmlMarkerNormalConflictAutomaticColorTests
             Type = StyleValues.Paragraph, StyleId = "AnotherNormal" }));
 
     [Theory]
-    [InlineData("")]
     [InlineData(" NormalAlias ")]
-    public void MissingOrPaddedNamedIdsRetainThePreviousImportPath(string id)
+    public void PaddedNamedIdsRetainThePreviousImportPath(string id)
         => AssertIdPaint(styles => styles.Elements<Style>().Single(style => style.StyleId?.Value == "NormalAlias").StyleId = id);
 
     [Fact]
