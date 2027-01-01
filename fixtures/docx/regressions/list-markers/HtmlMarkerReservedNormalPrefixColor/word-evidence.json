@@ -4731,7 +4731,7 @@
       "wordPdfSha256": "d9827d3616ec0e0096ab9dce29065eb973d1db0eb0b5cc3fbfa43f36b8e049b7",
       "wordVersion": "16.0",
       "case": "retained-interior-guard",
-      "expectedCssColor": null,
+      "expectedCssColor": "#C08040",
       "wordGuard": true,
       "wordGlyphRgb": "C08040",
       "wordStrikeRgb": [
@@ -4847,7 +4847,8 @@
             ]
           }
         }
-      }
+      },
+      "evidenceStatus": "Implicit Normal document-default fallback now matches retained Word capture. See HtmlMarkerImplicitNormalCycleFallback."
     }
   ],
   "reusedHtmlControls": [

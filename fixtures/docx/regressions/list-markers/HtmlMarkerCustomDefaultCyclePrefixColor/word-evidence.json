@@ -3412,8 +3412,8 @@
       "case": "interior-guard",
       "source": "fixtures/docx/regressions/list-markers/HtmlMarkerCustomDefaultCyclePrefixColor/source/interior-guard.docx",
       "sourceSha256": "2222152731119d8ad22e4818b8e268acddc411f96a22c0d8ae6e3f7c71e4d03d",
-      "expectedCssColor": null,
-      "wordGuard": true,
+      "expectedCssColor": "#C08040",
+      "wordGuard": false,
       "wordCompatibleStyleMark": false,
       "expectedVisibleLabels": [
         "a1b",
@@ -3537,7 +3537,8 @@
             ]
           }
         }
-      }
+      },
+      "evidenceStatus": "Implicit Normal document-default fallback now matches retained Word capture; prior CLI/browser output and guard totals are historical. See HtmlMarkerImplicitNormalCycleFallback."
     },
     {
       "case": "default-flag-off",
