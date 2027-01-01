@@ -10,6 +10,7 @@ using DocxportNet.Fields.Eval;
 using DocxportNet.Visitors;
 using DocxportNet.Walker;
 using DocxportNet.Walker.Context;
+using DocxportNet.Walker.Parts;
 using MigraDoc.DocumentObjectModel;
 using MigraDoc.DocumentObjectModel.Tables;
 using MigraDoc.DocumentObjectModel.Shapes.Charts;
@@ -1134,7 +1135,7 @@ public sealed class DxpFlowPdfVisitor : DxpVisitor, DxpIFieldEvalProvider, IDxpA
     public override IDisposable VisitDocumentBegin(WordprocessingDocument doc, DxpIDocumentContext context)
     {
         _sourceWordDocument = doc;
-        ReadPageReferenceFormats(doc);
+        ReadPageReferenceFormats(doc, context);
         _textBoxTextColor = null;
         _safeClosingMarkTokens.Clear();
         _numberingResolver = new DxpNumberingResolver(doc);
@@ -14094,7 +14095,7 @@ public sealed class DxpFlowPdfVisitor : DxpVisitor, DxpIFieldEvalProvider, IDxpA
         paragraph.PreviousSibling() is DocumentFormat.OpenXml.Wordprocessing.Table &&
         paragraph.NextSibling() == null && string.IsNullOrEmpty(paragraph.InnerText);
 
-    private void ReadPageReferenceFormats(WordprocessingDocument document)
+    private void ReadPageReferenceFormats(WordprocessingDocument document, DxpIDocumentContext context)
     {
         _pageReferenceFormats.Clear();
         if (document.MainDocumentPart?.Document.Body is not { } body)
@@ -14105,7 +14106,10 @@ public sealed class DxpFlowPdfVisitor : DxpVisitor, DxpIFieldEvalProvider, IDxpA
             var nativeFormat = NativePageNumberFormat(format);
             if (format != null && format != NumberFormatValues.Decimal && nativeFormat == null)
                 continue;
-            foreach (var bookmark in section.Blocks.SelectMany(block => block.Descendants<BookmarkStart>()))
+            foreach (var bookmark in section.Blocks.SelectMany(block =>
+                         DxpAlternateContents.SelectedDescendants<BookmarkStart>(block, choice =>
+                             AcceptAlternateContentChoice(choice,
+                                 DxpAlternateContents.GetRequiredPrefixes(choice), context))))
             {
                 if (bookmark.Name?.Value is not { Length: > 0 } name ||
                     bookmark.Ancestors<DocumentFormat.OpenXml.Wordprocessing.Paragraph>().FirstOrDefault() is not { } paragraph ||

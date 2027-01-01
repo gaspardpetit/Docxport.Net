@@ -68,8 +68,15 @@ $referenceFields = @'
 <w:p><w:r><w:t xml:space="preserve">Locked page reference: </w:t></w:r><w:fldSimple w:instr=" PAGEREF LaterTarget " w:fldLock="true"><w:r><w:t>77</w:t></w:r></w:fldSimple></w:p>
 <w:p><w:r><w:t xml:space="preserve">Relative page reference: </w:t></w:r><w:fldSimple w:instr=" PAGEREF LaterTarget \p "><w:r><w:t>on page 2</w:t></w:r></w:fldSimple></w:p>
 <w:p><w:r><w:t xml:space="preserve">Suppressed destination: </w:t></w:r><w:fldSimple w:instr=" PAGEREF HiddenTarget "><w:r><w:rPr><w:b/></w:rPr><w:t>Hidden</w:t></w:r><w:r><w:rPr><w:i/></w:rPr><w:t>Cached</w:t></w:r></w:fldSimple></w:p>
+<w:p><w:r><w:t xml:space="preserve">Skipped compatibility destination: </w:t></w:r><w:fldSimple w:instr=" PAGEREF UnselectedCompatibilityTarget "><w:r><w:rPr><w:b/></w:rPr><w:t>UnselectedCached</w:t></w:r></w:fldSimple></w:p>
+<w:p><w:r><w:t xml:space="preserve">Selected compatibility destination: </w:t></w:r><w:fldSimple w:instr=" PAGEREF SelectedCompatibilityTarget "><w:r><w:t>FallbackSaved</w:t></w:r></w:fldSimple></w:p>
 <w:p><w:pPr><w:pageBreakBefore/></w:pPr><w:bookmarkStart w:id="2" w:name="LaterTarget"/><w:r><w:t>Later target</w:t></w:r><w:bookmarkEnd w:id="2"/></w:p>
 <w:p><w:pPr><w:rPr><w:vanish/></w:rPr></w:pPr><w:bookmarkStart w:id="3" w:name="HiddenTarget"/><w:r><w:t>Suppressed target text</w:t></w:r><w:bookmarkEnd w:id="3"/></w:p>
+<mc:AlternateContent xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:probe="urn:unsupported-probe-extension">
+<mc:Choice Requires="probe"><w:p><w:bookmarkStart w:id="4" w:name="UnselectedCompatibilityTarget"/><w:r><w:t>Unselected branch target</w:t></w:r><w:bookmarkEnd w:id="4"/></w:p></mc:Choice>
+<mc:Fallback><mc:AlternateContent><mc:Choice Requires="probe"><w:p><w:r><w:t>Skipped nested branch</w:t></w:r></w:p></mc:Choice>
+<mc:Fallback><w:p><w:bookmarkStart w:id="5" w:name="SelectedCompatibilityTarget"/><w:r><w:t>Selected fallback target</w:t></w:r><w:bookmarkEnd w:id="5"/></w:p></mc:Fallback>
+</mc:AlternateContent></mc:Fallback></mc:AlternateContent>
 '@
 Write-Probe 'shared-reference-field-hyperlinks.docx' ($prefix + $referenceFields + $suffix) @{}
 
