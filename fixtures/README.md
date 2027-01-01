@@ -70,6 +70,7 @@ Regenerate it with
 
 `docx/probes/shared-underline-styles.docx` combines single, thick, double, dotted,
 dashed, and wavy underlines with independent colors, repeated spaces, plain gaps,
-text borders, and a manual page continuation. It is reusable by all exporters.
+text borders, dynamic `PAGE` and linked `PAGEREF` fields, and a manual page
+continuation. It is reusable by all exporters.
 Regenerate it with
 `scripts/generate-shared-export-probes.ps1 -ProbeFilter shared-underline-styles.docx`.
