@@ -3245,6 +3245,9 @@ public sealed class DxpFlowPdfVisitor : DxpVisitor, DxpIFieldEvalProvider, IDxpA
             var combined = new PdfDocument();
             for (var index = 0; index < values.Length; index++)
                 combined.AddPage(imports[values[index]].Pages[index]);
+            foreach (var (value, imported) in imports)
+                CopyNamedDestinations(imported, combined,
+                    pageIndex => values[pageIndex] == value);
             return combined;
         }
         finally
