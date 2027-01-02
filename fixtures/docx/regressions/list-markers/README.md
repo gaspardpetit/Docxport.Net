@@ -117,3 +117,5 @@ Recent HTML marker color/cycle groups retain their own Word evidence:
 - [Normal fallback with a space-only ID](HtmlMarkerSpaceOnlyNormalId/README.md): retain actual ancestry in reserved-default conflicts; keep missing-ID rebinding separate.
 
 - [Later usable duplicate Normal own RGB](HtmlMarkerUsableDuplicateNormalOwnColor/README.md): a later usable own declaration beside an earlier colorless missing-ID default; reverse order stays guarded.
+
+- [Later missing-ID Normal ancestry](HtmlMarkerLaterMissingNormalFallback/README.md): declaration-order fallback with validated ancestry and captured duplicate-Normal cycle references.

@@ -1,19 +1,19 @@
 {
   "scope": "Bounded HTML marker color/cycle checkpoint. Accepted HTML hashes cover the retained corpus. Guard comparison measures isolated marker glyph/strike/underline RGB only, not geometry, font selection or universal OOXML conformance.",
   "schemaVersion": 2,
-  "checkpointBaseCommit": "62605baa200f8ee70f0869d6ad05e0d38e257788",
-  "resolverSourceSha256Lf": "7dee5dd034f94d5f4f8e43caf960a13d3866e18b37a532900bb7953aaa77ee57",
-  "populationManifest": "fixtures/docx/regressions/list-markers/HtmlMarkerUsableDuplicateNormalOwnColor/word-evidence.json",
-  "populationManifestSha256": "30245b619ccb543bffe42b88d783455358cf95d4956f9950b8f8fcedb4b7861d",
-  "sourceCount": 2336,
-  "ownerEvidenceCount": 2336,
-  "acceptedHtmlExportCount": 2336,
-  "corpusSha256Lf": "bde457154dc0eecfc994e42920fb66adc1d26588288039b98f74870745fc55de",
+  "checkpointBaseCommit": "dfcc6630ca958d57cbe6d8a45973012ef53e7648",
+  "resolverSourceSha256Lf": "dbcb482e5f8d6a18aee739b9f8eb48297c9f0767d2850819dff075f4157e94dc",
+  "populationManifest": "fixtures/docx/regressions/list-markers/HtmlMarkerLaterMissingNormalFallback/word-evidence.json",
+  "populationManifestSha256": "c32640675322fa31504023f3064c214ee2bb96108cec482eca7cec2cd7b35538",
+  "sourceCount": 2348,
+  "ownerEvidenceCount": 2348,
+  "acceptedHtmlExportCount": 2348,
+  "corpusSha256Lf": "fd9cec978c776e549e15c50be5bda3687794a075a5440f591caee239ffeaa3f5",
   "inlineEvidenceCount": 6,
-  "guardCount": 49,
+  "guardCount": 48,
   "guardClassifications": {
     "accepted-boundary": 16,
-    "confirmed-paint-mismatch": 33,
+    "confirmed-paint-mismatch": 32,
     "unmeasured": 0
   },
   "inlineEvidence": [
@@ -1832,43 +1832,6 @@
         ],
         "underlineRgb": [
           "000000"
-        ]
-      },
-      "classification": "confirmed-paint-mismatch",
-      "disposition": "deferred"
-    },
-    {
-      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerUsableDuplicateNormalOwnColor/source/valid-first-green.docx",
-      "sourceSha256": "b9c014e3813dfef1a796a8a7ea53abc16096cb10fb7d92a5fc7bec225d9499d8",
-      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerUsableDuplicateNormalOwnColor/source/valid-first-green.pdf",
-      "wordPdfSha256": "73d9b1dcbdcfdfa25b6749879152acfdcd74bc72798ada700001f6bae1277e61",
-      "evidence": "fixtures/docx/regressions/list-markers/HtmlMarkerUsableDuplicateNormalOwnColor/word-evidence.json",
-      "case": "valid-first-green",
-      "historicalGuardFlags": [
-        "wordGuard"
-      ],
-      "family": "style-import-identity",
-      "acceptedHtmlSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
-      "wordPaint": {
-        "glyphRgb": [
-          "800080"
-        ],
-        "strikeRgb": [
-          "800080"
-        ],
-        "underlineRgb": [
-          "FF0000"
-        ]
-      },
-      "htmlPaint": {
-        "glyphRgb": [
-          "000000"
-        ],
-        "strikeRgb": [
-          "000000"
-        ],
-        "underlineRgb": [
-          "FF0000"
         ]
       },
       "classification": "confirmed-paint-mismatch",
