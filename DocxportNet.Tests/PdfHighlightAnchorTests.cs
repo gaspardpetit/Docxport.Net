@@ -64,6 +64,69 @@ public sealed class PdfHighlightAnchorTests
         Assert.All(pdf.GetPages(), page => Assert.Empty(page.Paths.Where(path => path.IsFilled)));
     }
 
+    public static IEnumerable<object[]> CrossPageCases()
+    {
+        foreach (var shading in new[] { false, true })
+            foreach (var selected in new[] { 0, 1 })
+                foreach (var breakBefore in new[] { 1, 2, 3 })
+                    yield return new object[] { shading, selected, breakBefore };
+    }
+
+    [Theory]
+    [MemberData(nameof(CrossPageCases))]
+    public void CrossPageContextCannotSelectTheOtherRepeatedParagraph(bool shading, int selected, int breakBefore)
+    {
+        var paragraphs = new[] { Plain("Context"), Repeated(selected == 0, shading),
+            Plain("Context"), Repeated(selected == 1, shading) };
+        paragraphs[breakBefore].ParagraphProperties = new ParagraphProperties(new PageBreakBefore());
+        using var pdf = Export(paragraphs, inTable: false);
+        Assert.Equal(2, pdf.NumberOfPages);
+        var words = pdf.GetPages().SelectMany(page => page.GetWords().Where(word => word.Text == "Repeated")
+            .Select(word => (page.Number, word.BoundingBox))).ToArray();
+        Assert.Equal(2, words.Length);
+        var rectangles = pdf.GetPages().SelectMany(page => page.Paths.Where(path => path.IsFilled)
+            .Select(path => (page.Number, Bounds: path.GetBoundingRectangle()!.Value))).ToArray();
+        if (breakBefore == 1 || breakBefore == 3 && selected == 0)
+            Assert.Single(rectangles);
+        Assert.InRange(rectangles.Length, 0, 1);
+        Assert.All(rectangles, rectangle =>
+        {
+            Assert.Equal(words[selected].Number, rectangle.Number);
+            var target = words[selected].BoundingBox;
+            Assert.InRange((target.Bottom + target.Top) / 2, rectangle.Bounds.Bottom, rectangle.Bounds.Top);
+        });
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void NativeFieldGapsCannotMakeAnotherSourceParagraphLookUnique(bool shading)
+    {
+        var selected = Repeated(true, shading).GetFirstChild<Run>()!;
+        selected.Remove();
+        var paragraph = new Paragraph(new Run(new Text("Context")),
+            new SimpleField(new Run(new Text("99"))) { Instruction = " PAGE " }, selected);
+        using var pdf = Export([paragraph, Plain("ContextRepeated")], inTable: false);
+        Assert.Empty(pdf.GetPage(1).Paths.Where(path => path.IsFilled));
+    }
+
+    [Fact]
+    public void UnanchoredUniquenessIncludesMatchesAcrossPageBoundaries()
+    {
+        GlobalFontSettings.FontResolver = PdfTextExportTests.FontResolver;
+        using var source = new PdfDocument();
+        foreach (var text in new[] { "ab", "aba" })
+        {
+            var page = source.AddPage();
+            using var graphics = XGraphics.FromPdfPage(page);
+            graphics.DrawString(text, new XFont("Arial", 12), XBrushes.Black, 40, 80);
+        }
+        using var output = new MemoryStream();
+        DxpPdfHighlightOverlay.Save(source, output, [new DxpPdfHighlight("aba", HighlightColorValues.Yellow)]);
+        using var pdf = UglyToad.PdfPig.PdfDocument.Open(output.ToArray());
+        Assert.All(pdf.GetPages(), page => Assert.Empty(page.Paths.Where(path => path.IsFilled)));
+    }
+
     [Theory]
     [InlineData(false)]
     [InlineData(true)]
@@ -126,10 +189,13 @@ public sealed class PdfHighlightAnchorTests
         var source = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory,
             "../../../..", "fixtures", "docx", "probes", "shared-repeated-paragraph-highlights.docx"));
         using var pdf = UglyToad.PdfPig.PdfDocument.Open(DxpExport.ExportToBytes(source, new DxpFlowPdfVisitor()));
-        Assert.Equal(2, pdf.NumberOfPages);
+        Assert.Equal(3, pdf.NumberOfPages);
         var fills = pdf.GetPages().SelectMany(page => page.Paths.Where(path => path.IsFilled)).ToArray();
-        Assert.Equal(5, fills.Count(path => path.FillColor.ToRGBValues() == (1.0, 1.0, 0.0)));
+        Assert.Equal(6, fills.Count(path => path.FillColor.ToRGBValues() == (1.0, 1.0, 0.0)));
         Assert.Equal(2, fills.Count(path => path.FillColor.ToRGBValues() == (0.0, 1.0, 0.0)));
+        var selected = pdf.GetPage(3).GetWords().First(word => word.Text == "Repeated").BoundingBox;
+        var rectangle = Assert.Single(pdf.GetPage(3).Paths.Where(path => path.IsFilled)).GetBoundingRectangle()!.Value;
+        Assert.InRange((selected.Bottom + selected.Top) / 2, rectangle.Bottom, rectangle.Top);
     }
 
     private static Paragraph Repeated(bool selected, bool shading)

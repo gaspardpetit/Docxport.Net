@@ -77,6 +77,7 @@ Regenerate it with
 
 `docx/probes/shared-repeated-paragraph-highlights.docx` repeats identical body and
 table-cell paragraphs with different highlight and shading selections. Unique
-neighboring text, a page break, and dynamic fields separate the occurrences.
+neighboring text, page breaks, and dynamic fields separate the occurrences.
+One repeated context crosses a page boundary while its duplicate stays on a page.
 Regenerate it with
 `scripts/generate-shared-export-probes.ps1 -ProbeFilter shared-repeated-paragraph-highlights.docx`.

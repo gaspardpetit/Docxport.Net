@@ -64,14 +64,13 @@ internal static class DxpPdfHighlightOverlay
             .ToArray();
         var sourceParagraphs = paragraphTexts?.ToArray();
         var sourceContents = sourceParagraphs?.Select(paragraph => Normalize(paragraph.ToString())).ToArray();
+        var renderedText = string.Concat(pageTexts);
+        var sourceText = sourceContents == null ? null : string.Concat(sourceContents);
+        bool HasUniqueContext(string context) => HasSingleOccurrence(renderedText, context) &&
+            (sourceText == null || HasSingleOccurrence(sourceText, context));
         foreach (var text in colors.Keys.ToArray())
         {
-            var occurrences = 0;
-            foreach (var pageText in pageTexts)
-                for (var offset = 0; (offset = pageText.IndexOf(text, offset,
-                         StringComparison.Ordinal)) >= 0 && occurrences < 2; offset++)
-                    occurrences++;
-            if (occurrences != 1) colors.Remove(text);
+            if (!HasUniqueContext(text)) colors.Remove(text);
         }
         var anchoredMatches = new Dictionary<int, List<(int Offset, int Length, XColor Color,
             bool Shading, double LineSize, bool Footer, double RightPadding)>>();
@@ -93,6 +92,7 @@ internal static class DxpPdfHighlightOverlay
                 string.CompareOrdinal(paragraphText, highlight.SourceOffset, text, 0, text.Length) != 0)
                 continue;
             var positions = new List<(int Page, int Offset)>();
+            var uniqueContext = false;
             foreach (var radius in new[] { paragraphText.Length, 64, 32, 16, 8, 0 }.Distinct())
             {
                 var contextStart = Math.Max(0, highlight.SourceOffset - radius);
@@ -104,16 +104,19 @@ internal static class DxpPdfHighlightOverlay
                     for (var offset = 0; (offset = pageTexts[pageIndex].IndexOf(context, offset,
                              StringComparison.Ordinal)) >= 0; offset++)
                         positions.Add((pageIndex, offset + highlight.SourceOffset - contextStart));
-                if (positions.Count > 0) break;
+                if (positions.Count == 0) continue;
+                uniqueContext = HasUniqueContext(context);
+                if (uniqueContext || highlight.RepeatedStory || radius == 0) break;
             }
             if (positions.Count == 0) continue;
-            if (positions.Count > 1 && !highlight.RepeatedStory)
+            if ((positions.Count > 1 || !uniqueContext) && !highlight.RepeatedStory)
             {
                 var sourceIndex = sourceParagraphs == null ? -1 : Array.FindIndex(sourceParagraphs,
                     source => ReferenceEquals(source, highlight.ParagraphText));
                 if (sourceIndex >= 0 && sourceContents != null)
                 {
                     var maximumPageLength = pageTexts.Max(pageText => pageText.Length);
+                    var searchedContexts = new HashSet<(int Start, int End)>();
                     for (var radius = 1; ; radius++)
                     {
                         var left = Math.Max(0, sourceIndex - radius);
@@ -123,8 +126,10 @@ internal static class DxpPdfHighlightOverlay
                             { (left, sourceIndex + 1), (sourceIndex, right), (left, right) }.Distinct())
                         {
                             var context = string.Concat(sourceContents[contextStart..contextEnd]);
-                            if (context.Length > maximumPageLength) continue;
+                            if (context.Length > maximumPageLength || !searchedContexts.Add((contextStart, contextEnd)))
+                                continue;
                             hasSearchableContext = true;
+                            if (!HasUniqueContext(context)) continue;
                             var contextMatches = new List<(int Page, int Offset)>();
                             for (var pageIndex = 0; pageIndex < pageTexts.Length && contextMatches.Count < 2; pageIndex++)
                                 for (var offset = 0; (offset = pageTexts[pageIndex].IndexOf(context,
@@ -356,6 +361,12 @@ internal static class DxpPdfHighlightOverlay
             return match.Groups[1].Value + ((int)surrogate[0]).ToString("X4") +
                 ((int)surrogate[1]).ToString("X4") + match.Groups[3].Value;
         });
+
+    private static bool HasSingleOccurrence(string text, string context)
+    {
+        var first = text.IndexOf(context, StringComparison.Ordinal);
+        return first >= 0 && text.IndexOf(context, first + 1, StringComparison.Ordinal) < 0;
+    }
 
     private static string Normalize(string text) =>
         new(text.Where(character => !char.IsWhiteSpace(character)).ToArray());
