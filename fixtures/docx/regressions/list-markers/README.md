@@ -111,3 +111,5 @@ Recent HTML marker color/cycle groups retain their own Word evidence:
 - [Missing named Normal ID with reserved default conflict](HtmlMarkerMissingIdNormalConflict/README.md): repair missing/empty Normal identity before ancestry, keeping padded IDs and duplicate names guarded.
 
 - [Named Normal after reordered ordinary cycles](HtmlMarkerReorderedCycleNormalConflict/README.md): usable conflict fallback with reordered and selected-in-cycle styles, preserving black and import boundaries.
+
+- [Normal own RGB with surrounding ID spaces](HtmlMarkerPaddedNamedNormalOwnColor/README.md): retain a unique own RGB after reordered/selected ordinary cycle repair without normalizing the source graph.

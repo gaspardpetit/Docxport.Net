@@ -1485,8 +1485,8 @@
       "case": "padded-id",
       "source": "fixtures/docx/regressions/list-markers/HtmlMarkerReorderedCycleNormalConflict/source/padded-id.docx",
       "sourceSha256": "ab20c83dd7dc675f6951d6949d0ed1d0dffcb35a28a24e152377fb56fe70c218",
-      "expectedCssColor": null,
-      "wordGuard": true,
+      "expectedCssColor": "#FF0000",
+      "wordGuard": false,
       "path": "glyph",
       "expectedVisibleLabels": [
         "a1b",
@@ -1627,7 +1627,8 @@
           ]
         },
         "matchesWord": false
-      }
+      },
+      "evidenceStatus": "Own RGB on ASCII-space-padded named Normal ID now matches retained Word capture; prior CLI/browser paint and guard totals are historical. See HtmlMarkerPaddedNamedNormalOwnColor."
     },
     {
       "case": "duplicate-name",
