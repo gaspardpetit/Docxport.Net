@@ -34,3 +34,8 @@ tests and 16,016 non-local tests pass, with one existing skip (5 m 13 s).
 .NET Standard 2.0 builds with 46 existing warnings and zero errors. Baseline and
 submission base: main 5791232e. All 17 sources pass Office 2013 schema validation;
 four font/color configurations and XML immutability are checked.
+
+The space-only named Normal ID case promoted in HtmlMarkerSpaceOnlyNormalId now
+matches its retained Word capture. Source/PDF bytes are unchanged; previous CLI/
+browser paint and guard totals are historical for that case. Other whitespace
+and ambiguous import paths retain their prior boundaries.

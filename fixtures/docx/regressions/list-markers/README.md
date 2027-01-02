@@ -113,3 +113,5 @@ Recent HTML marker color/cycle groups retain their own Word evidence:
 - [Named Normal after reordered ordinary cycles](HtmlMarkerReorderedCycleNormalConflict/README.md): usable conflict fallback with reordered and selected-in-cycle styles, preserving black and import boundaries.
 
 - [Normal own RGB with surrounding ID spaces](HtmlMarkerPaddedNamedNormalOwnColor/README.md): retain a unique own RGB after reordered/selected ordinary cycle repair without normalizing the source graph.
+
+- [Normal fallback with a space-only ID](HtmlMarkerSpaceOnlyNormalId/README.md): retain actual ancestry in reserved-default conflicts; keep missing-ID rebinding separate.

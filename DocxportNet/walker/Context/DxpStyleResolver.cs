@@ -749,10 +749,10 @@ public sealed class DxpStyleResolver : DxpIStyleResolver
             if (_byIdType.TryGetValue((id!, StyleValues.Paragraph), out var paragraphStyle)) return paragraphStyle;
             return _byIdType.TryGetValue((id!, null), out var untypedStyle) ? untypedStyle : null;
         }
-        Color? ReadNormalConflictColor(Style? candidate, bool repairConflictingId = false)
+        Color? ReadNormalConflictColor(Style? candidate, bool repairConflictingId = false, bool allowSpaceOnlyId = false)
         {
             if (ReadStyleColor(candidate) is { } ownColor) return ownColor;
-            if (string.IsNullOrWhiteSpace(candidate?.StyleId?.Value) && !repairConflictingId) return null;
+            if (string.IsNullOrWhiteSpace(candidate?.StyleId?.Value) && !repairConflictingId && !allowSpaceOnlyId) return null;
             var ancestry = new List<Style>();
             var ancestryIds = new HashSet<string>(StringComparer.Ordinal);
             for (var style = candidate; style != null; style = repairConflictingId &&
@@ -985,16 +985,20 @@ public sealed class DxpStyleResolver : DxpIStyleResolver
                     (style.Type == null || style.Type.Value == StyleValues.Paragraph) &&
                     string.Equals(style.StyleName?.Val?.Value, DxpWordBuiltInStyleId.wdStyleNormal, StringComparison.OrdinalIgnoreCase));
                 var definitionsForRepair = _styles?.Elements<Style>().ToArray() ?? Array.Empty<Style>();
-                var repairConflictingId = namedNormal != null && string.IsNullOrEmpty(namedNormal.StyleId?.Value) &&
+                var namedNormalId = namedNormal?.StyleId?.Value;
+                var spaceOnlyId = !string.IsNullOrEmpty(namedNormalId) && namedNormalId!.Trim(' ').Length == 0 &&
+                    definitionsForRepair.Count(style => string.IsNullOrWhiteSpace(style.StyleId?.Value)) == 1;
+                var repairConflictingId = namedNormal != null && (string.IsNullOrEmpty(namedNormalId) || spaceOnlyId) &&
                     definitionsForRepair.Count(style => string.Equals(style.StyleName?.Val?.Value?.Trim(),
                         DxpWordBuiltInStyleId.wdStyleNormal, StringComparison.OrdinalIgnoreCase)) == 1 &&
                     definitionsForRepair.Count(style => string.Equals(style.StyleId?.Value?.Trim(),
                         DxpWordBuiltInStyleId.wdStyleNormal, StringComparison.OrdinalIgnoreCase)) == 1 &&
                     !definitionsForRepair.Any(style => (style.Type == null || style.Type.InnerText == "paragraph") &&
                         style.Default is { } flag && flag.InnerText is not ("0" or "false" or "off" or "1" or "true" or "on"));
-                // Word assigns the missing named Normal identity before following
-                // ancestry, so exact Normal references close back to that style.
-                var namedColor = ReadNormalConflictColor(namedNormal, repairConflictingId);
+                // Missing IDs rebind exact Normal references to the repaired style.
+                // ASCII-space-only IDs retain their actual ancestry references in Word.
+                var namedColor = ReadNormalConflictColor(namedNormal, repairConflictingId && !spaceOnlyId,
+                    allowSpaceOnlyId: repairConflictingId && spaceOnlyId);
                 if (namedColor != null &&
                     (namedColor.ThemeColor != null ? ResolveMarkerGlyphThemeColor(namedColor) != null :
                      namedColor.Val?.Value is { Length: 6 } rgb &&

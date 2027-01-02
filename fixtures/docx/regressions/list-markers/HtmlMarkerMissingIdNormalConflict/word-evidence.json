@@ -1485,8 +1485,8 @@
       "case": "padded-id",
       "source": "fixtures/docx/regressions/list-markers/HtmlMarkerMissingIdNormalConflict/source/padded-id.docx",
       "sourceSha256": "a1bcb8f44af31179b8217d879c6909f03ec9c79e222ee8a0d7ee55c8ccf4a4d5",
-      "expectedCssColor": "#0000FF",
-      "wordGuard": true,
+      "expectedCssColor": "#C08040",
+      "wordGuard": false,
       "path": "glyph",
       "expectedVisibleLabels": [
         "a1b",
@@ -1627,7 +1627,8 @@
           ]
         },
         "matchesWord": false
-      }
+      },
+      "evidenceStatus": "ASCII-space-only named Normal ID fallback now matches retained Word capture; prior CLI/browser paint and guard totals are historical. See HtmlMarkerSpaceOnlyNormalId."
     },
     {
       "case": "duplicate-name",

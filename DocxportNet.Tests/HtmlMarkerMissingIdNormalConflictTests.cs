@@ -64,11 +64,6 @@ public sealed class HtmlMarkerMissingIdNormalConflictTests
         => AssertRetained(styles => styles.Elements<Style>().Single(s => s.StyleName?.Val?.Value == "Normal").StyleName!.Val = name);
 
     [Theory]
-    [InlineData(" ")]
-    public void InvalidParagraphIdsRetainExistingFallback(string id)
-        => AssertRetained(styles => styles.Elements<Style>().Single(s => s.StyleName?.Val?.Value == "Normal").StyleId = id);
-
-    [Theory]
     [InlineData("Normal")]
     [InlineData("normal")]
     public void AmbiguousReservedIdsRetainExistingFallback(string id)
