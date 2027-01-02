@@ -60,6 +60,21 @@ Write-Probe 'shared-line-number-continuous-sections.docx' ($prefix + '<w:p><w:pP
 
 Write-Probe 'shared-text-space-boundaries.docx' ($prefix + '<w:p><w:r><w:t xml:space="preserve">Preserved source words keep  two and    four spaces </w:t></w:r><w:r><w:rPr><w:b/></w:rPr><w:t xml:space="preserve">  across styled runs</w:t></w:r><w:r><w:t xml:space="preserve"> for a neutral exporter comparison paragraph.</w:t></w:r></w:p><w:p><w:r><w:t>  DefaultEdges  </w:t></w:r><w:r><w:t xml:space="preserve">   Three spaces follow the first word while unpreserved edge padding is ignored for this neutral paragraph.</w:t></w:r></w:p><w:p><w:r><w:t xml:space="preserve">Distinct separators include a nonbreaking&#xA0;space and a narrow&#x202F;space plus an explicit</w:t><w:tab/><w:t xml:space="preserve">tab before these final neutral words.</w:t></w:r></w:p>' + $suffix) @{}
 
+$pageSpecificLinks = @'
+<w:p><w:pPr><w:pStyle w:val="Chapter"/></w:pPr><w:bookmarkStart w:id="1" w:name="FirstChapter"/><w:r><w:t>First chapter</w:t></w:r><w:bookmarkEnd w:id="1"/></w:p>
+<w:p><w:r><w:t xml:space="preserve">Forward page: </w:t></w:r><w:fldSimple w:instr=" PAGEREF SecondChapter \h "><w:r><w:t>99</w:t></w:r></w:fldSimple></w:p>
+<w:p><w:pPr><w:pStyle w:val="Chapter"/><w:pageBreakBefore/></w:pPr><w:bookmarkStart w:id="2" w:name="SecondChapter"/><w:r><w:t>Second chapter</w:t></w:r><w:bookmarkEnd w:id="2"/></w:p>
+<w:p><w:r><w:t xml:space="preserve">Backward page: </w:t></w:r><w:r><w:fldChar w:fldCharType="begin"/></w:r><w:r><w:instrText xml:space="preserve"> PAGE</w:instrText></w:r><w:r><w:instrText xml:space="preserve">REF FirstChapter \h </w:instrText></w:r><w:r><w:fldChar w:fldCharType="separate"/></w:r><w:r><w:t>99</w:t></w:r><w:r><w:fldChar w:fldCharType="end"/></w:r></w:p>
+<w:p><w:hyperlink w:anchor="FirstChapter"><w:r><w:t>Back to the first chapter</w:t></w:r></w:hyperlink></w:p>
+<w:sectPr><w:headerReference w:type="default" r:id="rIdHeader"/></w:sectPr>
+'@
+Write-Probe 'shared-page-specific-header-links.docx' ($prefix + $pageSpecificLinks + '</w:body></w:document>') @{
+    '[Content_Types].xml' = '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/><Override PartName="/word/header1.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.header+xml"/></Types>'
+    'word/_rels/document.xml.rels' = '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rIdStyles" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/><Relationship Id="rIdHeader" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/header" Target="header1.xml"/></Relationships>'
+    'word/styles.xml' = '<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Arial"/><w:sz w:val="24"/></w:rPr></w:rPrDefault></w:docDefaults><w:style w:type="paragraph" w:styleId="Chapter"><w:name w:val="Visible Heading"/></w:style></w:styles>'
+    'word/header1.xml' = '<w:hdr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:p><w:r><w:t xml:space="preserve">Chapter: </w:t></w:r><w:fldSimple w:instr=" STYLEREF &quot;Visible Heading&quot; "><w:r><w:t>First chapter</w:t></w:r></w:fldSimple></w:p></w:hdr>'
+}
+
 $repeatedParagraphs = @'
 <w:p><w:r><w:t>Before the plain occurrence</w:t></w:r></w:p>
 <w:p><w:r><w:t>Repeated passage</w:t></w:r></w:p>

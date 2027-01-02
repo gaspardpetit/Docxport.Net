@@ -81,3 +81,9 @@ neighboring text, page breaks, and dynamic fields separate the occurrences.
 One repeated context crosses a page boundary while its duplicate stays on a page.
 Regenerate it with
 `scripts/generate-shared-export-probes.ps1 -ProbeFilter shared-repeated-paragraph-highlights.docx`.
+
+`docx/probes/shared-page-specific-header-links.docx` combines page-specific
+`STYLEREF` headers with forward/backward `PAGEREF` fields and a direct bookmark
+hyperlink. It is a source probe for field and navigation handling across exporters.
+Regenerate it with
+`scripts/generate-shared-export-probes.ps1 -ProbeFilter shared-page-specific-header-links.docx`.
