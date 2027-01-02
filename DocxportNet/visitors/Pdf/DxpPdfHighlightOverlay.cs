@@ -19,7 +19,8 @@ internal static class DxpPdfHighlightOverlay
     private static readonly Regex UnicodeMapTarget = new(
         @"(<[0-9A-Fa-f]{4}>\s*(?:<[0-9A-Fa-f]{4}>\s*)?<)([0-9A-Fa-f]{4,6})(>)");
 
-    public static void Save(PdfDocument document, Stream output, IReadOnlyList<DxpPdfHighlight> highlights)
+    public static void Save(PdfDocument document, Stream output, IReadOnlyList<DxpPdfHighlight> highlights,
+        IReadOnlyList<StringBuilder>? paragraphTexts = null)
     {
         var repairAfterSave = RepairFontUnicodeMaps(document);
         if (highlights.Count == 0)
@@ -61,19 +62,31 @@ internal static class DxpPdfHighlightOverlay
         var pageTexts = parsed.GetPages()
             .Select(page => Normalize(string.Concat(page.Letters.Select(letter => letter.Value))))
             .ToArray();
+        var sourceParagraphs = paragraphTexts?.ToArray();
+        var sourceContents = sourceParagraphs?.Select(paragraph => Normalize(paragraph.ToString())).ToArray();
         foreach (var text in colors.Keys.ToArray())
         {
             var occurrences = 0;
             foreach (var pageText in pageTexts)
                 for (var offset = 0; (offset = pageText.IndexOf(text, offset,
-                         StringComparison.Ordinal)) >= 0 && occurrences < 2; offset += text.Length)
+                         StringComparison.Ordinal)) >= 0 && occurrences < 2; offset++)
                     occurrences++;
             if (occurrences != 1) colors.Remove(text);
         }
         var anchoredMatches = new Dictionary<int, List<(int Offset, int Length, XColor Color,
             bool Shading, double LineSize, bool Footer, double RightPadding)>>();
-        foreach (var (highlight, color) in anchored)
+        var resolvedAnchors = new Dictionary<int, (int Page, int Offset, int End)>();
+        var ambiguousAnchors = new List<(int Index, (int Page, int Offset)[] Positions)>();
+        void AddMatch(int pageIndex, int offset, DxpPdfHighlight highlight, XColor color, int length)
         {
+            if (!anchoredMatches.TryGetValue(pageIndex, out var pageMatches))
+                anchoredMatches[pageIndex] = pageMatches = new();
+            pageMatches.Add((offset, length, color, highlight.Shading != null,
+                highlight.LineSize, highlight.Footer, highlight.RightPadding));
+        }
+        for (var anchoredIndex = 0; anchoredIndex < anchored.Count; anchoredIndex++)
+        {
+            var (highlight, color) = anchored[anchoredIndex];
             var paragraphText = Normalize(highlight.ParagraphText!.ToString());
             var text = Normalize(highlight.Text);
             if (highlight.SourceOffset < 0 || highlight.SourceOffset + text.Length > paragraphText.Length ||
@@ -89,18 +102,81 @@ internal static class DxpPdfHighlightOverlay
                 positions.Clear();
                 for (var pageIndex = 0; pageIndex < pageTexts.Length; pageIndex++)
                     for (var offset = 0; (offset = pageTexts[pageIndex].IndexOf(context, offset,
-                             StringComparison.Ordinal)) >= 0; offset += context.Length)
+                             StringComparison.Ordinal)) >= 0; offset++)
                         positions.Add((pageIndex, offset + highlight.SourceOffset - contextStart));
                 if (positions.Count > 0) break;
             }
-            if (positions.Count == 0 || positions.Count > 1 && !highlight.RepeatedStory) continue;
-            foreach (var (pageIndex, offset) in positions)
+            if (positions.Count == 0) continue;
+            if (positions.Count > 1 && !highlight.RepeatedStory)
             {
-                if (!anchoredMatches.TryGetValue(pageIndex, out var pageMatches))
-                    anchoredMatches[pageIndex] = pageMatches = new();
-                pageMatches.Add((offset, text.Length, color, highlight.Shading != null,
-                    highlight.LineSize, highlight.Footer, highlight.RightPadding));
+                var sourceIndex = sourceParagraphs == null ? -1 : Array.FindIndex(sourceParagraphs,
+                    source => ReferenceEquals(source, highlight.ParagraphText));
+                if (sourceIndex >= 0 && sourceContents != null)
+                {
+                    var maximumPageLength = pageTexts.Max(pageText => pageText.Length);
+                    for (var radius = 1; ; radius++)
+                    {
+                        var left = Math.Max(0, sourceIndex - radius);
+                        var right = Math.Min(sourceContents.Length, sourceIndex + radius + 1);
+                        var hasSearchableContext = false;
+                        foreach (var (contextStart, contextEnd) in new[]
+                            { (left, sourceIndex + 1), (sourceIndex, right), (left, right) }.Distinct())
+                        {
+                            var context = string.Concat(sourceContents[contextStart..contextEnd]);
+                            if (context.Length > maximumPageLength) continue;
+                            hasSearchableContext = true;
+                            var contextMatches = new List<(int Page, int Offset)>();
+                            for (var pageIndex = 0; pageIndex < pageTexts.Length && contextMatches.Count < 2; pageIndex++)
+                                for (var offset = 0; (offset = pageTexts[pageIndex].IndexOf(context,
+                                         offset, StringComparison.Ordinal)) >= 0 && contextMatches.Count < 2; offset++)
+                                    contextMatches.Add((pageIndex, offset));
+                            if (contextMatches.Count != 1) continue;
+                            var (matchedPage, contextOffset) = contextMatches[0];
+                            var precedingLength = 0;
+                            for (var index = contextStart; index < sourceIndex; index++)
+                                precedingLength += sourceContents[index].Length;
+                            var targetOffset = contextOffset + precedingLength + highlight.SourceOffset;
+                            if (!positions.Contains((matchedPage, targetOffset))) continue;
+                            resolvedAnchors[anchoredIndex] = (matchedPage, targetOffset, targetOffset + text.Length);
+                            AddMatch(matchedPage, targetOffset, highlight, color, text.Length);
+                            break;
+                        }
+                        if (resolvedAnchors.ContainsKey(anchoredIndex) || !hasSearchableContext ||
+                            left == 0 && right == sourceContents.Length)
+                            break;
+                    }
+                    if (resolvedAnchors.ContainsKey(anchoredIndex)) continue;
+                }
+                ambiguousAnchors.Add((anchoredIndex, positions.ToArray()));
+                continue;
             }
+            if (positions.Count == 1)
+                resolvedAnchors[anchoredIndex] = (positions[0].Page, positions[0].Offset, positions[0].Offset + text.Length);
+            foreach (var (pageIndex, offset) in positions)
+                AddMatch(pageIndex, offset, highlight, color, text.Length);
+        }
+        foreach (var (anchoredIndex, positions) in ambiguousAnchors)
+        {
+            var previous = Enumerable.Range(0, anchoredIndex).Reverse()
+                .Select(index => resolvedAnchors.TryGetValue(index, out var anchor)
+                    ? anchor : ((int Page, int Offset, int End)?)null)
+                .FirstOrDefault(anchor => anchor.HasValue);
+            var next = Enumerable.Range(anchoredIndex + 1, anchored.Count - anchoredIndex - 1)
+                .Select(index => resolvedAnchors.TryGetValue(index, out var anchor)
+                    ? anchor : ((int Page, int Offset, int End)?)null)
+                .FirstOrDefault(anchor => anchor.HasValue);
+            if (previous is not { } lower || next is not { } upper ||
+                lower.Page != upper.Page || lower.End >= upper.Offset)
+                continue;
+            var candidates = positions.Where(position => position.Page == lower.Page &&
+                position.Offset >= lower.End && position.Offset < upper.Offset).ToArray();
+            if (candidates.Length != 1) continue;
+            var (highlight, color) = anchored[anchoredIndex];
+            var length = Normalize(highlight.Text).Length;
+            var target = candidates[0];
+            if (target.Offset + length > upper.Offset) continue;
+            AddMatch(target.Page, target.Offset, highlight, color, length);
+            resolvedAnchors[anchoredIndex] = (target.Page, target.Offset, target.Offset + length);
         }
         if (colors.Count == 0 && anchoredMatches.Count == 0)
         {

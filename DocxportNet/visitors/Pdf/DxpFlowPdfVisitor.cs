@@ -305,6 +305,7 @@ public sealed class DxpFlowPdfVisitor : DxpVisitor, DxpIFieldEvalProvider, IDxpA
     private readonly List<DxpPdfHighlight> _highlights = new();
     private readonly Dictionary<MigraDoc.DocumentObjectModel.Paragraph, (StringBuilder Text,
         int NormalizedLength)> _highlightParagraphTexts = new();
+    private readonly List<StringBuilder> _highlightParagraphOrder = new();
     private readonly HashSet<string> _noBreakWords = new(StringComparer.Ordinal);
     private readonly List<MigraDoc.DocumentObjectModel.Paragraph> _noBreakParagraphs = new();
     private readonly HashSet<MigraDoc.DocumentObjectModel.Paragraph> _superscriptHeaderParagraphs = new();
@@ -1404,6 +1405,7 @@ public sealed class DxpFlowPdfVisitor : DxpVisitor, DxpIFieldEvalProvider, IDxpA
         _mirroredParagraphs.Clear();
         _highlights.Clear();
         _highlightParagraphTexts.Clear();
+        _highlightParagraphOrder.Clear();
         _noBreakWords.Clear();
         _noBreakParagraphs.Clear();
         _superscriptHeaderParagraphs.Clear();
@@ -1705,7 +1707,7 @@ public sealed class DxpFlowPdfVisitor : DxpVisitor, DxpIFieldEvalProvider, IDxpA
                 using var formattedEarly = ApplyFormattingBalloons(renderer,
                     annotatedEarly ?? painted ?? finalDocument);
                 DxpPdfHighlightOverlay.Save(formattedEarly ?? annotatedEarly ?? painted ?? finalDocument,
-                    _output!, _highlights);
+                    _output!, _highlights, _highlightParagraphOrder);
                 return;
             }
             var evenRenderer = CreatePdfRenderer(evenDocument);
@@ -1755,7 +1757,7 @@ public sealed class DxpFlowPdfVisitor : DxpVisitor, DxpIFieldEvalProvider, IDxpA
                 using var formattedFallback = ApplyFormattingBalloons(renderer,
                     annotatedFallback ?? painted ?? finalDocument);
                 DxpPdfHighlightOverlay.Save(formattedFallback ?? annotatedFallback ?? painted ?? finalDocument,
-                    _output!, _highlights);
+                    _output!, _highlights, _highlightParagraphOrder);
                 return;
             }
             using var oddStream = new MemoryStream();
@@ -1809,7 +1811,7 @@ public sealed class DxpFlowPdfVisitor : DxpVisitor, DxpIFieldEvalProvider, IDxpA
             using var annotatedFinal = RenderCommentAnnotations(renderer, finalCombined);
             using var formattedFinal = ApplyFormattingBalloons(renderer, annotatedFinal ?? finalCombined);
             DxpPdfHighlightOverlay.Save(formattedFinal ?? annotatedFinal ?? finalCombined,
-                _output!, _highlights);
+                _output!, _highlights, _highlightParagraphOrder);
         });
     }
 
@@ -12786,7 +12788,10 @@ public sealed class DxpFlowPdfVisitor : DxpVisitor, DxpIFieldEvalProvider, IDxpA
             content = ShapeExplicitArabicForPdf(content);
         content = OrderShapedArabicForPdf(content);
         if (!_highlightParagraphTexts.TryGetValue(_paragraph, out var paragraphText))
+        {
             paragraphText = (new StringBuilder(), 0);
+            _highlightParagraphOrder.Add(paragraphText.Text);
+        }
         var sourceOffset = paragraphText.NormalizedLength;
         paragraphText.Text.Append(content);
         paragraphText.NormalizedLength += content.Count(character => !char.IsWhiteSpace(character));
