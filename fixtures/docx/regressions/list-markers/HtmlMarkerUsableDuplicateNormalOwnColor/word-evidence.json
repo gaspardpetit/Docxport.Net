@@ -153,15 +153,14 @@
       "case": "valid-first-green",
       "source": "fixtures/docx/regressions/list-markers/HtmlMarkerUsableDuplicateNormalOwnColor/source/valid-first-green.docx",
       "sourceSha256": "b9c014e3813dfef1a796a8a7ea53abc16096cb10fb7d92a5fc7bec225d9499d8",
-      "expectedCssColor": null,
-      "wordGuard": true,
+      "expectedCssColor": "#800080",
+      "wordGuard": false,
       "path": "glyph",
       "expectedVisibleLabels": [
         "a1b",
         "a2b",
         "a3b"
       ],
-      "guardReason": "Reverse Normal definition order retains prior import fallback; Word uses purple.",
       "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerUsableDuplicateNormalOwnColor/source/valid-first-green.pdf",
       "wordPdfSha256": "73d9b1dcbdcfdfa25b6749879152acfdcd74bc72798ada700001f6bae1277e61",
       "wordGlyphRgb": "800080",
@@ -296,7 +295,9 @@
           ]
         },
         "matchesWord": false
-      }
+      },
+      "evidenceStatus": "Later missing-ID Normal repaired ancestry now matches retained Word capture; prior CLI/browser paint and guard totals are historical. See HtmlMarkerLaterMissingNormalFallback.",
+      "historicalGuardReason": "Reverse Normal definition order retains prior import fallback; Word uses purple."
     },
     {
       "case": "empty-default-id",

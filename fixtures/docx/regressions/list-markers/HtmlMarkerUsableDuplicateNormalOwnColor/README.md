@@ -37,3 +37,8 @@ skip (9 m 55 s). .NET Standard 2.0 builds with 46 existing warnings and zero
 errors. Baseline and submission base: main 62605baa. Baseline export reuse is
 source/HTML-hash-bound to identical production/CLI trees with six fresh CLI probes;
 all candidate exports were regenerated.
+
+The later missing-ID Normal ancestry case promoted in
+HtmlMarkerLaterMissingNormalFallback now matches its retained Word capture.
+Source/PDF bytes are unchanged; prior CLI/browser paint and guard totals are
+historical for that case. Other identity/import paths retain their boundaries.

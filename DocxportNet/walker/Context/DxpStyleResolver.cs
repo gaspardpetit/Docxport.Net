@@ -749,14 +749,15 @@ public sealed class DxpStyleResolver : DxpIStyleResolver
             if (_byIdType.TryGetValue((id!, StyleValues.Paragraph), out var paragraphStyle)) return paragraphStyle;
             return _byIdType.TryGetValue((id!, null), out var untypedStyle) ? untypedStyle : null;
         }
-        Color? ReadNormalConflictColor(Style? candidate, bool repairConflictingId = false, bool allowSpaceOnlyId = false)
+        Color? ReadNormalConflictColor(Style? candidate, bool repairConflictingId = false, bool allowSpaceOnlyId = false, string? repairedAliasId = null)
         {
             if (ReadStyleColor(candidate) is { } ownColor) return ownColor;
             if (string.IsNullOrWhiteSpace(candidate?.StyleId?.Value) && !repairConflictingId && !allowSpaceOnlyId) return null;
             var ancestry = new List<Style>();
             var ancestryIds = new HashSet<string>(StringComparer.Ordinal);
             for (var style = candidate; style != null; style = repairConflictingId &&
-                style.BasedOn?.Val?.Value == DxpWordBuiltInStyleId.wdStyleNormal
+                (style.BasedOn?.Val?.Value == DxpWordBuiltInStyleId.wdStyleNormal ||
+                 (repairedAliasId != null && style.BasedOn?.Val?.Value == repairedAliasId))
                     ? candidate : Find(style.BasedOn?.Val?.Value))
             {
                 // Word discards cyclic Normal ancestry before applying usable document defaults.
@@ -852,11 +853,14 @@ public sealed class DxpStyleResolver : DxpIStyleResolver
                 {
                     var missingDefault = duplicateNormals[0];
                     var usableNormal = duplicateNormals[1];
+                    var missingLast = string.IsNullOrEmpty(usableNormal.StyleId?.Value) &&
+                        usableNormal.Default?.InnerText is ("1" or "true" or "on");
+                    if (missingLast) (missingDefault, usableNormal) = (usableNormal, missingDefault);
                     var usableId = usableNormal.StyleId?.Value;
                     var duplicateOwn = Read(usableNormal.StyleRunProperties);
                     var duplicateRgb = duplicateOwn?.ThemeColor == null ? MarkerRgb(duplicateOwn) : null;
-                    // Word retains the later usable Normal's own RGB when the earlier
-                    // colorless paragraph default has no ID. Declaration order matters.
+                    // Declaration order selects the qualified Normal. A later
+                    // missing-ID default uses its repaired ancestry instead of the earlier RGB.
                     if (missingDefault.Type?.InnerText == "paragraph" &&
                         (usableNormal.Type == null || usableNormal.Type.InnerText == "paragraph") &&
                         duplicateNormals.All(style => string.Equals(style.StyleName?.Val?.Value,
@@ -873,7 +877,32 @@ public sealed class DxpStyleResolver : DxpIStyleResolver
                         !paragraphStyles.Any(style => style.Default is { } flag &&
                             flag.InnerText is not ("0" or "false" or "off" or "1" or "true" or "on")) &&
                         duplicateRgb != null && duplicateRgb != "#000000")
-                        return duplicateOwn;
+                    {
+                        if (!missingLast) return duplicateOwn;
+                        var regularAncestry = true;
+                        var visited = new HashSet<Style>();
+                        for (var ancestor = missingDefault; visited.Add(ancestor);)
+                        {
+                            var parentId = ancestor.BasedOn?.Val?.Value;
+                            if (string.IsNullOrEmpty(parentId) || parentId == DxpWordBuiltInStyleId.wdStyleNormal || parentId == usableId) break;
+                            if (parentId != parentId!.Trim() ||
+                                definitions.Count(style => string.Equals(style.StyleId?.Value, parentId, StringComparison.OrdinalIgnoreCase)) != 1 ||
+                                Find(parentId) is not { } parent)
+                            {
+                                regularAncestry = false;
+                                break;
+                            }
+                            ancestor = parent;
+                        }
+                        if (regularAncestry)
+                        {
+                            // Word coalesces the duplicate Normal identity: references
+                            // to the earlier usable ID close back on this missing-ID style.
+                            var laterFallback = ReadNormalConflictColor(missingDefault, repairConflictingId: true, repairedAliasId: usableId);
+                            var fallbackRgb = laterFallback?.ThemeColor == null ? MarkerRgb(laterFallback) : null;
+                            if (fallbackRgb != null && fallbackRgb != "#000000") return laterFallback;
+                        }
+                    }
                 }
                 var reserved = definitions.Where(style => string.Equals(style.StyleId?.Value?.Trim(),
                     DxpWordBuiltInStyleId.wdStyleNormal, StringComparison.OrdinalIgnoreCase)).ToArray();
