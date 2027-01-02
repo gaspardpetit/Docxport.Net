@@ -846,6 +846,35 @@ public sealed class DxpStyleResolver : DxpIStyleResolver
                     if (ReadStyleColor(cycleMembers[i]) is { } color) return color;
                 var definitions = _styles?.Elements<Style>().ToArray() ?? Array.Empty<Style>();
                 var paragraphStyles = definitions.Where(style => style.Type == null || style.Type.InnerText == "paragraph").ToArray();
+                var duplicateNormals = definitions.Where(style => string.Equals(style.StyleName?.Val?.Value?.Trim(),
+                    DxpWordBuiltInStyleId.wdStyleNormal, StringComparison.OrdinalIgnoreCase)).ToArray();
+                if (duplicateNormals.Length == 2)
+                {
+                    var missingDefault = duplicateNormals[0];
+                    var usableNormal = duplicateNormals[1];
+                    var usableId = usableNormal.StyleId?.Value;
+                    var duplicateOwn = Read(usableNormal.StyleRunProperties);
+                    var duplicateRgb = duplicateOwn?.ThemeColor == null ? MarkerRgb(duplicateOwn) : null;
+                    // Word retains the later usable Normal's own RGB when the earlier
+                    // colorless paragraph default has no ID. Declaration order matters.
+                    if (missingDefault.Type?.InnerText == "paragraph" &&
+                        (usableNormal.Type == null || usableNormal.Type.InnerText == "paragraph") &&
+                        duplicateNormals.All(style => string.Equals(style.StyleName?.Val?.Value,
+                            DxpWordBuiltInStyleId.wdStyleNormal, StringComparison.OrdinalIgnoreCase)) &&
+                        string.IsNullOrEmpty(missingDefault.StyleId?.Value) &&
+                        missingDefault.Default?.InnerText is "1" or "true" or "on" &&
+                        ReadStyleColor(missingDefault) == null &&
+                        !string.IsNullOrWhiteSpace(usableId) && usableId == usableId!.Trim() &&
+                        definitions.Count(style => string.Equals(style.StyleId?.Value, usableId, StringComparison.OrdinalIgnoreCase)) == 1 &&
+                        definitions.Count(style => string.IsNullOrWhiteSpace(style.StyleId?.Value)) == 1 &&
+                        !definitions.Any(style => string.Equals(style.StyleId?.Value?.Trim(),
+                            DxpWordBuiltInStyleId.wdStyleNormal, StringComparison.OrdinalIgnoreCase)) &&
+                        paragraphStyles.Count(style => style.Default?.InnerText is "1" or "true" or "on") == 1 &&
+                        !paragraphStyles.Any(style => style.Default is { } flag &&
+                            flag.InnerText is not ("0" or "false" or "off" or "1" or "true" or "on")) &&
+                        duplicateRgb != null && duplicateRgb != "#000000")
+                        return duplicateOwn;
+                }
                 var reserved = definitions.Where(style => string.Equals(style.StyleId?.Value?.Trim(),
                     DxpWordBuiltInStyleId.wdStyleNormal, StringComparison.OrdinalIgnoreCase)).ToArray();
                 if (!paragraphStyles.Any(style => string.Equals(style.StyleName?.Val?.Value?.Trim(),

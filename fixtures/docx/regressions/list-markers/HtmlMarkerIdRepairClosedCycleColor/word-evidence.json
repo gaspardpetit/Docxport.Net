@@ -4498,8 +4498,8 @@
       "case": "duplicate-name-guard",
       "source": "fixtures/docx/regressions/list-markers/HtmlMarkerIdRepairClosedCycleColor/source/duplicate-name-guard.docx",
       "sourceSha256": "14124733302b7d96675b6122f376fff0d4704b0cf40d375752e8f04694c8bf5f",
-      "expectedCssColor": null,
-      "wordGuard": true,
+      "expectedCssColor": "#FF0000",
+      "wordGuard": false,
       "wordCompatibleStyleMark": false,
       "emptyId": false,
       "expectedVisibleLabels": [
@@ -4624,7 +4624,8 @@
             ]
           }
         }
-      }
+      },
+      "evidenceStatus": "Later usable duplicate Normal own RGB now matches retained Word capture; prior CLI/browser paint and guard totals are historical. See HtmlMarkerUsableDuplicateNormalOwnColor."
     },
     {
       "case": "empty-parents1-cycle1",

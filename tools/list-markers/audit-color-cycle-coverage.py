@@ -12,8 +12,8 @@ import pymupdf
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[2]
-POPULATION = 'fixtures/docx/regressions/list-markers/HtmlMarkerSpaceOnlyNormalId/word-evidence.json'
-CHECKPOINT_BASE = '945f4673eab3efc899821ad40c11f96a2ab673aa'
+POPULATION = 'fixtures/docx/regressions/list-markers/HtmlMarkerUsableDuplicateNormalOwnColor/word-evidence.json'
+CHECKPOINT_BASE = '62605baa200f8ee70f0869d6ad05e0d38e257788'
 
 
 def sha(data):
@@ -107,7 +107,7 @@ def main():
     args.exports_dir.mkdir(parents=True, exist_ok=True)
     data = read_json(ROOT/POPULATION)
     population = data['cases'] + data['promotedCases'] + data['reusedHtmlControls']
-    assert len(population) == len({v['source'] for v in population}) == 2326
+    assert len(population) == len({v['source'] for v in population}) == 2336
     cache, resolved = {}, []
     for row in population:
         source = row['source']
