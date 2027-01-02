@@ -5015,8 +5015,8 @@
       "case": "MissingNormalIdColor-duplicate-name-guard",
       "source": "fixtures/docx/regressions/list-markers/HtmlMarkerColorlessCycleFallback/source/MissingNormalIdColor-duplicate-name-guard.docx",
       "sourceSha256": "a9eefef3e5ddab6aaab9ec7f4cf56f355a78061fdb2f03d37cd3d2b067bcddd8",
-      "expectedCssColor": null,
-      "wordGuard": true,
+      "expectedCssColor": "#FF0000",
+      "wordGuard": false,
       "path": "glyph",
       "cycleStyleIds": [
         "Loop0",
@@ -5152,7 +5152,8 @@
             ]
           }
         }
-      }
+      },
+      "evidenceStatus": "Later usable duplicate Normal own RGB now matches retained Word capture; prior CLI/browser paint and guard totals are historical. See HtmlMarkerUsableDuplicateNormalOwnColor."
     },
     {
       "case": "EmptyNormalIdColor-parents2-cycle2",

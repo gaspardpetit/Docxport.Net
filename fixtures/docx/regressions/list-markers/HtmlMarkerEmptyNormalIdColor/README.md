@@ -55,3 +55,8 @@ Backward-defined ordinary cycle cases promoted in HtmlMarkerCycleDefinitionOrder
 now match their retained Word captures. Source/PDF bytes are unchanged. Earlier
 CLI/browser output and guard totals here are historical for those cases. Other
 identity, definition-order and selected-in-cycle repair paths retain prior scope.
+
+The later usable duplicate Normal own-RGB case promoted in
+HtmlMarkerUsableDuplicateNormalOwnColor now matches its retained Word capture.
+Source/PDF bytes are unchanged; earlier CLI/browser paint and guard totals are
+historical for that case. Other identity and definition-order paths remain guarded.

@@ -52,3 +52,8 @@ Usable named Normal conflict fallback promoted in HtmlMarkerReorderedCycleNormal
 now matches its retained Word capture after ordinary cycle repair. Source/PDF bytes
 are unchanged; previous CLI/browser paint and guard totals are historical for that
 case. Other identity and special-cycle paths retain their documented boundaries.
+
+The later usable duplicate Normal own-RGB case promoted in
+HtmlMarkerUsableDuplicateNormalOwnColor now matches its retained Word capture.
+Source/PDF bytes are unchanged; earlier CLI/browser paint and guard totals are
+historical for that case. Other identity and definition-order paths remain guarded.
