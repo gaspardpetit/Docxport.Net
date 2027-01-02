@@ -946,9 +946,17 @@ public sealed class DxpStyleResolver : DxpIStyleResolver
                     var conflicts = definitions.Where(style => string.Equals(style.StyleId?.Value?.Trim(),
                         DxpWordBuiltInStyleId.wdStyleNormal, StringComparison.OrdinalIgnoreCase)).ToArray();
                     var rgb = MarkerRgb(ReadNormalConflictColor(normal));
+                    var own = Read(normal.StyleRunProperties);
+                    // Word retains an own RGB declaration on an otherwise unique
+                    // ASCII-space-padded named ID. Do not normalize the source graph.
+                    var paddedOwnId = !string.IsNullOrWhiteSpace(id) && id != id!.Trim(' ') &&
+                        id.Trim(' ') == id.Trim() && own?.ThemeColor == null &&
+                        MarkerRgb(own) is { } ownRgb && ownRgb != "#000000" &&
+                        definitions.Count(style => string.Equals(style.StyleId?.Value?.Trim(),
+                            id.Trim(), StringComparison.OrdinalIgnoreCase)) == 1;
                     // An ordinary repaired cycle can still use named Normal's
                     // usable color. Preserve black output and other import boundaries.
-                    if (!ordinaryCycle || string.IsNullOrWhiteSpace(id) || id != id!.Trim() ||
+                    if (!ordinaryCycle || string.IsNullOrWhiteSpace(id) || (id != id!.Trim() && !paddedOwnId) ||
                         definitions.Count(style => string.Equals(style.StyleId?.Value, id, StringComparison.OrdinalIgnoreCase)) != 1 ||
                         definitions.Count(style => string.Equals(style.StyleName?.Val?.Value?.Trim(),
                             DxpWordBuiltInStyleId.wdStyleNormal, StringComparison.OrdinalIgnoreCase)) != 1 ||

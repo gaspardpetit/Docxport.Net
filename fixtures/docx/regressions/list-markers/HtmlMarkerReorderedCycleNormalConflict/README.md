@@ -34,3 +34,8 @@ focused tests and 16,144 non-local tests pass, with one existing skip
 (5 m 31 s). .NET Standard 2.0 builds with 46 existing warnings and zero errors.
 Baseline and submission base: main 3ae3695f. Four font/color configurations and
 XML immutability are checked.
+
+Own RGB on the ASCII-space-padded named Normal ID promoted in
+HtmlMarkerPaddedNamedNormalOwnColor now matches its retained Word capture.
+Source/PDF bytes are unchanged; previous CLI/browser paint and guard totals are
+historical for that case. Other import and inherited-only paths retain prior scope.

@@ -1,19 +1,19 @@
 {
   "scope": "Bounded HTML marker color/cycle checkpoint. Accepted HTML hashes cover the retained corpus. Guard comparison measures isolated marker glyph/strike/underline RGB only, not geometry, font selection or universal OOXML conformance.",
   "schemaVersion": 2,
-  "checkpointBaseCommit": "3ae3695f65549ad5e96b7c520b21b907853d0770",
-  "resolverSourceSha256Lf": "4885d57af27c92898bf80837727e376a6596872b2589087215f7bcf0454b5a85",
-  "populationManifest": "fixtures/docx/regressions/list-markers/HtmlMarkerReorderedCycleNormalConflict/word-evidence.json",
-  "populationManifestSha256": "6cf4a47eda43f2798ba73862bc44fdc724931a6222321785f54c26aa4d6124f3",
-  "sourceCount": 2307,
-  "ownerEvidenceCount": 2307,
-  "acceptedHtmlExportCount": 2307,
-  "corpusSha256Lf": "f2877d08dfee524af2d6d6d42df4ecc888e868805c47f3c11e69e0476c4be1ff",
+  "checkpointBaseCommit": "13fbef3871828626e5f8a836da1b969ef3659f1e",
+  "resolverSourceSha256Lf": "8ed36a9615e598862f232b6b8830a4ae705216d65aa2268fde6bf2e2a35e85cb",
+  "populationManifest": "fixtures/docx/regressions/list-markers/HtmlMarkerPaddedNamedNormalOwnColor/word-evidence.json",
+  "populationManifestSha256": "8bd90e46f43ba1489509e0b8a3a713fd3ae08d004331522791f719be4448e7cb",
+  "sourceCount": 2316,
+  "ownerEvidenceCount": 2316,
+  "acceptedHtmlExportCount": 2316,
+  "corpusSha256Lf": "e655f7533350b2f7ac4eb0b20805ce5891b07c4758783594d26e2a5a20d711e9",
   "inlineEvidenceCount": 6,
-  "guardCount": 56,
+  "guardCount": 55,
   "guardClassifications": {
     "accepted-boundary": 16,
-    "confirmed-paint-mismatch": 40,
+    "confirmed-paint-mismatch": 39,
     "unmeasured": 0
   },
   "inlineEvidence": [
@@ -1633,43 +1633,6 @@
         ],
         "strikeRgb": [
           "800080"
-        ],
-        "underlineRgb": [
-          "FF0000"
-        ]
-      },
-      "htmlPaint": {
-        "glyphRgb": [
-          "000000"
-        ],
-        "strikeRgb": [
-          "000000"
-        ],
-        "underlineRgb": [
-          "FF0000"
-        ]
-      },
-      "classification": "confirmed-paint-mismatch",
-      "disposition": "deferred"
-    },
-    {
-      "source": "fixtures/docx/regressions/list-markers/HtmlMarkerReorderedCycleNormalConflict/source/padded-id.docx",
-      "sourceSha256": "ab20c83dd7dc675f6951d6949d0ed1d0dffcb35a28a24e152377fb56fe70c218",
-      "wordPdf": "truth/pdf-word/regressions/list-markers/HtmlMarkerReorderedCycleNormalConflict/source/padded-id.pdf",
-      "wordPdfSha256": "7f69628db065c8937370955c3fa4c6f52d0a302181ebcd8ea993f62127de5600",
-      "evidence": "fixtures/docx/regressions/list-markers/HtmlMarkerReorderedCycleNormalConflict/word-evidence.json",
-      "case": "padded-id",
-      "historicalGuardFlags": [
-        "wordGuard"
-      ],
-      "family": "style-import-identity",
-      "acceptedHtmlSha256Lf": "d4e47387a2c0768eabde0e2ab92483869972eed21e788edd5ef6a87f96bd68bf",
-      "wordPaint": {
-        "glyphRgb": [
-          "FF0000"
-        ],
-        "strikeRgb": [
-          "FF0000"
         ],
         "underlineRgb": [
           "FF0000"
