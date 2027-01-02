@@ -75,6 +75,10 @@ $repeatedParagraphs = @'
 <w:p><w:r><w:rPr><w:shd w:val="clear" w:fill="00FF00"/></w:rPr><w:t>Repeated passage</w:t></w:r></w:p>
 <w:p><w:fldSimple w:instr=" PAGE "><w:r><w:t>99</w:t></w:r></w:fldSimple></w:p>
 <w:p><w:r><w:rPr><w:highlight w:val="yellow"/></w:rPr><w:t>Upper bound</w:t></w:r></w:p>
+<w:p><w:r><w:t>Context</w:t></w:r></w:p>
+<w:p><w:pPr><w:pageBreakBefore/></w:pPr><w:r><w:rPr><w:highlight w:val="yellow"/></w:rPr><w:t>Repeated</w:t></w:r></w:p>
+<w:p><w:r><w:t>Context</w:t></w:r></w:p>
+<w:p><w:r><w:t>Repeated</w:t></w:r></w:p>
 '@
 Write-Probe 'shared-repeated-paragraph-highlights.docx' ($prefix + $repeatedParagraphs + $suffix) @{}
 
