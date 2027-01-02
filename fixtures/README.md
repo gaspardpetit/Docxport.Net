@@ -74,3 +74,9 @@ text borders, dynamic `PAGE` and linked `PAGEREF` fields, and a manual page
 continuation. It is reusable by all exporters.
 Regenerate it with
 `scripts/generate-shared-export-probes.ps1 -ProbeFilter shared-underline-styles.docx`.
+
+`docx/probes/shared-repeated-paragraph-highlights.docx` repeats identical body and
+table-cell paragraphs with different highlight and shading selections. Unique
+neighboring text, a page break, and dynamic fields separate the occurrences.
+Regenerate it with
+`scripts/generate-shared-export-probes.ps1 -ProbeFilter shared-repeated-paragraph-highlights.docx`.

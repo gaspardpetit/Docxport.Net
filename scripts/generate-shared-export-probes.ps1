@@ -60,6 +60,24 @@ Write-Probe 'shared-line-number-continuous-sections.docx' ($prefix + '<w:p><w:pP
 
 Write-Probe 'shared-text-space-boundaries.docx' ($prefix + '<w:p><w:r><w:t xml:space="preserve">Preserved source words keep  two and    four spaces </w:t></w:r><w:r><w:rPr><w:b/></w:rPr><w:t xml:space="preserve">  across styled runs</w:t></w:r><w:r><w:t xml:space="preserve"> for a neutral exporter comparison paragraph.</w:t></w:r></w:p><w:p><w:r><w:t>  DefaultEdges  </w:t></w:r><w:r><w:t xml:space="preserve">   Three spaces follow the first word while unpreserved edge padding is ignored for this neutral paragraph.</w:t></w:r></w:p><w:p><w:r><w:t xml:space="preserve">Distinct separators include a nonbreaking&#xA0;space and a narrow&#x202F;space plus an explicit</w:t><w:tab/><w:t xml:space="preserve">tab before these final neutral words.</w:t></w:r></w:p>' + $suffix) @{}
 
+$repeatedParagraphs = @'
+<w:p><w:r><w:t>Before the plain occurrence</w:t></w:r></w:p>
+<w:p><w:r><w:t>Repeated passage</w:t></w:r></w:p>
+<w:p><w:r><w:t>Before the highlighted occurrence</w:t></w:r></w:p>
+<w:p><w:r><w:rPr><w:highlight w:val="yellow"/></w:rPr><w:t>Repeated passage</w:t></w:r></w:p>
+<w:p><w:r><w:t>Before the shaded occurrence</w:t></w:r></w:p>
+<w:p><w:r><w:rPr><w:shd w:val="clear" w:fill="00FF00"/></w:rPr><w:t>Repeated passage</w:t></w:r></w:p>
+<w:tbl><w:tr><w:tc><w:p><w:r><w:t>Cell passage</w:t></w:r></w:p><w:p><w:r><w:t>Selected cell context</w:t></w:r></w:p><w:p><w:r><w:rPr><w:highlight w:val="yellow"/></w:rPr><w:t>Cell passage</w:t></w:r></w:p></w:tc></w:tr></w:tbl>
+<w:p><w:pPr><w:pageBreakBefore/></w:pPr><w:r><w:t>Second page context</w:t></w:r></w:p>
+<w:p><w:r><w:rPr><w:highlight w:val="yellow"/></w:rPr><w:t>Repeated passage</w:t></w:r></w:p>
+<w:p><w:r><w:rPr><w:highlight w:val="yellow"/></w:rPr><w:t>Lower bound</w:t></w:r></w:p>
+<w:p><w:fldSimple w:instr=" PAGE "><w:r><w:t>99</w:t></w:r></w:fldSimple></w:p>
+<w:p><w:r><w:rPr><w:shd w:val="clear" w:fill="00FF00"/></w:rPr><w:t>Repeated passage</w:t></w:r></w:p>
+<w:p><w:fldSimple w:instr=" PAGE "><w:r><w:t>99</w:t></w:r></w:fldSimple></w:p>
+<w:p><w:r><w:rPr><w:highlight w:val="yellow"/></w:rPr><w:t>Upper bound</w:t></w:r></w:p>
+'@
+Write-Probe 'shared-repeated-paragraph-highlights.docx' ($prefix + $repeatedParagraphs + $suffix) @{}
+
 $underlineRows = foreach ($underlineStyle in @('single', 'thick', 'double', 'dotted', 'dash', 'wave')) {
     '<w:p><w:r><w:rPr><w:rFonts w:ascii="Arial"/><w:sz w:val="24"/><w:u w:val="' + $underlineStyle + '" w:color="FF0000"/></w:rPr><w:t xml:space="preserve">' + $underlineStyle + ' words  across spaces</w:t></w:r><w:r><w:t xml:space="preserve"> plain gap </w:t></w:r><w:r><w:rPr><w:u w:val="' + $underlineStyle + '" w:color="0000FF"/></w:rPr><w:t>blue</w:t></w:r></w:p>'
 }
